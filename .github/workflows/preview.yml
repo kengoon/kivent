@@ -1,0 +1,96 @@
+name: Docs preview
+
+# Only for this fork: once a day, build the docs of kivy/kivent and put them on
+# the gh-pages branch, which is https://kengoon.github.io/kivent/
+# Delete this file when kivy/kivent publishes the docs itself.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'  # 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-preview
+
+jobs:
+  build:
+    name: Build the site
+    if: github.repository == 'kengoon/kivent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.look.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: master
+          persist-credentials: false
+
+      # The message of the last preview says which commit it was built from.
+      - name: Look if there is something new
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits/gh-pages" -q .commit.message)
+          if [[ "$last" == *"$commit"* ]]; then
+            echo "::notice::The preview already shows kivy/kivent@$commit"
+          else
+            echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v7
+        if: steps.look.outputs.commit
+        with:
+          python-version: '3.14'
+
+      - name: Build the site
+        if: steps.look.outputs.commit
+        env:
+          SITE_URL: https://kengoon.github.io/kivent/
+        run: |
+          python -m pip install -r docs/requirements.txt
+          mkdocs build --strict --site-dir site
+
+      - uses: actions/upload-artifact@v7
+        if: steps.look.outputs.commit
+        with:
+          name: site
+          path: site
+          retention-days: 1
+
+  # A separate job, because only this one is allowed to write to the fork.
+  publish:
+    name: Update gh-pages
+    needs: build
+    if: needs.build.outputs.commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+
+      - name: Replace the preview
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          test -f index.html
+          touch .nojekyll
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Preview of the docs from kivy/kivent@$COMMIT"
+          git push -q --force \
+            "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages

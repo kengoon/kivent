@@ -1,0 +1,3573 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="They look after systems and entities for the GameWorld.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/managers/">
+      
+      
+        <link rel="prev" href="../screens/">
+      
+      
+        <link rel="next" href="../cymunk/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Managers reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Managers reference">
+    <meta property="og:description" content="They look after systems and entities for the GameWorld.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/managers/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#managers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Managers reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagersgame_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.game_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.game_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#GameManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagerssystem_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.system_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.system_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ZoneConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZoneConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ZoneAlreadyAddedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZoneAlreadyAddedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemAlreadyAddedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemAlreadyAddedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#TooManySystemsError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TooManySystemsError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagersentity_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.entity_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.entity_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#EntityManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EntityManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagersgame_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.game_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.game_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#GameManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagerssystem_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.system_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.system_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ZoneConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZoneConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ZoneAlreadyAddedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZoneAlreadyAddedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemAlreadyAddedError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemAlreadyAddedError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemConfig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#TooManySystemsError" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TooManySystemsError
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SystemManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SystemManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coremanagersentity_manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.managers.entity_manager
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.managers.entity_manager">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#EntityManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EntityManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="managers">Managers<a class="headerlink" href="#managers" title="Permanent link">&para;</a></h1>
+<p>They look after systems and entities for the GameWorld.</p>
+<p>You rarely need these. The <code>GameWorld</code> uses them for you.</p>
+<h2 id="kivent_coremanagersgame_manager">kivent_core.managers.game_manager<a class="headerlink" href="#kivent_coremanagersgame_manager" title="Permanent link">&para;</a></h2>
+<p>The base class of all managers.</p>
+<h3 id="GameManager">GameManager<a class="headerlink" href="#GameManager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.game_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">GameManager</span>
+</code></pre></div>
+<p>Built on <code>EventDispatcher</code>, so it can do everything that it can do.</p>
+<p>Base class of all managers. Subclass it in Cython and override <code>allocate</code>
+to add a manager of your own with GameWorld.register_manager.</p>
+<p><strong>Methods of GameManager</strong></p>
+<h4 id="GameManager.allocate"><code>allocate(master_buffer, gameworld)</code><a class="headerlink" href="#GameManager.allocate" title="Permanent link">&para;</a></h4>
+<p>The GameManager should override and implement this function if it
+needs to allocate memory. This function will be called by
+GameWorld.allocate.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>master_buffer</code> (Buffer): The buffer from which the space for the
+  entity IndexedMemoryZone will be allocated.</p>
+</li>
+<li>
+<p><code>gameworld</code> (GameWorld): The GameWorld instance.</p>
+</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>int</code>: The amount of memory allocated by the system.</li>
+</ul>
+<h4 id="GameManager.deallocate"><code>deallocate(master_buffer, gameworld)</code><a class="headerlink" href="#GameManager.deallocate" title="Permanent link">&para;</a></h4>
+<p>The GameManager should override and implement this function to
+free previouslly allocated resources.</p>
+<h2 id="kivent_coremanagerssystem_manager">kivent_core.managers.system_manager<a class="headerlink" href="#kivent_coremanagerssystem_manager" title="Permanent link">&para;</a></h2>
+<p>The register of all GameSystem in a GameWorld.</p>
+<p>The SystemManager translates a system_id to the index of the system, and stores
+the order in which systems are updated and how many components each needs in
+each zone. SystemConfig holds these numbers for one system.</p>
+<h3 id="ZoneConfig">ZoneConfig<a class="headerlink" href="#ZoneConfig" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZoneConfig</span>
+</code></pre></div>
+<p>Stores the configuration information for a zone in the GameWorld's
+GameSystems.</p>
+<details class="info">
+<summary>ZoneConfig: only from Cython</summary>
+<ul>
+<li><code>zone_name</code>: Name of the zone.</li>
+<li><code>systems</code>: List of the names of the GameSystem that will reserve space for this zone.</li>
+<li><code>count</code>: Number of entities in this zone.</li>
+</ul>
+</details>
+<h3 id="ZoneAlreadyAddedError">ZoneAlreadyAddedError<a class="headerlink" href="#ZoneAlreadyAddedError" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">ZoneAlreadyAddedError</span>
+</code></pre></div>
+<p>Raised when a zone is added that already exists.</p>
+<h3 id="SystemAlreadyAddedError">SystemAlreadyAddedError<a class="headerlink" href="#SystemAlreadyAddedError" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemAlreadyAddedError</span>
+</code></pre></div>
+<p>Raised when a system is added with a system_id that is already in use.</p>
+<h3 id="SystemConfig">SystemConfig<a class="headerlink" href="#SystemConfig" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemConfig</span>
+</code></pre></div>
+<p>Organizes the ZoneConfigs for a GameWorld. Responsible for adding
+new zones to the GameWorld and adding systems to those zones.</p>
+<p><strong>Methods of SystemConfig</strong></p>
+<h4 id="SystemConfig.get_config_dict"><code>get_config_dict(system_name)</code><a class="headerlink" href="#SystemConfig.get_config_dict" title="Permanent link">&para;</a></h4>
+<p>Returns the config_dict for a specific system_name. This will be
+a dictionary of zone_name, zone_count pairings. If the default zone,
+'general', is not registered with the Zone it will be inserted
+automatically with a DEFAULT_COUNT.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>system_name</code> (str): Name of the system to get the config dict for.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>config_dict</code> (dict): zone_name, zone_count hashmap that includes
+  all the zones that should be allocated for the given system.</li>
+</ul>
+<h4 id="SystemConfig.add_system_to_zone"><code>add_system_to_zone(system_name, zone_name)</code><a class="headerlink" href="#SystemConfig.add_system_to_zone" title="Permanent link">&para;</a></h4>
+<p>Adds a system to the zone specified. An already added system cannot
+be added again (will raise a SystemAlreadyAddedError).</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>system_name</code> (str): The name of the system to add to the zone.</p>
+</li>
+<li>
+<p><code>zone_name</code> (str): The name of the zone.</p>
+</li>
+</ul>
+<h4 id="SystemConfig.add_zone"><code>add_zone(zone_name, count)</code><a class="headerlink" href="#SystemConfig.add_zone" title="Permanent link">&para;</a></h4>
+<p>Creates a new ZoneConfig object and adds it to the <code>zone_configs</code>
+dictionary. A ZoneAlreadyAddedError will be raised if the zone_name
+has been previously used.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>zone_name</code> (str): The name of the zone to add.</p>
+</li>
+<li>
+<p><code>count</code> (int): The number of entities the zone will contain.</p>
+</li>
+</ul>
+<details class="info">
+<summary>SystemConfig: only from Cython</summary>
+<ul>
+<li><code>zone_configs</code>: Hashmap of ZoneConfig objects stored by keys of the zone_name (str).</li>
+</ul>
+</details>
+<h3 id="TooManySystemsError">TooManySystemsError<a class="headerlink" href="#TooManySystemsError" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">TooManySystemsError</span>
+</code></pre></div>
+<p>Raised when there are more systems than <code>system_count</code> of the GameWorld
+allows.</p>
+<h3 id="SystemManager">SystemManager<a class="headerlink" href="#SystemManager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.system_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">SystemManager</span>
+</code></pre></div>
+<p>Built on <a href="./#GameManager">GameManager</a>, so it can do everything that it can do.</p>
+<p>Manages the GameSystems attached to the GameWorld as well as the zone
+configuration for systems which use the IndexedMemoryZone for holding
+entity data. Supports dictionary style key access of systems directly.
+There are two types of GameSystem in KivEnt, systems with components, and
+systems without. The GameWorld will reserve <code>system_count</code> spaces for
+components for each Entity, meaning that we cannot have more than
+<code>system_count</code> number of GameSystems that expect to attach components.
+This value will typically be set with <code>set_system_count</code> as part of
+GameWorld initialization. If <code>set_system_count</code> is not called,
+system_count will be system_manager.DEFAULT_SYSTEM_COUNT. Component systems
+will take up the first N spaces in the systems list, with non-component
+systems appearing afterwards. There is no limit to the number of
+non-component GameSystem.</p>
+<p><strong>Variables of SystemManager</strong></p>
+<h4 id="SystemManager.update_order"><code>update_order</code><a class="headerlink" href="#SystemManager.update_order" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>*Accessible from Python*. Provides a list of indices that dictate
+the order the GameWorld should update the systems in. When setting
+provide the system_name and internally the appropriate index will be
+found. From cython you can work directly with the <code>_update_order</code>
+attribute.</p>
+<p><strong>Methods of SystemManager</strong></p>
+<h4 id="SystemManager.add_zone"><code>add_zone(zone_name, count)</code><a class="headerlink" href="#SystemManager.add_zone" title="Permanent link">&para;</a></h4>
+<p>Adds a new zone to the <code>system_config</code>.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>zone_name</code> (str): Name of the zone to be added.</p>
+</li>
+<li>
+<p><code>count</code> (unsigned int): Number of entities to add.</p>
+</li>
+</ul>
+<h4 id="SystemManager.allocate"><code>allocate(master_buffer, gameworld)</code><a class="headerlink" href="#SystemManager.allocate" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>master_buffer</code> (Buffer): The buffer from which the space for the
+  entity IndexedMemoryZone will be allocated.</p>
+</li>
+<li>
+<p><code>gameworld</code> (GameWorld): The GameWorld for your application.</p>
+</li>
+</ul>
+<h4 id="SystemManager.set_system_count"><code>set_system_count(system_count)</code><a class="headerlink" href="#SystemManager.set_system_count" title="Permanent link">&para;</a></h4>
+<p>Set the system_count, which is the number of systems that will
+have space allocated for containing components in the gameworld.entities
+IndexedMemoryZone. Should be set as part of GameWorld.allocate.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>system_count</code> (unsigned int): Number of systems to reserve space
+  for components.</li>
+</ul>
+<h4 id="SystemManager.add_system"><code>add_system(system_name, system)</code><a class="headerlink" href="#SystemManager.add_system" title="Permanent link">&para;</a></h4>
+<p>Adds a new system to the manager. If the system have do_components
+is True, <code>current_count</code> will need to be less than <code>system_count</code>
+or a TooManySystemsError will be raised. There is no limit to number
+of GameSystem that do not do_components. By default the system will be
+added to the end of the <code>update_order</code>. If you wish to change the
+order in which systems are updated set the <code>update_order</code> manually
+after adding all systems.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>system_name</code> (str): The name of the system being added.</p>
+</li>
+<li>
+<p><code>system</code> (GameSystem): Reference to the actual system being added.</p>
+</li>
+</ul>
+<h4 id="SystemManager.get_system_config_dict"><code>get_system_config_dict(system_name)</code><a class="headerlink" href="#SystemManager.get_system_config_dict" title="Permanent link">&para;</a></h4>
+<p>Gets the config dict for a specific system_name from
+<code>system_config</code>, which is a zone_name, zone_count pairing for each
+zone that system will allocate.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>system_name</code> (str): Name of the system to get the config_dict for</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>config_dict</code> (dict): zone_name, zone_count pairing for the system.</li>
+</ul>
+<h4 id="SystemManager.remove_system"><code>remove_system(system_name)</code><a class="headerlink" href="#SystemManager.remove_system" title="Permanent link">&para;</a></h4>
+<p>Removes an existing system from the system_manager.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>system_name</code> (str): Name of the system to removed</li>
+</ul>
+<h4 id="SystemManager.configure_system_allocation"><code>configure_system_allocation(system_name)</code><a class="headerlink" href="#SystemManager.configure_system_allocation" title="Permanent link">&para;</a></h4>
+<p>Configures a GameSystem with the <code>system_config</code> using the
+GameSystem.zones list property. The GameSystem will be registered to
+use all zones who have their name listed in zones. This should be called
+during GameWorld.allocate after SystemManager.add_system has been
+called.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>system_name</code> (str): name of the system to be configured</li>
+</ul>
+<details class="info">
+<summary>SystemManager: only from Cython</summary>
+<ul>
+<li><code>systems</code>: List of the currently active systems, unused slots will have a value of None.</li>
+<li><code>zones</code>: Number of entities of every zone by name.</li>
+<li><code>system_index</code>: Maps the name of the systems to their index in the systems list, which corresponds to the component index in the gameworld.entities IndexedMemoryZone.</li>
+<li><code>initialized</code>: True after <code>set_system_count</code> was called.</li>
+<li><code>free_indices</code>: List used internally to track component system slots that have had their system removed and are available for reuse.</li>
+<li><code>free_non_component_indices</code>: List used internally to track slots for systems that have been removed that do not use components.</li>
+<li><code>first_non_component_index</code>: Start of the non-component systems in the systems list.</li>
+<li><code>system_count</code>: The number of component systems with space reserved in the gameworld.entities IndexedMemoryZone.</li>
+<li><code>current_count</code>: The number of component systems currently in use.</li>
+<li><code>system_config</code>: Manages the zone counts for each GameSystem that makes use of the IndexedMemoryZone.</li>
+<li><code>get_system_index(system_name)</code>: Cython typed function for retrieving the system_index from the system_name. Only usable from Cython.</li>
+</ul>
+</details>
+<h2 id="kivent_coremanagersentity_manager">kivent_core.managers.entity_manager<a class="headerlink" href="#kivent_coremanagersentity_manager" title="Permanent link">&para;</a></h2>
+<p>The memory behind every entity.</p>
+<p>The EntityManager hands out entity ids, and stores for every entity which
+component belongs to it in which GameSystem. It is used by the GameWorld; a
+game rarely needs to work with it directly.</p>
+<h3 id="EntityManager">EntityManager<a class="headerlink" href="#EntityManager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.entity_manager</span><span class="w"> </span><span class="kn">import</span> <span class="n">EntityManager</span>
+</code></pre></div>
+<p>Built on <a href="./#GameManager">GameManager</a>, so it can do everything that it can do.</p>
+<p>The EntityManager will keep track of the entities in your GameWorld.
+An Entity is technically nothing more than an entry in an array of
+unsigned int. The entity is made up of system_count + 1 entries.
+The first entry is the actual identity of the entity, if it is inactive
+this will be &lt;unsigned int&gt;-1.
+The rest of the entries will correspond to the components of your
+GameSystem with do_components set to True. When a component is active its
+id will be stored here, if it is inactive the entry will be
+&lt;unsigned int&gt;-1.</p>
+<p>This means technically there is a limit to the number of components and
+entities you can have at 4,294,967,294. It is however extremely unlikely
+your game will consist of this many entities or components. Probably KivEnt
+will also be hopelessly overwhelmed.</p>
+<p>EntityManager is typically allocated as part of your GameWorld.allocate.</p>
+<p><strong>Methods of EntityManager</strong></p>
+<h4 id="EntityManager.allocate"><code>allocate(master_buffer, gameworld)</code><a class="headerlink" href="#EntityManager.allocate" title="Permanent link">&para;</a></h4>
+<p>Overrides GameManager's allocate. Reserves the memory for all entities.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>master_buffer</code> (Buffer): The buffer the memory is taken from.</p>
+</li>
+<li>
+<p><code>reserve_counts</code> (dict): Number of entities for each zone.</p>
+</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>unsigned int</code>: Number of bytes that were allocated.</li>
+</ul>
+<h4 id="EntityManager.get_entity_entry"><code>get_entity_entry(entity_id)</code><a class="headerlink" href="#EntityManager.get_entity_entry" title="Permanent link">&para;</a></h4>
+<p>Will return a list of <code>system_count</code> items corresponding to all
+the indices that make up the entity. If a value is 4,294,967,295,
+which is &lt;unsigned int&gt;-1, that component is inactive. If the first
+value is &lt;unsigned int&gt;-1 the entity itself is currently inactive.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>entity_id</code> (unsigned int): Identity of the entity to return.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>list of ints</code>: The component_id of each of the GameSystem with
+  do_components.</li>
+</ul>
+<h4 id="EntityManager.get_active_entity_count"><code>get_active_entity_count()</code><a class="headerlink" href="#EntityManager.get_active_entity_count" title="Permanent link">&para;</a></h4>
+<p>Returns the number of all currently active entities.</p>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>unsigned int</code>: active entity count.</li>
+</ul>
+<h4 id="EntityManager.get_active_entity_count_in_zone"><code>get_active_entity_count_in_zone(zone)</code><a class="headerlink" href="#EntityManager.get_active_entity_count_in_zone" title="Permanent link">&para;</a></h4>
+<p>Returns the number of currently active entities for the given zone.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>zone</code> (str): The zone name.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>unsigned int</code>: active entity count in the given zone.</li>
+</ul>
+<p>Will raise a <code>ValueError</code> exception if the given zone does not exists.</p>
+<details class="info">
+<summary>EntityManager: only from Cython</summary>
+<ul>
+<li><code>memory_index</code>: Zoned memory for storing the Entity indices.</li>
+<li><code>system_count</code>: The number of slots reserved per Entitywill be one more than the initialization system_count arg as the first entry is used internally to determine whether an entity is active.</li>
+<li><code>clear_entity(entity_id)</code>: Clears an entity, setting all slots to &lt;unsigned int&gt;-1.</li>
+<li><code>get_size()</code>: Returns the size of the IndexedMemoryZone in bytes.</li>
+<li><code>set_component(entity_id, component_id, system_id)</code>: Sets the component_id for the system at system_id in the entity data for Entity entity_id. Typically called by the GameSystem create_component automatically as part of initializing an entity. If you wish to change a component you should use the GameSystem's remove_component and create_component rather than manually calling this function, unless you really know the implications of what you are doing.</li>
+<li><code>set_entity_active(entity_id)</code>: Marks the Entity at entity_id as active. This means that the first entry for that entity has been set to the entity_id instead of &lt;unsigned int&gt;-1. Typically called internally as part of <code>generate_entity</code>.</li>
+<li><code>generate_entity(zone)</code>: Activates a new entity in zone of **memory_index. Typically called internally as part of GameWorld.get_entity</li>
+<li><code>remove_entity(entity_id)</code>: Removes an entity from the <code>memory_index</code>, will mark as inactive and free the associated memory for reuse. Will clear the entity before freeing.</li>
+</ul>
+</details>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../screens/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Screens">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Screens
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cymunk/" class="md-footer__link md-footer__link--next" aria-label="Next: Physics (kivent_cymunk)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Physics (kivent_cymunk)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

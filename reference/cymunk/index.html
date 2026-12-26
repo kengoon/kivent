@@ -1,0 +1,3933 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Things that bump, and things you can grab.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/cymunk/">
+      
+      
+        <link rel="prev" href="../managers/">
+      
+      
+        <link rel="next" href="../particles/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Physics (kivent_cymunk) reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Physics (kivent_cymunk) reference">
+    <meta property="og:description" content="Things that bump, and things you can grab.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/cymunk/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#physics-kivent_cymunk" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Physics (kivent_cymunk) reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_cymunkphysics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_cymunk.physics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_cymunk.physics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#PhysicsComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PhysicsComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#CymunkPhysics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkPhysics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_cymunkinteraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_cymunk.interaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_cymunk.interaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#CymunkTouchComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkTouchComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#CymunkTouchSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkTouchSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringAIComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringAIComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringAISystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringAISystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_cymunkphysics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_cymunk.physics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_cymunk.physics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#PhysicsComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PhysicsComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#CymunkPhysics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkPhysics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_cymunkinteraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_cymunk.interaction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_cymunk.interaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#CymunkTouchComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkTouchComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#CymunkTouchSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CymunkTouchSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringAIComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringAIComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#SteeringAISystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SteeringAISystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="physics-kivent_cymunk">Physics (kivent_cymunk)<a class="headerlink" href="#physics-kivent_cymunk" title="Permanent link">&para;</a></h1>
+<p>Things that bump, and things you can grab.</p>
+<p>The guide <a href="../../guides/cymunk/">Bumping with Cymunk</a> shows how to use them.</p>
+<h2 id="kivent_cymunkphysics">kivent_cymunk.physics<a class="headerlink" href="#kivent_cymunkphysics" title="Permanent link">&para;</a></h2>
+<p>The physics system, which connects entities with a Cymunk space.</p>
+<p>PhysicsComponent holds the body and the shapes of an entity. CymunkPhysics owns
+the space, steps it in every update, and writes the position and angle of every
+body to the position and rotate components.</p>
+<h3 id="PhysicsComponent">PhysicsComponent<a class="headerlink" href="#PhysicsComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhysicsComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The PhysicsComponent mainly exposes the ability to retrieve cymunk
+objects. You will want to review the documentation for the various parts of
+cymunk (and <a href="https://chipmunk-physics.net/">Chipmunk2D's documentation</a>)
+to properly use this system.</p>
+<p><strong>Variables of PhysicsComponent</strong></p>
+<h4 id="PhysicsComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#PhysicsComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity_id this component is currently associated
+with. Will be &lt;unsigned int&gt;-1 if the component is unattached.</p>
+<h4 id="PhysicsComponent.body"><code>body</code><a class="headerlink" href="#PhysicsComponent.body" title="Permanent link">&para;</a></h4>
+<p><small>Body, you can read and change it</small></p>
+<p>Returns the <code>cymunk.Body</code> for your physics component. Only set
+this if you are handling the adding and removal of your physics body
+from the cymunk.Space yourself.</p>
+<h4 id="PhysicsComponent.unit_vector"><code>unit_vector</code><a class="headerlink" href="#PhysicsComponent.unit_vector" title="Permanent link">&para;</a></h4>
+<p><small>tuple, read only</small></p>
+<p>Returns the current unit_vector describing the heading of your
+physics body. Does not support setting only getting.</p>
+<h4 id="PhysicsComponent.shapes"><code>shapes</code><a class="headerlink" href="#PhysicsComponent.shapes" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>Returns a list of the shapes attached to the body. Be careful
+when setting to appropriately handle the shapes being added or removed
+from the <code>body</code>.</p>
+<h4 id="PhysicsComponent.shape_type"><code>shape_type</code><a class="headerlink" href="#PhysicsComponent.shape_type" title="Permanent link">&para;</a></h4>
+<p><small>str, you can read and change it</small></p>
+<p>The type of shape this components <code>body</code> was initialized with.
+Only set if you have been modifying your <code>body</code> manually and you know
+what you're doing.</p>
+<h3 id="CymunkPhysics">CymunkPhysics<a class="headerlink" href="#CymunkPhysics" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.physics</span><span class="w"> </span><span class="kn">import</span> <span class="n">CymunkPhysics</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On:
+<code>PositionSystem2D</code>,
+<code>RotateSystem2D</code>,
+<code>CymunkPhysics</code></p>
+<p>CymunkPhysics is a <code>GameSystem</code> that interacts with the
+Cymunk Port of the <a href="https://chipmunk-physics.net/">Chipmunk2d Physics Engine</a>.  Check the <a href="https://chipmunk-physics.net/documentation.php">docs for Chipmunk2d</a> to get an
+overview of how to work with Cymunk.</p>
+<p>This GameSystem is dependent on the
+<code>PositionComponent2D</code>
+and <code>RotateComponent2D</code>
+in addition to its own component. It will write out the position
+and rotation of the <code>cymunk.Body</code> associated with your entity every
+frame to these components.</p>
+<p><strong>Variables of CymunkPhysics</strong></p>
+<h4 id="CymunkPhysics.system_id"><code>system_id</code><a class="headerlink" href="#CymunkPhysics.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'cymunk_physics'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="CymunkPhysics.gravity"><code>gravity</code><a class="headerlink" href="#CymunkPhysics.gravity" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>(0, 0)</code></small></p>
+<p>The (x, y) gravity vector for the space.</p>
+<h4 id="CymunkPhysics.updateable"><code>updateable</code><a class="headerlink" href="#CymunkPhysics.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="CymunkPhysics.iterations"><code>iterations</code><a class="headerlink" href="#CymunkPhysics.iterations" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>2</code></small></p>
+<p>Number of solving iterations for the Space</p>
+<h4 id="CymunkPhysics.sleep_time_threshold"><code>sleep_time_threshold</code><a class="headerlink" href="#CymunkPhysics.sleep_time_threshold" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>5.0</code></small></p>
+<p>How long a Body is inactive in order to be slept in the space</p>
+<h4 id="CymunkPhysics.collision_slop"><code>collision_slop</code><a class="headerlink" href="#CymunkPhysics.collision_slop" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>.25</code></small></p>
+<p>Collision_slop for the Space; i.e. how much collisions can overlap.</p>
+<h4 id="CymunkPhysics.damping"><code>damping</code><a class="headerlink" href="#CymunkPhysics.damping" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>1.0</code></small></p>
+<p>Damping for the Space. This is sort of like a global kind of friction. All
+velocities will be reduced to <code>damping*initial_velocity</code> every update
+tick.</p>
+<h4 id="CymunkPhysics.type_size"><code>type_size</code><a class="headerlink" href="#CymunkPhysics.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(PhysicsStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="CymunkPhysics.component_type"><code>component_type</code><a class="headerlink" href="#CymunkPhysics.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>PhysicsComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="CymunkPhysics.processor"><code>processor</code><a class="headerlink" href="#CymunkPhysics.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="CymunkPhysics.ignore_groups"><code>ignore_groups</code><a class="headerlink" href="#CymunkPhysics.ignore_groups" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[]</code></small></p>
+<p>List of collision_type that <code>query_bb</code> and <code>query_segment</code> leave out of
+their results.</p>
+<h4 id="CymunkPhysics.system_names"><code>system_names</code><a class="headerlink" href="#CymunkPhysics.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['cymunk_physics','position', 'rotate']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="CymunkPhysics.space"><code>space</code><a class="headerlink" href="#CymunkPhysics.space" title="Permanent link">&para;</a></h4>
+<p><small>ObjectProperty, read only</small></p>
+<p>The Cymunk Space the physics system is using</p>
+<p><strong>Methods of CymunkPhysics</strong></p>
+<h4 id="CymunkPhysics.register_collision_type"><code>register_collision_type(type_name)</code><a class="headerlink" href="#CymunkPhysics.register_collision_type" title="Permanent link">&para;</a></h4>
+<p>Reserves a collision_type. Use it for the shapes of entities and in
+<code>add_collision_handler</code>.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>type_name</code> (str): Name for the type. It can be looked up in
+  collision_type_index.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>int</code>: The new collision_type.</li>
+</ul>
+<h4 id="CymunkPhysics.add_collision_handler"><code>add_collision_handler(type_a, type_b, begin_func=None, pre_solve_func=None, post_solve_func=None, separate_func=None)</code><a class="headerlink" href="#CymunkPhysics.add_collision_handler" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>type_a</code> (int): the collision_type for the first Shape in the
+  collision</p>
+</li>
+<li>
+<p><code>type_b</code> (int): the collision_type for the second Shape in the
+  collision</p>
+</li>
+</ul>
+<p><strong>You can also give it:</strong></p>
+<ul>
+<li>
+<p><code>begin_func</code> (function): called (once) when collision between 2
+  shapes first begins</p>
+</li>
+<li>
+<p><code>pre_solve_func</code> (function): called before every solve of the physics
+  space where a collision persists</p>
+</li>
+<li>
+<p><code>post_solve_func</code> (function): called after every solve of the physics
+  space where a collision persists</p>
+</li>
+<li>
+<p><code>separate_func</code> (function): called (once) when collision between 2
+  shapes ends.</p>
+</li>
+</ul>
+<p>Function to add collision handlers for collisions between
+pairs of collision_type. Collision functions
+for begin_func and pre_solve_func should return True if you want
+the collision to be solved, and False if you want the collisions
+to be ignored</p>
+<p>Functions should accept args: space, arbiter
+You can then retrieve the <code>entity_id</code>'s of the colliding shapes with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">first_id</span> <span class="o">=</span> <span class="n">arbiter</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">data</span>
+<span class="n">second_id</span> <span class="o">=</span> <span class="n">arbiter</span><span class="o">.</span><span class="n">shapes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">data</span>
+</code></pre></div>
+<h4 id="CymunkPhysics.on_gravity"><code>on_gravity(instance, value)</code><a class="headerlink" href="#CymunkPhysics.on_gravity" title="Permanent link">&para;</a></h4>
+<p>Event handler that sets the gravity of <code>space</code>.</p>
+<h4 id="CymunkPhysics.on_damping"><code>on_damping(instance, value)</code><a class="headerlink" href="#CymunkPhysics.on_damping" title="Permanent link">&para;</a></h4>
+<p>Event handler that sets the damping of <code>space</code>.</p>
+<h4 id="CymunkPhysics.init_physics"><code>init_physics()</code><a class="headerlink" href="#CymunkPhysics.init_physics" title="Permanent link">&para;</a></h4>
+<p>Internal function that handles initalizing the Cymunk Space</p>
+<h4 id="CymunkPhysics.query_segment"><code>query_segment(vect_start, vect_end)</code><a class="headerlink" href="#CymunkPhysics.query_segment" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>vect_start</code> (tuple): (x1, y1) start point of segment.</p>
+</li>
+<li>
+<p><code>vect_end</code> (tuple): (x2, y2) end point of segment.</p>
+</li>
+</ul>
+<p>Queries collisions between (x1, y1) and (x2, y2)</p>
+<h4 id="CymunkPhysics.query_bb"><code>query_bb(box_to_query, ignore_groups=[])</code><a class="headerlink" href="#CymunkPhysics.query_bb" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>box_to_query</code> (list): should be a list of [x, y, x+w, y+h] where
+  x, y is the bottom left hand corner of the box, and w, h is
+  the width and height of the box.</li>
+</ul>
+<p><strong>You can also give it:</strong></p>
+<ul>
+<li><code>ignore_groups</code> (list): list of collision_types to ignore during
+  this query.</li>
+</ul>
+<p>Queries collisions inside a box.</p>
+<h4 id="CymunkPhysics.init_component"><code>init_component(component_index, entity_id, zone_name, args)</code><a class="headerlink" href="#CymunkPhysics.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): dict containing the kwargs required in order to
+  initialize a Cymunk Body with one or more Shape attached. Shape
+  types supported are 'box', 'circle', 'poly', and 'segment'.</li>
+</ul>
+<p>The args dict looks like:</p>
+<div class="highlight"><pre><span></span><code><span class="n">args</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'entity_id'</span><span class="p">:</span> <span class="nb">id</span><span class="p">,</span>
+    <span class="s1">'main_shape'</span><span class="p">:</span> <span class="n">string_shape_name</span><span class="p">,</span>
+    <span class="s1">'velocity'</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+    <span class="s1">'vel_limit'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'position'</span><span class="p">:</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span>
+    <span class="s1">'angle'</span><span class="p">:</span> <span class="n">radians</span><span class="p">,</span>
+    <span class="s1">'angular_velocity'</span><span class="p">:</span> <span class="n">radians</span><span class="p">,</span>
+    <span class="s1">'ang_vel_limit'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'mass'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'col_shapes'</span><span class="p">:</span> <span class="p">[</span><span class="n">col_shape_dicts</span><span class="p">],</span>
+    <span class="s1">'moment'</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">}</span>
+</code></pre></div>
+<p>moment (if not specified) will be computed from component shapes</p>
+<p>The col_shape_dicts look like:</p>
+<div class="highlight"><pre><span></span><code><span class="n">col_shape_dict</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'shape_type'</span><span class="p">:</span> <span class="n">string_shape_name</span><span class="p">,</span>
+    <span class="s1">'elasticity'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'collision_type'</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="s1">'shape_info'</span><span class="p">:</span> <span class="n">shape_specific_dict</span>
+    <span class="p">}</span>
+</code></pre></div>
+<p>shape_info dicts looke like this, depending on their shape:</p>
+<div class="highlight"><pre><span></span><code><span class="n">box</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'width'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'height'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'mass'</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">}</span>
+
+<span class="n">circle</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'inner_radius'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'outer_radius'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'mass'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'offset'</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="p">}</span>
+
+<span class="n">poly</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'mass'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'vertices'</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+    <span class="s1">'offset'</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">)}</span>
+
+<span class="n">segment</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'mass'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="s1">'a'</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+    <span class="s1">'b'</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+    <span class="s1">'radius'</span><span class="p">:</span> <span class="nb">float</span> <span class="p">(</span><span class="n">beveling</span> <span class="n">radius</span> <span class="k">for</span> <span class="n">segment</span><span class="p">),</span>
+    <span class="p">}</span>
+
+<span class="n">If</span> <span class="n">you</span> <span class="n">want</span> <span class="n">a</span> <span class="n">solid</span> <span class="n">circle</span> <span class="nb">set</span> <span class="n">inner_radius</span> <span class="n">to</span> <span class="mf">0.</span>
+</code></pre></div>
+<h4 id="CymunkPhysics.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#CymunkPhysics.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component at <code>component_index</code> to its default values, so
+that it can be used by the next entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  cleared.</li>
+</ul>
+<h4 id="CymunkPhysics.create_component"><code>create_component(entity_id, zone_name, args)</code><a class="headerlink" href="#CymunkPhysics.create_component" title="Permanent link">&para;</a></h4>
+<p>Overrides GameSystem's create_component. Also writes the position and
+angle of the new body to the position and rotate components, which the
+entity needs to have already.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>entity_id</code> (unsigned int): The entity the component is for.</p>
+</li>
+<li>
+<p><code>zone_name</code> (str): Zone of the entity.</p>
+</li>
+<li>
+<p><code>args</code> (dict): See <code>init_component</code>.</p>
+</li>
+</ul>
+<h4 id="CymunkPhysics.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#CymunkPhysics.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the shapes and the body from the space before the component is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<h4 id="CymunkPhysics.update"><code>update(dt)</code><a class="headerlink" href="#CymunkPhysics.update" title="Permanent link">&para;</a></h4>
+<p>Handles update of the cymunk space and updates the component data
+for position and rotate components.</p>
+<details class="info">
+<summary>CymunkPhysics: only from Cython</summary>
+<ul>
+<li><code>bb_query_result</code>: Entities found by the last <code>query_bb</code>.</li>
+<li><code>on_screen_result</code>: Not used.</li>
+<li><code>segment_query_result</code>: Results of the last <code>query_segment</code>.</li>
+<li><code>collision_type_count</code>: Number of types from <code>register_collision_type</code>, used as the next type.</li>
+<li><code>collision_type_index</code>: Types from <code>register_collision_type</code> by name.</li>
+</ul>
+</details>
+<h2 id="kivent_cymunkinteraction">kivent_cymunk.interaction<a class="headerlink" href="#kivent_cymunkinteraction" title="Permanent link">&para;</a></h2>
+<p>Systems that move physics entities.</p>
+<p>CymunkTouchSystem lets the user drag them with a finger. SteeringSystem drives
+them to a target. SteeringAISystem chooses that target, so that they follow
+another entity.</p>
+<h3 id="CymunkTouchComponent">CymunkTouchComponent<a class="headerlink" href="#CymunkTouchComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">CymunkTouchComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The CymunkTouchComponent keeps track of a PivotJoint and a Body that has
+not been added to the cymunk Space in order to control physics objects
+actually added to the world. The PivotJoint is bound to the <code>touch_body</code>
+of this component and the Body of the touched Entity.</p>
+<p><strong>Variables of CymunkTouchComponent</strong></p>
+<h4 id="CymunkTouchComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#CymunkTouchComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity_id this component is currently associated
+with. Will be &lt;unsigned int&gt;-1 if the component is unattached.</p>
+<h4 id="CymunkTouchComponent.max_force"><code>max_force</code><a class="headerlink" href="#CymunkTouchComponent.max_force" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Maximum force the joint can exert on the attached body.</p>
+<h4 id="CymunkTouchComponent.error_bias"><code>error_bias</code><a class="headerlink" href="#CymunkTouchComponent.error_bias" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The rate at which the joint is corrected.</p>
+<h4 id="CymunkTouchComponent.touch_body"><code>touch_body</code><a class="headerlink" href="#CymunkTouchComponent.touch_body" title="Permanent link">&para;</a></h4>
+<p><small>Body, you can read and change it</small></p>
+<p>This is a rogue body (unattached to the space) that influences
+another Body through a cymunk.constraint interaction.</p>
+<h4 id="CymunkTouchComponent.pivot"><code>pivot</code><a class="headerlink" href="#CymunkTouchComponent.pivot" title="Permanent link">&para;</a></h4>
+<p><small>PivotJoint, you can read and change it</small></p>
+<p>The constraint that acts on this body and the one it is
+attached to.</p>
+<h3 id="CymunkTouchSystem">CymunkTouchSystem<a class="headerlink" href="#CymunkTouchSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">CymunkTouchSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: PositionSystem2D, CymunkTouchSystem</p>
+<p>The CymunkTouchSystem provides a way to interact with the entities in a
+CymunkPhysics GameSystem, either through touches or mouse clicks. Touched
+entities will be 'dragged'. This system will generate new entities when
+receiving an on_touch_down event that collides with an entity in the
+space of the CymunkPhysics GameSystem with system_id: <code>physics_system</code>.</p>
+<p>The entities will be generated in zone <code>zone_to_use</code> so make sure to set
+this up appropriately. This zone should not need more than 100 entities
+unless you are planning on receiving very many simultaneous touches.</p>
+<p>This system will be dependent on its own component and a
+PositionComponent2D (default system_id: 'position') for processing.</p>
+<p><strong>Variables of CymunkTouchSystem</strong></p>
+<h4 id="CymunkTouchSystem.system_id"><code>system_id</code><a class="headerlink" href="#CymunkTouchSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'cymunk_touch'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="CymunkTouchSystem.physics_system"><code>physics_system</code><a class="headerlink" href="#CymunkTouchSystem.physics_system" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'cymunk_physics'</code></small></p>
+<p>Name (system_id) of the physics system to use with this system. Defaults to
+'cymunk_physics'.</p>
+<h4 id="CymunkTouchSystem.updateable"><code>updateable</code><a class="headerlink" href="#CymunkTouchSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="CymunkTouchSystem.touch_radius"><code>touch_radius</code><a class="headerlink" href="#CymunkTouchSystem.touch_radius" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>20.</code></small></p>
+<p>Size of the touch query to see which entities we are touching. Defaults to
+20.</p>
+<h4 id="CymunkTouchSystem.max_force"><code>max_force</code><a class="headerlink" href="#CymunkTouchSystem.max_force" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>2500000.</code></small></p>
+<p>Maximum force the PivotJoint will be able to exert. Defaults to 2500000.</p>
+<h4 id="CymunkTouchSystem.max_bias"><code>max_bias</code><a class="headerlink" href="#CymunkTouchSystem.max_bias" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>10000.</code></small></p>
+<p>The rate at which the joints for touch entities will be corrected. Defaults
+to 10000.</p>
+<h4 id="CymunkTouchSystem.ignore_groups"><code>ignore_groups</code><a class="headerlink" href="#CymunkTouchSystem.ignore_groups" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[]</code></small></p>
+<p>List of collision_type (int) to ignore when performing the collision query
+in on_touch_down. Defaults to [].</p>
+<h4 id="CymunkTouchSystem.processor"><code>processor</code><a class="headerlink" href="#CymunkTouchSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="CymunkTouchSystem.type_size"><code>type_size</code><a class="headerlink" href="#CymunkTouchSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(CymunkTouchStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="CymunkTouchSystem.component_type"><code>component_type</code><a class="headerlink" href="#CymunkTouchSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>CymunkTouchComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="CymunkTouchSystem.zone_to_use"><code>zone_to_use</code><a class="headerlink" href="#CymunkTouchSystem.zone_to_use" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'touch'</code></small></p>
+<p>Name of the zone to create entities in. Defaults to 'touch'.</p>
+<h4 id="CymunkTouchSystem.system_names"><code>system_names</code><a class="headerlink" href="#CymunkTouchSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['cymunk_touch','position']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<p><strong>Methods of CymunkTouchSystem</strong></p>
+<h4 id="CymunkTouchSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#CymunkTouchSystem.init_component" title="Permanent link">&para;</a></h4>
+<p>The entities for this system are typically generated by its
+on_touch_down event. However, if you do need to create a component
+the args dict looks like:</p>
+<p>You will also definitely want to look over how this GameSystem
+manipulates its components in the on_touch_down, on_touch_move,
+and on_touch_up event handling.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>component_index</code> (unsigned int): Index of the component to be
+  initialized.</p>
+</li>
+<li>
+<p><code>entity_id</code> (usigned int): Identity of the entity we will be
+  adding this component to.</p>
+</li>
+<li>
+<p><code>zone</code> (str): Name of the zone this entities memory will use.</p>
+</li>
+<li>
+<p><code>args</code> (dict): Contains the arguments for creating the PivotJoint.
+  Described below.</p>
+</li>
+</ul>
+<p>Args dict looks like:</p>
+<div class="highlight"><pre><span></span><code><span class="n">args</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'touch_pos'</span><span class="p">:</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span>
+    <span class="c1">#Tuple of the position this touch is occuring at</span>
+
+    <span class="s1">'touched_ent'</span><span class="p">:</span> <span class="p">(</span><span class="n">unsigned</span> <span class="nb">int</span><span class="p">),</span>
+    <span class="c1">#The id of the entity that was touched.</span>
+
+    <span class="s1">'max_bias'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="c1">#The error correction rate for this connection</span>
+
+    <span class="s1">'max_force'</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="c1">#The maximum amount of force this joint can generate.</span>
+    <span class="p">}</span>
+</code></pre></div>
+<h4 id="CymunkTouchSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#CymunkTouchSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Clears the component at <code>component_index</code>. We must set the
+pointers in the C struct to empty and the references in the
+CymunkTouchComponent to None.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Component to remove.</li>
+</ul>
+<h4 id="CymunkTouchSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#CymunkTouchSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Before we clear the component we perform some cleanup on the
+physics objects, removing the _pivot PivotJoint from our Space. We
+also remove our entity from the <code>entity_components</code> aggregator at
+this time.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Component to remove.</li>
+</ul>
+<h4 id="CymunkTouchSystem.on_touch_down"><code>on_touch_down(touch)</code><a class="headerlink" href="#CymunkTouchSystem.on_touch_down" title="Permanent link">&para;</a></h4>
+<p>The touch down handling for the CymunkTouchSystem queries the
+CymunkPhysics GameSystem with system_id: <code>physics_system</code> to see
+if any touches occur withtin a square of x +- <code>touch_radius</code>, y +-
+<code>touch_radius</code>.</p>
+<p>If we do collide with an entity, we will take the first one and
+bind a new rogue body (unattached from the physics Space) together
+with the touched entity's physics Body by creating a PivotJoint.
+The new entity representing the PivotJoint will be created in zone:
+<code>zone_to_use</code>.</p>
+<h4 id="CymunkTouchSystem.on_touch_move"><code>on_touch_move(touch)</code><a class="headerlink" href="#CymunkTouchSystem.on_touch_move" title="Permanent link">&para;</a></h4>
+<p>The touch move handling keeps track of the touch entity generated in
+on_touch_down, updating its position to the new position of the touch.</p>
+<h4 id="CymunkTouchSystem.on_touch_up"><code>on_touch_up(touch)</code><a class="headerlink" href="#CymunkTouchSystem.on_touch_up" title="Permanent link">&para;</a></h4>
+<p>On touch up, if we have previously set the ud['ent_id'] in
+on_touch_down we will remove this entity from the GameWorld as the
+touch is now over.</p>
+<h4 id="CymunkTouchSystem.update"><code>update(dt)</code><a class="headerlink" href="#CymunkTouchSystem.update" title="Permanent link">&para;</a></h4>
+<p>Moves the body of every touch towards the position of the touch.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<h3 id="SteeringComponent">SteeringComponent<a class="headerlink" href="#SteeringComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">SteeringComponent</span>
+</code></pre></div>
+<p>The component associated with SteeringSystem. Holds the target of an entity
+and how it moves there.</p>
+<p><strong>Variables of SteeringComponent</strong></p>
+<h4 id="SteeringComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#SteeringComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity this component belongs to, or &lt;unsigned int&gt;-1
+if it is not in use.</p>
+<h4 id="SteeringComponent.steering_body"><code>steering_body</code><a class="headerlink" href="#SteeringComponent.steering_body" title="Permanent link">&para;</a></h4>
+<p><small>Body, you can read and change it</small></p>
+<p>Body without a shape that is moved by the system. The body of the
+entity is pulled along by the joints.</p>
+<h4 id="SteeringComponent.pivot"><code>pivot</code><a class="headerlink" href="#SteeringComponent.pivot" title="Permanent link">&para;</a></h4>
+<p><small>PivotJoint, you can read and change it</small></p>
+<p>The joint that makes the entity move with the
+steering_body.</p>
+<h4 id="SteeringComponent.gear"><code>gear</code><a class="headerlink" href="#SteeringComponent.gear" title="Permanent link">&para;</a></h4>
+<p><small>GearJoint, you can read and change it</small></p>
+<p>The joint that makes the entity turn with the steering_body.</p>
+<h4 id="SteeringComponent.target"><code>target</code><a class="headerlink" href="#SteeringComponent.target" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>Position (x, y) the entity will go to. <code>active</code> has to be
+True.</p>
+<h4 id="SteeringComponent.turn_speed"><code>turn_speed</code><a class="headerlink" href="#SteeringComponent.turn_speed" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Highest speed of turning, the max_bias of <code>gear</code>.</p>
+<h4 id="SteeringComponent.active"><code>active</code><a class="headerlink" href="#SteeringComponent.active" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>If True, the entity is on its way. It becomes False on arrival.</p>
+<h4 id="SteeringComponent.speed"><code>speed</code><a class="headerlink" href="#SteeringComponent.speed" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Speed of the movement.</p>
+<h4 id="SteeringComponent.stability"><code>stability</code><a class="headerlink" href="#SteeringComponent.stability" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Highest force used for turning, the max_force of <code>gear</code>.</p>
+<h4 id="SteeringComponent.max_force"><code>max_force</code><a class="headerlink" href="#SteeringComponent.max_force" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Highest force used for moving, the max_force of <code>pivot</code>.</p>
+<h4 id="SteeringComponent.do_movement"><code>do_movement</code><a class="headerlink" href="#SteeringComponent.do_movement" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>If False, the entity turns to the target but doesn't move.</p>
+<h3 id="SteeringSystem">SteeringSystem<a class="headerlink" href="#SteeringSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">SteeringSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: SteeringSystem, CymunkPhysics</p>
+<p>Drives entities to a target. An entity turns first, and moves when the
+target is roughly in front of it. It stops when it is closer than the
+arrived_radius.</p>
+<p><strong>Variables of SteeringSystem</strong></p>
+<h4 id="SteeringSystem.physics_system"><code>physics_system</code><a class="headerlink" href="#SteeringSystem.physics_system" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'cymunk_physics'</code></small></p>
+<p>The system_id of the CymunkPhysics system. Note that it is the name, not
+the system.</p>
+<h4 id="SteeringSystem.system_id"><code>system_id</code><a class="headerlink" href="#SteeringSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'steering'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="SteeringSystem.updateable"><code>updateable</code><a class="headerlink" href="#SteeringSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="SteeringSystem.system_names"><code>system_names</code><a class="headerlink" href="#SteeringSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['steering','cymunk_physics']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="SteeringSystem.processor"><code>processor</code><a class="headerlink" href="#SteeringSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="SteeringSystem.type_size"><code>type_size</code><a class="headerlink" href="#SteeringSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(SteeringStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="SteeringSystem.component_type"><code>component_type</code><a class="headerlink" href="#SteeringSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>SteeringComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<p><strong>Methods of SteeringSystem</strong></p>
+<h4 id="SteeringSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#SteeringSystem.init_component" title="Permanent link">&para;</a></h4>
+<p>The entity needs a component in the physics system before this one is
+created.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): All keys are optional:</li>
+</ul>
+<p>'target' (tuple): Where to go. Defaults to (0., 0.).</p>
+<p>'speed' (float): Defaults to 250.</p>
+<p>'arrived_radius' (float): Distance at which the entity has
+arrived. Defaults to 50.</p>
+<p>'do_movement' (bool): Defaults to True.</p>
+<p>'turn_speed' (float): Defaults to 90.</p>
+<p>'stability' (float): Defaults to 360.</p>
+<p>'max_force' (float): Defaults to 1000.</p>
+<p>'gear_error_bias', 'pivot_max_bias', 'pivot_error_Bias'
+(float): Settings of the joints. Default to 0.</p>
+<h4 id="SteeringSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#SteeringSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Clears the component at <code>component_index</code>. We must set the
+pointers in the C struct to empty and the references in the
+CymunkTouchComponent to None.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Component to remove.</li>
+</ul>
+<h4 id="SteeringSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#SteeringSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the joints from the physics space before the component is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<h4 id="SteeringSystem.update"><code>update(dt)</code><a class="headerlink" href="#SteeringSystem.update" title="Permanent link">&para;</a></h4>
+<p>Sets the angle and velocity of every steering_body so that it leads to
+the target.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<h3 id="SteeringAIComponent">SteeringAIComponent<a class="headerlink" href="#SteeringAIComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">SteeringAIComponent</span>
+</code></pre></div>
+<p>The component associated with SteeringAISystem. Holds which entity to
+follow, and at which distance and angle.</p>
+<p><strong>Variables of SteeringAIComponent</strong></p>
+<h4 id="SteeringAIComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#SteeringAIComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity this component belongs to, or &lt;unsigned int&gt;-1
+if it is not in use.</p>
+<h4 id="SteeringAIComponent.target_id"><code>target_id</code><a class="headerlink" href="#SteeringAIComponent.target_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, you can read and change it</small></p>
+<p>The entity to follow. &lt;unsigned int&gt;-1 means none.</p>
+<h4 id="SteeringAIComponent.desired_angle"><code>desired_angle</code><a class="headerlink" href="#SteeringAIComponent.desired_angle" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Side of the target to go to, in radians and relative to its
+angle.</p>
+<h4 id="SteeringAIComponent.desired_distance"><code>desired_distance</code><a class="headerlink" href="#SteeringAIComponent.desired_distance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Distance to keep from the target.</p>
+<h4 id="SteeringAIComponent.angle_variance"><code>angle_variance</code><a class="headerlink" href="#SteeringAIComponent.angle_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How far <code>desired_angle</code> can be from <code>base_angle</code>, in
+radians.</p>
+<h4 id="SteeringAIComponent.distance_variance"><code>distance_variance</code><a class="headerlink" href="#SteeringAIComponent.distance_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How far <code>desired_distance</code> can be from <code>base_distance</code>. The
+entity also stops moving when its distance differs less than this from
+desired_distance.</p>
+<h4 id="SteeringAIComponent.base_distance"><code>base_distance</code><a class="headerlink" href="#SteeringAIComponent.base_distance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Center of the range that <code>desired_distance</code> is picked from.</p>
+<h4 id="SteeringAIComponent.base_angle"><code>base_angle</code><a class="headerlink" href="#SteeringAIComponent.base_angle" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Center of the range that <code>desired_angle</code> is picked from, in
+radians.</p>
+<h4 id="SteeringAIComponent.current_time"><code>current_time</code><a class="headerlink" href="#SteeringAIComponent.current_time" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Time in seconds since the last angle and distance were picked.</p>
+<h4 id="SteeringAIComponent.recalculate_time"><code>recalculate_time</code><a class="headerlink" href="#SteeringAIComponent.recalculate_time" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Time in seconds after which a new angle and distance are picked.</p>
+<h4 id="SteeringAIComponent.query_radius"><code>query_radius</code><a class="headerlink" href="#SteeringAIComponent.query_radius" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Distance in which obstacles are looked for.</p>
+<h3 id="SteeringAISystem">SteeringAISystem<a class="headerlink" href="#SteeringAISystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_cymunk.interaction</span><span class="w"> </span><span class="kn">import</span> <span class="n">SteeringAISystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: SteeringAISystem, SteeringSystem, CymunkPhysics</p>
+<p>Lets entities follow another entity. It picks a random place near the
+target from time to time, corrects it for obstacles, and sets it as the
+target of the SteeringComponent.</p>
+<p><strong>Variables of SteeringAISystem</strong></p>
+<h4 id="SteeringAISystem.system_id"><code>system_id</code><a class="headerlink" href="#SteeringAISystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>"steering_ai"</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="SteeringAISystem.updateable"><code>updateable</code><a class="headerlink" href="#SteeringAISystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="SteeringAISystem.system_names"><code>system_names</code><a class="headerlink" href="#SteeringAISystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['steering_ai', 'steering', 'cymunk_physics']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="SteeringAISystem.processor"><code>processor</code><a class="headerlink" href="#SteeringAISystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="SteeringAISystem.type_size"><code>type_size</code><a class="headerlink" href="#SteeringAISystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(SteeringAIStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="SteeringAISystem.component_type"><code>component_type</code><a class="headerlink" href="#SteeringAISystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>SteeringAIComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="SteeringAISystem.physics_system"><code>physics_system</code><a class="headerlink" href="#SteeringAISystem.physics_system" title="Permanent link">&para;</a></h4>
+<p><small>object</small></p>
+<p>The CymunkPhysics system, which is used to find obstacles. It has to be the
+system itself, not a proxy such as an id in a kv file.</p>
+<p><strong>Methods of SteeringAISystem</strong></p>
+<h4 id="SteeringAISystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#SteeringAISystem.init_component" title="Permanent link">&para;</a></h4>
+<p>The entity needs components in the physics and the steering system as
+well.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): Has to contain 'target' (unsigned int), the
+  entity_id to follow. The other keys are optional:</li>
+</ul>
+<p>'desired_angle' (float): Defaults to radians(180).</p>
+<p>'desired_distance' (float): Defaults to 250.</p>
+<p>'angle_variance' (float): Defaults to radians(45).</p>
+<p>'distance_variance' (float): Defaults to 75.</p>
+<p>'base_distance' (float): Defaults to 250.</p>
+<p>'base_angle' (float): Defaults to 0.</p>
+<p>'query_radius' (float): Defaults to 150.</p>
+<p>'recalculate_time' (float): Defaults to 30.</p>
+<h4 id="SteeringAISystem.update"><code>update(dt)</code><a class="headerlink" href="#SteeringAISystem.update" title="Permanent link">&para;</a></h4>
+<p>Sets the target of the SteeringComponent for every entity that follows
+another.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<h4 id="SteeringAISystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#SteeringAISystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Clears the component at <code>component_index</code>. We must set the
+pointers in the C struct to empty and the references in the
+CymunkTouchComponent to None.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Component to remove.</li>
+</ul>
+<h4 id="SteeringAISystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#SteeringAISystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the component from the aggregator of this system before it is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<details class="info">
+<summary>SteeringAISystem: only from Cython</summary>
+<ul>
+<li><code>calculate_avoid_vector(obstacles, entity_physics, entity_ai)</code>: Returns the average direction of the obstacles. Close and heavy ones count more.</li>
+</ul>
+</details>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../managers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Managers">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Managers
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../particles/" class="md-footer__link md-footer__link--next" aria-label="Next: Particles (kivent_particles)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Particles (kivent_particles)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

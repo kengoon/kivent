@@ -1,0 +1,3880 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Smoke, fire and magic.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/particles/">
+      
+      
+        <link rel="prev" href="../cymunk/">
+      
+      
+        <link rel="next" href="../maps/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Particles (kivent_particles) reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Particles (kivent_particles) reference">
+    <meta property="og:description" content="Smoke, fire and magic.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/particles/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#particles-kivent_particles" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Particles (kivent_particles) reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesemitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.emitter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.emitter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleEmitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleEmitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#EmitterComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmitterComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#TooManyEmitters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TooManyEmitters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#EmitterSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmitterSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.particle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ParticleSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle_renderers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle_renderers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.particle_renderers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle_formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle_formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesemitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.emitter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.emitter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleEmitter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleEmitter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#EmitterComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmitterComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#TooManyEmitters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TooManyEmitters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#EmitterSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EmitterSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.particle">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ParticleSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle_renderers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle_renderers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_particles.particle_renderers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ParticleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParticleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_particlesparticle_formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_particles.particle_formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="particles-kivent_particles">Particles (kivent_particles)<a class="headerlink" href="#particles-kivent_particles" title="Permanent link">&para;</a></h1>
+<p>Smoke, fire and magic.</p>
+<p>The guide <a href="../../guides/particles/">Smoke and fire</a> has an example.</p>
+<h2 id="kivent_particlesemitter">kivent_particles.emitter<a class="headerlink" href="#kivent_particlesemitter" title="Permanent link">&para;</a></h2>
+<p>Emitters, which describe an effect and create its particles.</p>
+<p>A ParticleEmitter holds the settings of one effect. EmitterSystem loads effects
+from files or dicts, attaches them to entities, and asks the ParticleSystem for
+new particles.</p>
+<h3 id="ParticleEmitter">ParticleEmitter<a class="headerlink" href="#ParticleEmitter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.emitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleEmitter</span>
+</code></pre></div>
+<p>The ParticleEmitter class controls the creation of particles for any
+particular effect. You should not create one directly but instead allow
+EmitterSystem to create them for you. Up to a max of MAX_EMITTERS as
+defined in particle_config.pxi can be attached to a single entity.</p>
+<p><strong>Variables of ParticleEmitter</strong></p>
+<h4 id="ParticleEmitter.pos"><code>pos</code><a class="headerlink" href="#ParticleEmitter.pos" title="Permanent link">&para;</a></h4>
+<p><small>list, read only</small></p>
+<p>Position (x, y) the particles are emitted from. Set by the
+EmitterSystem from the position of the entity and <code>pos_offset</code>.</p>
+<h4 id="ParticleEmitter.texture"><code>texture</code><a class="headerlink" href="#ParticleEmitter.texture" title="Permanent link">&para;</a></h4>
+<p><small>str, you can read and change it</small></p>
+<p>The name of the texture being used for this particle as registered
+in resource_managers.TextureManager.</p>
+<h4 id="ParticleEmitter.effect_name"><code>effect_name</code><a class="headerlink" href="#ParticleEmitter.effect_name" title="Permanent link">&para;</a></h4>
+<p><small>str, you can read and change it</small></p>
+<p>The name of this effect, as loaded by EmitterSystem.load_effect or
+EmitterSystem.load_effect_from_data.</p>
+<h4 id="ParticleEmitter.x_offset"><code>x_offset</code><a class="headerlink" href="#ParticleEmitter.x_offset" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The x component of pos_offset.</p>
+<h4 id="ParticleEmitter.y_offset"><code>y_offset</code><a class="headerlink" href="#ParticleEmitter.y_offset" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The y component of pos_offset.</p>
+<h4 id="ParticleEmitter.pos_offset"><code>pos_offset</code><a class="headerlink" href="#ParticleEmitter.pos_offset" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>The (x, y) offset this Emitter should be from the parent
+Entity's position component. This property returns a copy of the data,
+not the data itself. Do not modify returned values directly, instead
+set pos_offset again.</p>
+<h4 id="ParticleEmitter.emit_angle_offset"><code>emit_angle_offset</code><a class="headerlink" href="#ParticleEmitter.emit_angle_offset" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The offset in degrees from the parent Entity's rotate component.</p>
+<h4 id="ParticleEmitter.life_span"><code>life_span</code><a class="headerlink" href="#ParticleEmitter.life_span" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The number of seconds a particle should exist for.</p>
+<h4 id="ParticleEmitter.paused"><code>paused</code><a class="headerlink" href="#ParticleEmitter.paused" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>If True this emitter will not create new particles.</p>
+<h4 id="ParticleEmitter.emitter_type"><code>emitter_type</code><a class="headerlink" href="#ParticleEmitter.emitter_type" title="Permanent link">&para;</a></h4>
+<p><small>int, you can read and change it</small></p>
+<p>The type of the emitter. Should be 0 for gravity emitter, and 1
+for radial emitter.</p>
+<h4 id="ParticleEmitter.number_of_particles"><code>number_of_particles</code><a class="headerlink" href="#ParticleEmitter.number_of_particles" title="Permanent link">&para;</a></h4>
+<p><small>int, you can read and change it</small></p>
+<p>The number of particles this effect should create.</p>
+<h4 id="ParticleEmitter.life_span_variance"><code>life_span_variance</code><a class="headerlink" href="#ParticleEmitter.life_span_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of variance in life_span for an individual particle.</p>
+<h4 id="ParticleEmitter.gravity_x"><code>gravity_x</code><a class="headerlink" href="#ParticleEmitter.gravity_x" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The x component of gravity.</p>
+<h4 id="ParticleEmitter.gravity_y"><code>gravity_y</code><a class="headerlink" href="#ParticleEmitter.gravity_y" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The y component of gravity.</p>
+<h4 id="ParticleEmitter.gravity"><code>gravity</code><a class="headerlink" href="#ParticleEmitter.gravity" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>The amount of gravity that will effect particles if emitter_type
+is 0 (Gravity Emitter). This property returns a copy of the data, not
+the data itself. Do not modify returned values directly, instead set
+gravity again.</p>
+<h4 id="ParticleEmitter.start_scale"><code>start_scale</code><a class="headerlink" href="#ParticleEmitter.start_scale" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The scaling factor for the particles at the beginning of their
+life. Actual size of particle will be scale * size of texture.</p>
+<h4 id="ParticleEmitter.start_scale_variance"><code>start_scale_variance</code><a class="headerlink" href="#ParticleEmitter.start_scale_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of variance in start_scale for an individual
+particle.</p>
+<h4 id="ParticleEmitter.end_scale"><code>end_scale</code><a class="headerlink" href="#ParticleEmitter.end_scale" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The scaling factor for the particles at the end of their life.
+Actual size of particle will be scale * size of texture.</p>
+<h4 id="ParticleEmitter.end_scale_variance"><code>end_scale_variance</code><a class="headerlink" href="#ParticleEmitter.end_scale_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of variance in end_scale for an individual particle.</p>
+<h4 id="ParticleEmitter.emit_angle_variance"><code>emit_angle_variance</code><a class="headerlink" href="#ParticleEmitter.emit_angle_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of variance in the angle offset of a particle.</p>
+<h4 id="ParticleEmitter.start_rotation"><code>start_rotation</code><a class="headerlink" href="#ParticleEmitter.start_rotation" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The starting rotation for a particle in degrees.</p>
+<h4 id="ParticleEmitter.start_rotation_variance"><code>start_rotation_variance</code><a class="headerlink" href="#ParticleEmitter.start_rotation_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variance in starting rotation for individual particles.</p>
+<h4 id="ParticleEmitter.end_rotation"><code>end_rotation</code><a class="headerlink" href="#ParticleEmitter.end_rotation" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The ending rotation for a particle in degrees.</p>
+<h4 id="ParticleEmitter.end_rotation_variance"><code>end_rotation_variance</code><a class="headerlink" href="#ParticleEmitter.end_rotation_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variance in ending rotation for individual particles.</p>
+<h4 id="ParticleEmitter.x_variance"><code>x_variance</code><a class="headerlink" href="#ParticleEmitter.x_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The x component of pos_variance.</p>
+<h4 id="ParticleEmitter.y_variance"><code>y_variance</code><a class="headerlink" href="#ParticleEmitter.y_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The y component of pos_variance.</p>
+<h4 id="ParticleEmitter.pos_variance"><code>pos_variance</code><a class="headerlink" href="#ParticleEmitter.pos_variance" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>The amount of variance from the location of emitter per
+particle. This property returns a copy of the data, not the data
+itself. Do not modify returned values directly, instead set
+pos_variance again.</p>
+<h4 id="ParticleEmitter.speed"><code>speed</code><a class="headerlink" href="#ParticleEmitter.speed" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The speed a particle will be emitted at if the emitter_type is 0
+(Gravity emitter).</p>
+<h4 id="ParticleEmitter.speed_variance"><code>speed_variance</code><a class="headerlink" href="#ParticleEmitter.speed_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variance in speed for particles generated by emitter_type 0
+(Gravity emitter).</p>
+<h4 id="ParticleEmitter.radial_acceleration"><code>radial_acceleration</code><a class="headerlink" href="#ParticleEmitter.radial_acceleration" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of radial acceleration to be applied to particles
+generated by emitter_type 0 (Gravity emitters).</p>
+<h4 id="ParticleEmitter.radial_acceleration_variance"><code>radial_acceleration_variance</code><a class="headerlink" href="#ParticleEmitter.radial_acceleration_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variation in radial_acceleration.</p>
+<h4 id="ParticleEmitter.tangential_acceleration"><code>tangential_acceleration</code><a class="headerlink" href="#ParticleEmitter.tangential_acceleration" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of tangential acceleration to be applied to particles
+generated by emitter_type 0 (Gravity emitters).</p>
+<h4 id="ParticleEmitter.tangential_acceleration_variance"><code>tangential_acceleration_variance</code><a class="headerlink" href="#ParticleEmitter.tangential_acceleration_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variation in tangential_acceleration.</p>
+<h4 id="ParticleEmitter.max_radius"><code>max_radius</code><a class="headerlink" href="#ParticleEmitter.max_radius" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The starting distance for particles being emitted by
+emitter_type 1 (radial emitters).</p>
+<h4 id="ParticleEmitter.max_radius_variance"><code>max_radius_variance</code><a class="headerlink" href="#ParticleEmitter.max_radius_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variance in starting distance for radial emitters.</p>
+<h4 id="ParticleEmitter.min_radius"><code>min_radius</code><a class="headerlink" href="#ParticleEmitter.min_radius" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The minimum radius before a particle is cleaned up when emitted
+by emitter_type 1 (radial emitters).</p>
+<h4 id="ParticleEmitter.rotate_per_second"><code>rotate_per_second</code><a class="headerlink" href="#ParticleEmitter.rotate_per_second" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The amount of rotation in degrees that will happen per second
+for particles emitted by emitter_type 1 (radial emitters).</p>
+<h4 id="ParticleEmitter.rotate_per_second_variance"><code>rotate_per_second_variance</code><a class="headerlink" href="#ParticleEmitter.rotate_per_second_variance" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The variation in rotate_per_second.</p>
+<h4 id="ParticleEmitter.start_color"><code>start_color</code><a class="headerlink" href="#ParticleEmitter.start_color" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The starting color for particles. This property returns a copy of
+the data, not the data itself. Do not modify returned values directly,
+instead set start_color again.</p>
+<h4 id="ParticleEmitter.start_color_variance"><code>start_color_variance</code><a class="headerlink" href="#ParticleEmitter.start_color_variance" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The amount of variance in each channel for the starting color of
+particles. This property returns a copy of the data, not the data
+itself. Do not modify returned values directly, instead set
+start_color_variance again.</p>
+<h4 id="ParticleEmitter.end_color"><code>end_color</code><a class="headerlink" href="#ParticleEmitter.end_color" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The ending color for particles. This property returns a copy of
+the data, not the data itself. Do not modify returned values directly,
+instead set end_color again.</p>
+<h4 id="ParticleEmitter.end_color_variance"><code>end_color_variance</code><a class="headerlink" href="#ParticleEmitter.end_color_variance" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The amount of variance in each channel for the ending color of
+particles. This property returns a copy of the data, not the data
+itself. Do not modify returned values directly, instead set
+end_color_variance again.</p>
+<p><strong>Methods of ParticleEmitter</strong></p>
+<h4 id="ParticleEmitter.calculate_emission_rate"><code>calculate_emission_rate()</code><a class="headerlink" href="#ParticleEmitter.calculate_emission_rate" title="Permanent link">&para;</a></h4>
+<p>This is called automatically when either number_of_particles or
+life_span is set. Emission rate is calculated by dividing the
+number_of_particles by the life_span.</p>
+<details class="info">
+<summary>ParticleEmitter: only from Cython</summary>
+<ul>
+<li><code>active_particles</code>: entity_id of every particle of this emitter that is alive.</li>
+</ul>
+</details>
+<h3 id="EmitterComponent">EmitterComponent<a class="headerlink" href="#EmitterComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.emitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmitterComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The component associated with EmitterSystem. Do not modify <code>emitters</code>
+yourself. Prefer to use EmitterSystem.add_effect and remove_effect.</p>
+<p><strong>Variables of EmitterComponent</strong></p>
+<h4 id="EmitterComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#EmitterComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity_id this component is currently associated
+with. Will be &lt;unsigned int&gt;-1 if the component is unattached.</p>
+<h4 id="EmitterComponent.emitters"><code>emitters</code><a class="headerlink" href="#EmitterComponent.emitters" title="Permanent link">&para;</a></h4>
+<p><small>list, read only</small></p>
+<p>List of length MAX_EMITTERS (defaults to 8, you can change this
+by recompiling kivent_particles after modifying particle_config.pxi).
+Any active emitters will be in this list, open spots will be None.</p>
+<h3 id="TooManyEmitters">TooManyEmitters<a class="headerlink" href="#TooManyEmitters" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.emitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">TooManyEmitters</span>
+</code></pre></div>
+<p>Raised when an entity has no room for another emitter. The limit is
+MAX_EMITTERS in particle_config.pxi.</p>
+<h3 id="EmitterSystem">EmitterSystem<a class="headerlink" href="#EmitterSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.emitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">EmitterSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: EmitterSystem, PositionSystem2D, RotateSystem2D</p>
+<p>The EmitterSystem manages attaching particle effects to entities. Each
+Entity can have up to particle_config.MAX_EMITTERS emitters attached at
+once. This defaults to 8. If you wish to have more emitters, change this
+value in particle_config.pxi and recompile kivent_particles.</p>
+<p>You need to load an emitter before attaching it to an Entity. This can be
+done either through providing a dictionary of properties, using
+load_effect_from_data, or loading a .kep file, using load_effect. Emitters
+can then be added during init_entity by including the name of the effects
+to attach, or by calling add_effect.</p>
+<p>This GameSystem will use the entities PositionSystem2D and RotateSystem2D
+components to influence the location of particles.</p>
+<p><strong>Variables of EmitterSystem</strong></p>
+<h4 id="EmitterSystem.system_id"><code>system_id</code><a class="headerlink" href="#EmitterSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'emitters'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="EmitterSystem.type_size"><code>type_size</code><a class="headerlink" href="#EmitterSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(EmitterStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="EmitterSystem.component_type"><code>component_type</code><a class="headerlink" href="#EmitterSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>EmitterComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="EmitterSystem.updateable"><code>updateable</code><a class="headerlink" href="#EmitterSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="EmitterSystem.processor"><code>processor</code><a class="headerlink" href="#EmitterSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="EmitterSystem.system_names"><code>system_names</code><a class="headerlink" href="#EmitterSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['emitters', 'position', 'rotate']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="EmitterSystem.particle_system"><code>particle_system</code><a class="headerlink" href="#EmitterSystem.particle_system" title="Permanent link">&para;</a></h4>
+<p><small>object</small></p>
+<p>Reference to the ParticleSystem that will handle the creation and update of
+individual particles for the emitters of this system. Typically you will
+link this in your .kv file.</p>
+<h4 id="EmitterSystem.editor_fields"><code>editor_fields</code><a class="headerlink" href="#EmitterSystem.editor_fields" title="Permanent link">&para;</a></h4>
+<p><small>dict, read only</small></p>
+<p>Describes for an editor how each setting of an emitter can be
+changed: the type of control, its name, bounds and steps.</p>
+<h4 id="EmitterSystem.panels"><code>panels</code><a class="headerlink" href="#EmitterSystem.panels" title="Permanent link">&para;</a></h4>
+<p><small>dict, read only</small></p>
+<p>Describes for an editor how the settings are grouped into panels.</p>
+<h4 id="EmitterSystem.editor_type"><code>editor_type</code><a class="headerlink" href="#EmitterSystem.editor_type" title="Permanent link">&para;</a></h4>
+<p><small>str, read only</small></p>
+<p>Kind of component for an editor. It is 'subobject', because a
+component holds a list of emitters.</p>
+<h4 id="EmitterSystem.subobject_field"><code>subobject_field</code><a class="headerlink" href="#EmitterSystem.subobject_field" title="Permanent link">&para;</a></h4>
+<p><small>str, read only</small></p>
+<p>For an editor, the attribute of the component that holds the list
+of emitters.</p>
+<h4 id="EmitterSystem.subobject_name_field"><code>subobject_name_field</code><a class="headerlink" href="#EmitterSystem.subobject_name_field" title="Permanent link">&para;</a></h4>
+<p><small>str, read only</small></p>
+<p>For an editor, the attribute of an emitter that holds its name.</p>
+<h4 id="EmitterSystem.loaded_effects"><code>loaded_effects</code><a class="headerlink" href="#EmitterSystem.loaded_effects" title="Permanent link">&para;</a></h4>
+<p><small>list, read only</small></p>
+<p>Returns a list of the names for each effect that has been loaded.</p>
+<p><strong>Methods of EmitterSystem</strong></p>
+<h4 id="EmitterSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#EmitterSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (list): List of effect names to load, effect_name must be
+  in <code>loaded_effects</code>.</li>
+</ul>
+<p>The initialization arguments for an Emitter component is a list of
+the names of previously loaded effects to attach to your entity.</p>
+<h4 id="EmitterSystem.update"><code>update(dt)</code><a class="headerlink" href="#EmitterSystem.update" title="Permanent link">&para;</a></h4>
+<p>Moves the emitters with their entities and creates the new particles
+that are due.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<h4 id="EmitterSystem.flatten_effect_to_dict"><code>flatten_effect_to_dict(emitter)</code><a class="headerlink" href="#EmitterSystem.flatten_effect_to_dict" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>emitter</code> (ParticleEmitter): The emitter to write out.</li>
+</ul>
+<p>Takes a ParticleEmitter object and returns a dictionary containing
+property, value pairs. Used internally as part of saving an effect.</p>
+<h4 id="EmitterSystem.pickle_effect"><code>pickle_effect(emitter, file_name)</code><a class="headerlink" href="#EmitterSystem.pickle_effect" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>emitter</code> (ParticleEmitter): The emitter to pickle.</p>
+</li>
+<li>
+<p><code>file_name</code> (str): The name of the file to write.</p>
+</li>
+</ul>
+<p>Uses cPickle to save an emitter to disk.</p>
+<h4 id="EmitterSystem.load_effect"><code>load_effect(file_name)</code><a class="headerlink" href="#EmitterSystem.load_effect" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>file_name</code> (str): Name of the file to load.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>str</code>: The name of the effect as it was loaded into memory.</li>
+</ul>
+<p>Loads a previously saved effect, uses cPickle. The name of the effect
+will be returned.</p>
+<h4 id="EmitterSystem.load_effect_from_data"><code>load_effect_from_data(data, effect_name)</code><a class="headerlink" href="#EmitterSystem.load_effect_from_data" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>data</code> (dict): Dict containing ParticleEmitter property name, value
+  pairs. Can contain all or a subset of the ParticleEmitter
+  properties.</p>
+</li>
+<li>
+<p><code>effect_name</code> (str): Name of the new effect.</p>
+</li>
+</ul>
+<p>Loads an effect into memory from a dictionary.</p>
+<h4 id="EmitterSystem.create_effect"><code>create_effect(effect_name)</code><a class="headerlink" href="#EmitterSystem.create_effect" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>effect_name</code> (str): Name of the loaded effect from which the new
+  Emitter will copy its starting data.</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>ParticleEmitter</code>: The new emitter.</li>
+</ul>
+<p>Typically called internally as part of the init_component or
+add_effect functions, this function returns a new ParticleEmitter
+object that copies the state of the ParticleEmitter loaded under
+effect_name using either load_effect or load_effect_from_data.</p>
+<h4 id="EmitterSystem.copy_data_into_emitter"><code>copy_data_into_emitter(to_emitter, effect_name)</code><a class="headerlink" href="#EmitterSystem.copy_data_into_emitter" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>to_emitter</code> (ParticleEmitter): Emitter to copy the state of the
+  effect into.</p>
+</li>
+<li>
+<p><code>effect_name</code> (str): Name of the loaded effect you want to copy
+  the state of.</p>
+</li>
+</ul>
+<p>This function will efficiently copy the prototype loaded under
+effect_name into the provided ParticleEmitter.</p>
+<h4 id="EmitterSystem.add_effect"><code>add_effect(entity_id, effect_name)</code><a class="headerlink" href="#EmitterSystem.add_effect" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>entity_id</code> (unsigned int): Id of the entity to add the effect to.</p>
+</li>
+<li>
+<p><code>effect_name</code> (str): Name of the effect to add.</p>
+</li>
+</ul>
+<p><strong>You get back:</strong></p>
+<ul>
+<li><code>int</code>: returns the index in the emitters list for the
+  EmitterComponent of the new effect.</li>
+</ul>
+<p>This function will create a new effect for your entity that already
+have an EmitterComponent. If MAX_EMITTERS is exceeded a TooManyEmitters
+exception will be raised.</p>
+<h4 id="EmitterSystem.remove_effect"><code>remove_effect(entity_id, index)</code><a class="headerlink" href="#EmitterSystem.remove_effect" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>entity_id</code> (unsigned int): Id of the entity to remove the effect
+  from.</p>
+</li>
+<li>
+<p><code>index</code> (int): Index of the emitter to be removed in the Entity's
+  EmitterComponent emitters list.</p>
+</li>
+</ul>
+<p>Removes an effect from an existing entity without destroying the whole
+component.</p>
+<h4 id="EmitterSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#EmitterSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component at <code>component_index</code> to its default values, so
+that it can be used by the next entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  cleared.</li>
+</ul>
+<h4 id="EmitterSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#EmitterSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the component from the aggregator of this system before it is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<details class="info">
+<summary>EmitterSystem: only from Cython</summary>
+<ul>
+<li><code>attributes_to_save</code>: Names of the settings that are written by <code>flatten_effect_to_dict</code>.</li>
+<li><code>copy_effect(from_emitter, to_emitter)</code>: Copies all settings of one emitter to another.</li>
+<li><code>insert_effect_into_component(effect, py_component)</code>: Puts an emitter in the first free place of a component and returns its index. Raises TooManyEmitters if there is none.</li>
+</ul>
+</details>
+<h2 id="kivent_particlesparticle">kivent_particles.particle<a class="headerlink" href="#kivent_particlesparticle" title="Permanent link">&para;</a></h2>
+<p>The particles themselves.</p>
+<p>Every particle is an entity with a position, a rotation, a scale and a color.
+ParticleSystem changes these over time, and removes the particle when its life
+is over.</p>
+<h3 id="ParticleComponent">ParticleComponent<a class="headerlink" href="#ParticleComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The component associated with ParticleSystem</p>
+<p><strong>Variables of ParticleComponent</strong></p>
+<h4 id="ParticleComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#ParticleComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity_id this component is currently associated
+with. Will be &lt;unsigned int&gt;-1 if the component is unattached.</p>
+<h4 id="ParticleComponent.current_time"><code>current_time</code><a class="headerlink" href="#ParticleComponent.current_time" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The current time of this particle.</p>
+<h4 id="ParticleComponent.total_time"><code>total_time</code><a class="headerlink" href="#ParticleComponent.total_time" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The total time for this particle, when current_time exceeds
+total_time the particle entity will be removed.</p>
+<h4 id="ParticleComponent.start_x"><code>start_x</code><a class="headerlink" href="#ParticleComponent.start_x" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The x component of start_pos.</p>
+<h4 id="ParticleComponent.start_y"><code>start_y</code><a class="headerlink" href="#ParticleComponent.start_y" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The y component of start_pos.</p>
+<h4 id="ParticleComponent.start_pos"><code>start_pos</code><a class="headerlink" href="#ParticleComponent.start_pos" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>The starting position of this particle. This property returns a
+copy of the data, not the data itself. Do not modify returned values
+directly, instead set start_pos again.</p>
+<h4 id="ParticleComponent.velocity_x"><code>velocity_x</code><a class="headerlink" href="#ParticleComponent.velocity_x" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The x component of velocity.</p>
+<h4 id="ParticleComponent.velocity_y"><code>velocity_y</code><a class="headerlink" href="#ParticleComponent.velocity_y" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The y component of velocity.</p>
+<h4 id="ParticleComponent.velocity"><code>velocity</code><a class="headerlink" href="#ParticleComponent.velocity" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>The velocity of this particle. This property returns a copy of
+the data, not the data itself. Do not modify returned values directly,
+instead set velocity again.</p>
+<h4 id="ParticleComponent.radial_acceleration"><code>radial_acceleration</code><a class="headerlink" href="#ParticleComponent.radial_acceleration" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The radial acceleration for this particle.</p>
+<h4 id="ParticleComponent.tangential_acceleration"><code>tangential_acceleration</code><a class="headerlink" href="#ParticleComponent.tangential_acceleration" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The tangential acceleration for this particle.</p>
+<h4 id="ParticleComponent.emit_radius"><code>emit_radius</code><a class="headerlink" href="#ParticleComponent.emit_radius" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The current location on the radius of this particle, used for
+emitter_type 1 emitters (Radial behavior).</p>
+<h4 id="ParticleComponent.emit_radius_delta"><code>emit_radius_delta</code><a class="headerlink" href="#ParticleComponent.emit_radius_delta" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The rate of change for the emit_radius property.</p>
+<h4 id="ParticleComponent.rotation_delta"><code>rotation_delta</code><a class="headerlink" href="#ParticleComponent.rotation_delta" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The rate of change for the rotation of this particle.</p>
+<h4 id="ParticleComponent.scale_delta"><code>scale_delta</code><a class="headerlink" href="#ParticleComponent.scale_delta" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The rate of change for the scale of this particle.</p>
+<h4 id="ParticleComponent.emitter"><code>emitter</code><a class="headerlink" href="#ParticleComponent.emitter" title="Permanent link">&para;</a></h4>
+<p><small>ParticleEmitter, read only</small></p>
+<p>The emitter that this particle was created by.</p>
+<h4 id="ParticleComponent.color_delta"><code>color_delta</code><a class="headerlink" href="#ParticleComponent.color_delta" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The rate of change for the color of this particle. Do not modify
+returned values directly, instead set velocity again.</p>
+<h3 id="ParticleSystem">ParticleSystem<a class="headerlink" href="#ParticleSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.particle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: ParticleSystem, PositionSystem2D, RotateSystem2D,
+ScaleSystem2D, ColorSystem</p>
+<p>The ParticleSystem class handles creation, removal, and updating of
+individual particles created by an EmitterSystem.</p>
+<p>Be sure to set 'renderer_name' to the system_id of the PartclesRenderer
+you want to render each particle.</p>
+<p>You will typically not create an entity using ParticleSystem directly,
+instead an EmitterSystem will create the particle entities for you.</p>
+<p><strong>Variables of ParticleSystem</strong></p>
+<h4 id="ParticleSystem.system_id"><code>system_id</code><a class="headerlink" href="#ParticleSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'particles'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="ParticleSystem.updateable"><code>updateable</code><a class="headerlink" href="#ParticleSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="ParticleSystem.type_size"><code>type_size</code><a class="headerlink" href="#ParticleSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(ParticleStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="ParticleSystem.component_type"><code>component_type</code><a class="headerlink" href="#ParticleSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>ParticleComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="ParticleSystem.processor"><code>processor</code><a class="headerlink" href="#ParticleSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, this system processes components of several systems together,
+which are listed in system_names.</p>
+<h4 id="ParticleSystem.system_names"><code>system_names</code><a class="headerlink" href="#ParticleSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['particles','position', 'rotate', 'scale', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="ParticleSystem.renderer_name"><code>renderer_name</code><a class="headerlink" href="#ParticleSystem.renderer_name" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'particle_renderer'</code></small></p>
+<p>The system_id of the PartclesRenderer the particles will use.</p>
+<h4 id="ParticleSystem.particle_zone"><code>particle_zone</code><a class="headerlink" href="#ParticleSystem.particle_zone" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'particles'</code></small></p>
+<p>The zone in memory particles will be created in.</p>
+<p><strong>Methods of ParticleSystem</strong></p>
+<h4 id="ParticleSystem.on_system_names"><code>on_system_names(instance, value)</code><a class="headerlink" href="#ParticleSystem.on_system_names" title="Permanent link">&para;</a></h4>
+<p>Keeps a copy of <code>system_names</code> as a plain list, which is faster to
+use.</p>
+<h4 id="ParticleSystem.init_component"><code>init_component(component_index, entity_id, zone, emitter)</code><a class="headerlink" href="#ParticleSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>emitter</code> (ParticleEmitter): The emitter the particle is coming from.</li>
+</ul>
+<p>The initialization arg for a ParticleComponent is just the
+ParticleEmitter that is creating the component. Typically you will not
+initialize a particle yourself, instead EmitterSystem will call
+ParticleSystem.create_particle (a cdef'd function).</p>
+<h4 id="ParticleSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#ParticleSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the component from the aggregator of this system before it is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<h4 id="ParticleSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#ParticleSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component at <code>component_index</code> to its default values, so
+that it can be used by the next entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  cleared.</li>
+</ul>
+<h4 id="ParticleSystem.update"><code>update(dt)</code><a class="headerlink" href="#ParticleSystem.update" title="Permanent link">&para;</a></h4>
+<p>Changes the position, rotation, scale and color of every particle, and
+removes those whose life is over.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<details class="info">
+<summary>ParticleSystem: only from Cython</summary>
+<ul>
+<li><code>create_particle(emitter)</code>: Creates the entity for a new particle in <code>particle_zone</code> and returns its entity_id.</li>
+</ul>
+</details>
+<h2 id="kivent_particlesparticle_renderers">kivent_particles.particle_renderers<a class="headerlink" href="#kivent_particlesparticle_renderers" title="Permanent link">&para;</a></h2>
+<p>The renderer for particles, which needs only one vertex for each.</p>
+<h3 id="ParticleRenderer">ParticleRenderer<a class="headerlink" href="#ParticleRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_particles.particle_renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleRenderer</span>
+</code></pre></div>
+<p>Built on <a href="../renderers/#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: ParticlesRenderer, PositionSystem2D, ScaleSystem2D,
+RotateSystem2D, ColorSystem</p>
+<p>The renderer draws with the VertexFormat9F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat9F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">scale</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+    <span class="n">GLfloat</span> <span class="n">rotate</span>
+</code></pre></div>
+<p><strong>Variables of ParticleRenderer</strong></p>
+<h4 id="ParticleRenderer.system_names"><code>system_names</code><a class="headerlink" href="#ParticleRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['particle_renderer', 'position', 'scale', 'rotate', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="ParticleRenderer.system_id"><code>system_id</code><a class="headerlink" href="#ParticleRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'particle_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="ParticleRenderer.model_format"><code>model_format</code><a class="headerlink" href="#ParticleRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_9f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="ParticleRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#ParticleRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat9F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of ParticleRenderer</strong></p>
+<h4 id="ParticleRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#ParticleRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes one vertex for every particle that is rendered into the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>ParticleRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format for particles. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h2 id="kivent_particlesparticle_formats">kivent_particles.particle_formats<a class="headerlink" href="#kivent_particlesparticle_formats" title="Permanent link">&para;</a></h2>
+<p>The vertex format for particles, which is registered in <code>format_registrar</code> of
+kivent_core.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../cymunk/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Physics (kivent_cymunk)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Physics (kivent_cymunk)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../maps/" class="md-footer__link md-footer__link--next" aria-label="Next: Maps (kivent_maps)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Maps (kivent_maps)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

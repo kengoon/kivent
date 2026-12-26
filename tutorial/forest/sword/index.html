@@ -1,0 +1,4679 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Add a sword, points, lives, sounds and spooky music.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/tutorial/forest/sword/">
+      
+      
+        <link rel="prev" href="../monsters/">
+      
+      
+        <link rel="next" href="../sounds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>The haunted forest, step 5: the sword - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/theme.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="The haunted forest, step 5: the sword">
+    <meta property="og:description" content="Add a sword, points, lives, sounds and spooky music.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/tutorial/forest/sword/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-the-sword" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The haunted forest, step 5: the sword
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#play-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-code-mainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The code: main.py
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The code: main.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-the-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-helper-watch-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new helper: watch out!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-words-on-the-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The words on the screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-game-begins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The game begins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-all-is-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When all is ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the pictures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-sounds-and-the-music" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the sounds and the music
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-a-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play a sound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-you-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you tap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-you-press-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you press a key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jump!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-a-monster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make a monster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swing-the-sword" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swing the sword!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#put-the-sword-away" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put the sword away
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-hit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A hit!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ouch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ouch!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-the-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays the same
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#now-play-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Now play with it!
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#play-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-code-mainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The code: main.py
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The code: main.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get-the-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-new-helper-watch-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A new helper: watch out!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-words-on-the-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The words on the screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-game-begins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The game begins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-all-is-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When all is ready
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-pictures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the pictures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-the-sounds-and-the-music" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get the sounds and the music
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-a-sound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play a sound
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-you-tap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you tap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-you-press-a-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you press a key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jump" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jump!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-a-monster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make a monster
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swing-the-sword" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Swing the sword!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#put-the-sword-away" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put the sword away
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-hit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A hit!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ouch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ouch!
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#play-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Play again
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-the-same" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays the same
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#now-play-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Now play with it!
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<!-- Written by scripts/lessons/write.py. Change scripts/lessons/pages/tutorial/forest/sword.md instead. -->
+
+<h1 id="5-the-sword">5. The sword<a class="headerlink" href="#5-the-sword" title="Permanent link">&para;</a></h1>
+<p><strong>Now it is a real game.</strong></p>
+<p><img alt="The heroine hits monsters with her sword, and the score goes up" class="game" src="../../../images/tutorial/forest_5.gif" /></p>
+<h2 id="play-it">Play it<a class="headerlink" href="#play-it" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Type this:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>examples/18_haunted_forest
+python<span class="w"> </span>main.py
+</code></pre></div>
+</li>
+<li>
+<p>Tap the <strong>left</strong> side to jump, and the <strong>right</strong> side to swing the sword.</p>
+</li>
+</ol>
+<h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
+<p>Now we put everything together: a sword, points, lives, sounds, spooky music, and an end.</p>
+<h2 id="the-code-mainpy">The code: <code>main.py</code><a class="headerlink" href="#the-code-mainpy" title="Permanent link">&para;</a></h2>
+<p>Here is every part that is new, or that has a change in it. We always show the whole part, so you can see where the new lines go. Open the file in your editor, and read along. The numbers next to the code are the same as the numbers there.</p>
+<p><a href="../../reading_code/">Is this your first code? Read this first.</a></p>
+<h3 id="get-the-tools">Get the tools<a class="headerlink" href="#get-the-tools" title="Permanent link">&para;</a></h3>
+<p>Python doesn't know how to make games. So first, we fetch tools that other people made. <code>import</code> means "go and get it".</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="sd">"""The haunted forest: jump, swing your sword, and don't get caught!"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">abspath</span><span class="p">,</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">choice</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">kivent_core</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.managers.resource_managers</span><span class="w"> </span><span class="kn">import</span> <span class="n">texture_manager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.gamesystem</span><span class="w"> </span><span class="kn">import</span> <span class="n">GameSystem</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.app</span><span class="w"> </span><span class="kn">import</span> <span class="n">App</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.clock</span><span class="w"> </span><span class="kn">import</span> <span class="n">Clock</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.core.window</span><span class="w"> </span><span class="kn">import</span> <span class="n">Window</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">Factory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.lang</span><span class="w"> </span><span class="kn">import</span> <span class="n">Builder</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.properties</span><span class="w"> </span><span class="kn">import</span> <span class="n">NumericProperty</span><span class="p">,</span> <span class="n">StringProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kivy.uix.widget</span><span class="w"> </span><span class="kn">import</span> <span class="n">Widget</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Three quotes make a note for people. Python skips it.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Three tools to find files on your computer.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>choice</code> picks one thing from a list. It picks the next monster.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Get <strong>KivEnt</strong>. This one line also tells Kivy about all of KivEnt's helpers.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>texture_manager</code> looks after all the pictures.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>GameSystem</code> is an empty helper. You can build your own helper on top of it.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>App</code> is an empty app. We build our game on top of it.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>Clock</code> is an alarm clock. It can call us later.</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Window</code> is the window of the game. It can hear your keyboard.</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>Factory</code> is a list of names. We put our own helper on it, so the kv file can find it.</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>Builder</code> reads the kv words, which describe how things look.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>One holds a number, the other holds words. When they change, the screen changes too.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>A <code>Widget</code> is an empty thing on the screen. Our game will be one.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-new-helper-watch-out">A new helper: watch out!<a class="headerlink" href="#a-new-helper-watch-out" title="Permanent link">&para;</a></h3>
+<p>This helper looks how close every monster is.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Monster</span><span class="p">(</span><span class="n">GameSystem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Checks if a monster touches the heroine or her sword."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+        <span class="n">game</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">parent</span>
+        <span class="n">heroine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="n">game</span><span class="o">.</span><span class="n">heroine</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">monster</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">components</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">monster</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">place</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="n">monster</span><span class="o">.</span><span class="n">entity_id</span><span class="p">]</span><span class="o">.</span><span class="n">position</span>
+            <span class="n">ahead</span> <span class="o">=</span> <span class="n">place</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">heroine</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span>
+            <span class="n">above</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">place</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">heroine</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">game</span><span class="o">.</span><span class="n">swinging</span> <span class="ow">and</span> <span class="n">monster</span><span class="o">.</span><span class="n">kind</span> <span class="o">!=</span> <span class="s1">'skull'</span>
+                    <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">ahead</span> <span class="o">&lt;</span> <span class="mi">190</span> <span class="ow">and</span> <span class="n">above</span> <span class="o">&lt;</span> <span class="mi">90</span><span class="p">):</span>
+                <span class="n">game</span><span class="o">.</span><span class="n">hit</span><span class="p">(</span><span class="n">monster</span><span class="o">.</span><span class="n">entity_id</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ahead</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">60</span> <span class="ow">and</span> <span class="n">above</span> <span class="o">&lt;</span> <span class="mi">75</span><span class="p">:</span>
+                <span class="n">game</span><span class="o">.</span><span class="n">ouch</span><span class="p">(</span><span class="n">monster</span><span class="o">.</span><span class="n">entity_id</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>59</td>
+<td>The plan of our helper.</td>
+</tr>
+<tr>
+<td>60</td>
+<td>A note for people: what does this helper do?</td>
+</tr>
+<tr>
+<td>62</td>
+<td>This job is done again and again, many times each second. <code>dt</code> is the time since the last time. It's very small, like 0.02 seconds.</td>
+</tr>
+<tr>
+<td>63</td>
+<td>The game world is in the game. So its <code>parent</code> is the game.</td>
+</tr>
+<tr>
+<td>64</td>
+<td>Find the box of the heroine.</td>
+</tr>
+<tr>
+<td>65</td>
+<td>Look at all the monsters, one by one.</td>
+</tr>
+<tr>
+<td>66</td>
+<td>Is this place empty?</td>
+</tr>
+<tr>
+<td>67</td>
+<td>Then go on with the next one.</td>
+</tr>
+<tr>
+<td>68</td>
+<td>Find its box, and take its place out.</td>
+</tr>
+<tr>
+<td>69</td>
+<td>How far is it in front of her?</td>
+</tr>
+<tr>
+<td>70</td>
+<td>How much higher or lower is it? <code>abs</code> takes the minus away: -20 is also 20 far.</td>
+</tr>
+<tr>
+<td>71</td>
+<td>Is she swinging her sword? And is it <em>not</em> the skull? (<code>!=</code> means "is not".)</td>
+</tr>
+<tr>
+<td>72</td>
+<td>And is it in front of her, and close enough?</td>
+</tr>
+<tr>
+<td>73</td>
+<td>Then she hits it!</td>
+</tr>
+<tr>
+<td>74</td>
+<td>If not: does the monster touch her?</td>
+</tr>
+<tr>
+<td>75</td>
+<td>Ouch!</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-words-on-the-screen">The words on the screen<a class="headerlink" href="#the-words-on-the-screen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="n">Label</span><span class="p">:</span>
+        <span class="n">text</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'Score </span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">score</span><span class="si">}</span><span class="s1">     Lives </span><span class="si">{</span><span class="n">root</span><span class="o">.</span><span class="n">lives</span><span class="si">}</span><span class="s1">'</span>
+        <span class="n">font_size</span><span class="p">:</span> <span class="s1">'24sp'</span>
+        <span class="n">size</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">texture_size</span>
+        <span class="n">pos</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="mi">10</span>
+    <span class="n">Label</span><span class="p">:</span>
+        <span class="n">text</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">message</span>
+        <span class="n">font_size</span><span class="p">:</span> <span class="s1">'32sp'</span>
+        <span class="n">halign</span><span class="p">:</span> <span class="s1">'center'</span>
+        <span class="n">size</span><span class="p">:</span> <span class="n">root</span><span class="o">.</span><span class="n">size</span>
+<span class="s1">''')</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>139</td>
+<td>A <code>Label</code> shows words.</td>
+</tr>
+<tr>
+<td>140</td>
+<td>The words. <code>{root.score}</code> is changed into your points, and <code>{root.lives}</code> into your lives. When they change, the words change by themselves.</td>
+</tr>
+<tr>
+<td>141</td>
+<td>How big are the letters? <code>sp</code> means they also look good on a phone.</td>
+</tr>
+<tr>
+<td>142</td>
+<td>The box is as big as the words.</td>
+</tr>
+<tr>
+<td>143</td>
+<td>Put it at the top, on the left.</td>
+</tr>
+<tr>
+<td>144</td>
+<td>A <code>Label</code> shows words.</td>
+</tr>
+<tr>
+<td>145</td>
+<td>The words. They are empty until the game is over.</td>
+</tr>
+<tr>
+<td>146</td>
+<td>Big letters!</td>
+</tr>
+<tr>
+<td>147</td>
+<td>Put the words in the middle, from left to right.</td>
+</tr>
+<tr>
+<td>148</td>
+<td>As big as the thing it is in.</td>
+</tr>
+<tr>
+<td>149</td>
+<td>The end of the long text.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-game-begins">The game begins<a class="headerlink" href="#the-game-begins" title="Permanent link">&para;</a></h3>
+<p>Now we are back in Python. A <strong>class</strong> is a plan, like a drawing of a house. A <strong>def</strong> is one job in that plan.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Game</span><span class="p">(</span><span class="n">Widget</span><span class="p">):</span>
+    <span class="n">score</span> <span class="o">=</span> <span class="n">NumericProperty</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">lives</span> <span class="o">=</span> <span class="n">NumericProperty</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">StringProperty</span><span class="p">(</span><span class="s1">''</span><span class="p">)</span>
+    <span class="n">swinging</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_kv_post</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base_widget</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">gameworld</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">init_gameworld</span><span class="p">([</span>
+            <span class="s1">'position'</span><span class="p">,</span> <span class="s1">'mover'</span><span class="p">,</span> <span class="s1">'heroine'</span><span class="p">,</span> <span class="s1">'monster'</span><span class="p">,</span> <span class="s1">'animation'</span><span class="p">,</span> <span class="s1">'camera'</span><span class="p">,</span>
+            <span class="s1">'scenery'</span><span class="p">,</span> <span class="s1">'renderer'</span><span class="p">],</span> <span class="n">callback</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>152</td>
+<td>The plan of our game. <code>Widget</code> in the brackets means: "start with an empty thing on the screen, and add my own jobs".</td>
+</tr>
+<tr>
+<td>153</td>
+<td>Your points. You start with 0.</td>
+</tr>
+<tr>
+<td>154</td>
+<td>Your lives. You start with 3.</td>
+</tr>
+<tr>
+<td>155</td>
+<td>The words in the middle of the screen. Empty at first.</td>
+</tr>
+<tr>
+<td>156</td>
+<td>Is she swinging her sword? No, not yet.</td>
+</tr>
+<tr>
+<td>158</td>
+<td>Kivy calls this job by itself, when the kv words have been read. <code>self</code> means "this game".</td>
+</tr>
+<tr>
+<td>159</td>
+<td>Find the thing called <code>gameworld</code> in the kv words, and remember it.</td>
+</tr>
+<tr>
+<td>160</td>
+<td>Wake up the helpers:</td>
+</tr>
+<tr>
+<td>161</td>
+<td>their names...</td>
+</tr>
+<tr>
+<td>162</td>
+<td>...and the last ones. When everybody is awake, do the job <code>start</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-all-is-ready">When all is ready<a class="headerlink" href="#when-all-is-ready" title="Permanent link">&para;</a></h3>
+<p>This is our to-do list. The jobs are done from top to bottom.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_pictures</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_sounds</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">add_state</span><span class="p">(</span>
+            <span class="n">state_name</span><span class="o">=</span><span class="s1">'main'</span><span class="p">,</span> <span class="n">screenmanager_screen</span><span class="o">=</span><span class="s1">'main'</span><span class="p">,</span>
+            <span class="n">systems_added</span><span class="o">=</span><span class="p">[</span><span class="s1">'scenery'</span><span class="p">,</span> <span class="s1">'renderer'</span><span class="p">],</span>
+            <span class="n">systems_unpaused</span><span class="o">=</span><span class="p">[</span><span class="s1">'mover'</span><span class="p">,</span> <span class="s1">'heroine'</span><span class="p">,</span> <span class="s1">'monster'</span><span class="p">,</span> <span class="s1">'animation'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">add_state</span><span class="p">(</span>
+            <span class="n">state_name</span><span class="o">=</span><span class="s1">'game over'</span><span class="p">,</span> <span class="n">screenmanager_screen</span><span class="o">=</span><span class="s1">'main'</span><span class="p">,</span>
+            <span class="n">systems_paused</span><span class="o">=</span><span class="p">[</span><span class="s1">'mover'</span><span class="p">,</span> <span class="s1">'heroine'</span><span class="p">,</span> <span class="s1">'monster'</span><span class="p">,</span> <span class="s1">'animation'</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="s1">'main'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">make_forest</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">make_heroine</span><span class="p">()</span>
+        <span class="n">Window</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="n">on_key_down</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">on_key</span><span class="p">)</span>
+        <span class="n">Clock</span><span class="o">.</span><span class="n">schedule_interval</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">make_monster</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>164</td>
+<td>The job that starts when all the helpers are awake.</td>
+</tr>
+<tr>
+<td>165</td>
+<td>Get the pictures.</td>
+</tr>
+<tr>
+<td>166</td>
+<td>Get the sounds and the music.</td>
+</tr>
+<tr>
+<td>167</td>
+<td>A game can be in different <strong>states</strong>: playing, or game over. Make a new state:</td>
+</tr>
+<tr>
+<td>168</td>
+<td>its name is <code>main</code>, and it shows the page <code>main</code>.</td>
+</tr>
+<tr>
+<td>169</td>
+<td>Which helpers may draw now? The one for the scenery, and the one for everything that is alive.</td>
+</tr>
+<tr>
+<td>170</td>
+<td>Which helpers must wake up? These four. They take a nap when the game is over.</td>
+</tr>
+<tr>
+<td>171</td>
+<td>A game can be in different <strong>states</strong>: playing, or game over. Make a new state:</td>
+</tr>
+<tr>
+<td>172</td>
+<td>This one is called <code>game over</code>. It shows the same page.</td>
+</tr>
+<tr>
+<td>173</td>
+<td>Which helpers must take a nap? The same four. So everything stands still.</td>
+</tr>
+<tr>
+<td>174</td>
+<td>"The game is now in the state <code>main</code>." The helpers are awake.</td>
+</tr>
+<tr>
+<td>175</td>
+<td>Make the forest.</td>
+</tr>
+<tr>
+<td>176</td>
+<td>Make the heroine.</td>
+</tr>
+<tr>
+<td>177</td>
+<td>"Window, when somebody presses a key, do the job <code>on_key</code>."</td>
+</tr>
+<tr>
+<td>178</td>
+<td>Alarm clock: "do <code>make_monster</code> every 1.6 seconds".</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-the-pictures">Get the pictures<a class="headerlink" href="#get-the-pictures" title="Permanent link">&para;</a></h3>
+<p>One file holds many little pictures, like a sheet of stickers. It is called an <strong>atlas</strong>.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">load_pictures</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">pictures</span> <span class="o">=</span> <span class="n">texture_manager</span><span class="o">.</span><span class="n">load_atlas</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">ASSETS</span><span class="p">,</span> <span class="s1">'scenery.atlas'</span><span class="p">))</span>
+        <span class="n">pictures</span> <span class="o">|=</span> <span class="n">texture_manager</span><span class="o">.</span><span class="n">load_atlas</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">ASSETS</span><span class="p">,</span> <span class="s1">'actors.atlas'</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">pictures</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">texture_manager</span><span class="o">.</span><span class="n">get_size</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">model_manager</span><span class="o">.</span><span class="n">load_textured_rectangle</span><span class="p">(</span>
+                <span class="s1">'vertex_format_4f'</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="p">(</span>
+                <span class="p">(</span><span class="s1">'run'</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="s1">'jump'</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="s1">'hound'</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s1">'ghost'</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">'skull'</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s1">'poof'</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="s1">'attack'</span><span class="p">,</span> <span class="mi">5</span><span class="p">)):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">animation_manager</span><span class="o">.</span><span class="n">load_animation</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="p">[</span>
+                <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="n">n</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'model'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="n">n</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'duration'</span><span class="p">:</span> <span class="mi">80</span><span class="p">}</span>
+                <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>180</td>
+<td>The job that loads the pictures.</td>
+</tr>
+<tr>
+<td>181</td>
+<td>Load the sheet with the forest. We get a list with the names of all the pictures.</td>
+</tr>
+<tr>
+<td>182</td>
+<td>Load the sheet with the heroine and the monsters. <code>|=</code> puts its names in the same list.</td>
+</tr>
+<tr>
+<td>183</td>
+<td>Do the lines below for every picture. <code>name</code> is its name, and <code>key</code> is its number.</td>
+</tr>
+<tr>
+<td>184</td>
+<td>How wide and how high is it?</td>
+</tr>
+<tr>
+<td>185</td>
+<td>Make a rectangle for it to stand on:</td>
+</tr>
+<tr>
+<td>186</td>
+<td>just as big, with this picture, and with the same name.</td>
+</tr>
+<tr>
+<td>187</td>
+<td>Now the animations. We say the name, and how many pictures it has:</td>
+</tr>
+<tr>
+<td>188</td>
+<td>running, jumping, the hound and the ghost,</td>
+</tr>
+<tr>
+<td>189</td>
+<td>the skull, the little cloud when a monster is gone, and the sword.</td>
+</tr>
+<tr>
+<td>190</td>
+<td>Make an animation, with this name and this many pictures:</td>
+</tr>
+<tr>
+<td>191</td>
+<td>the pictures are called <code>run1</code>, <code>run2</code>, <code>run3</code>... You see each one for 80 thousandths of a second.</td>
+</tr>
+<tr>
+<td>192</td>
+<td><code>n</code> counts along: 1, 2, 3, up to the last picture.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-the-sounds-and-the-music">Get the sounds and the music<a class="headerlink" href="#get-the-sounds-and-the-music" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">load_sounds</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">sounds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">sound_manager</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'jump'</span><span class="p">,</span> <span class="s1">'hit'</span><span class="p">,</span> <span class="s1">'ouch'</span><span class="p">):</span>
+            <span class="n">sounds</span><span class="o">.</span><span class="n">load_sound</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="n">ASSETS</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">.wav'</span><span class="p">))</span>
+        <span class="n">sounds</span><span class="o">.</span><span class="n">load_music</span><span class="p">(</span><span class="s1">'forest'</span><span class="p">,</span> <span class="n">join</span><span class="p">(</span><span class="n">ASSETS</span><span class="p">,</span> <span class="s1">'forest.wav'</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">music</span> <span class="o">=</span> <span class="n">sounds</span><span class="o">.</span><span class="n">music_dict</span><span class="p">[</span><span class="s1">'forest'</span><span class="p">][</span><span class="s1">'track'</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">music</span><span class="o">.</span><span class="n">loop</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># again and again</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">music</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="mf">.5</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">music</span><span class="o">.</span><span class="n">play</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>194</td>
+<td>The job that loads them.</td>
+</tr>
+<tr>
+<td>195</td>
+<td>The sound manager looks after all the sounds. We give it a short name.</td>
+</tr>
+<tr>
+<td>196</td>
+<td>Do the next line for three sounds.</td>
+</tr>
+<tr>
+<td>197</td>
+<td>Load the sound. Its file is called <code>jump.wav</code>, <code>hit.wav</code> or <code>ouch.wav</code>.</td>
+</tr>
+<tr>
+<td>198</td>
+<td>Load the spooky music.</td>
+</tr>
+<tr>
+<td>199</td>
+<td>Get the music back, and remember it. We need it when the game is over.</td>
+</tr>
+<tr>
+<td>200</td>
+<td>When it's over, it starts from the beginning.</td>
+</tr>
+<tr>
+<td>201</td>
+<td>Not too loud! <code>0</code> is quiet, and <code>1</code> is loud.</td>
+</tr>
+<tr>
+<td>202</td>
+<td>Play the music.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="play-a-sound">Play a sound<a class="headerlink" href="#play-a-sound" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">204</span>
+<span class="normal">205</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">play</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">sound_manager</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>204</td>
+<td>A short job, because we play sounds in many places.</td>
+</tr>
+<tr>
+<td>205</td>
+<td>Play the sound with this name.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-you-tap">When you tap<a class="headerlink" href="#when-you-tap" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">on_touch_down</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">touch</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">play_again</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">touch</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">jump</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swing</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>232</td>
+<td>Kivy calls this job when you tap. <code>touch</code> knows where your finger is.</td>
+</tr>
+<tr>
+<td>233</td>
+<td>Is the game over?</td>
+</tr>
+<tr>
+<td>234</td>
+<td>Then start again.</td>
+</tr>
+<tr>
+<td>235</td>
+<td>If not: is your finger on the left half?</td>
+</tr>
+<tr>
+<td>236</td>
+<td>Jump!</td>
+</tr>
+<tr>
+<td>237</td>
+<td>If not, it's on the right half.</td>
+</tr>
+<tr>
+<td>238</td>
+<td>Swing the sword!</td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-you-press-a-key">When you press a key<a class="headerlink" href="#when-you-press-a-key" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">on_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">scancode</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">modifiers</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">text</span> <span class="o">==</span> <span class="s1">' '</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">jump</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">text</span> <span class="o">==</span> <span class="s1">'x'</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swing</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>240</td>
+<td>The window calls this job. We only need <code>text</code>: the letter on the key.</td>
+</tr>
+<tr>
+<td>241</td>
+<td>Is it the space bar?</td>
+</tr>
+<tr>
+<td>242</td>
+<td>Jump!</td>
+</tr>
+<tr>
+<td>243</td>
+<td>Is it the letter X?</td>
+</tr>
+<tr>
+<td>244</td>
+<td>Swing the sword!</td>
+</tr>
+</tbody>
+</table>
+<h3 id="jump">Jump!<a class="headerlink" href="#jump" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">jump</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">entity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">heroine</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">entity</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">==</span> <span class="mi">126</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span><span class="p">:</span>  <span class="c1"># only from the ground</span>
+            <span class="n">entity</span><span class="o">.</span><span class="n">heroine</span><span class="o">.</span><span class="n">up</span> <span class="o">=</span> <span class="mi">950</span>
+            <span class="n">entity</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">animation</span> <span class="o">=</span> <span class="s1">'jump'</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="s1">'jump'</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>246</td>
+<td>The job that makes her jump.</td>
+</tr>
+<tr>
+<td>247</td>
+<td>Find her box.</td>
+</tr>
+<tr>
+<td>248</td>
+<td>Is she on the ground, and does she have any lives left?</td>
+</tr>
+<tr>
+<td>249</td>
+<td>Then give her a big push up. Our helper <code>Heroine</code> does the rest.</td>
+</tr>
+<tr>
+<td>250</td>
+<td>Show the pictures of jumping.</td>
+</tr>
+<tr>
+<td>251</td>
+<td>Play the sound.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="make-a-monster">Make a monster<a class="headerlink" href="#make-a-monster" title="Permanent link">&para;</a></h3>
+<p>The alarm clock does this job every 1.6 seconds.</p>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">make_monster</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">choice</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">MONSTERS</span><span class="p">))</span>
+        <span class="n">height</span><span class="p">,</span> <span class="n">speed</span> <span class="o">=</span> <span class="n">MONSTERS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="mi">480</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">+</span> <span class="mi">100</span>  <span class="c1"># just outside the window</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">make_actor</span><span class="p">(</span>
+            <span class="n">name</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">monster</span><span class="o">=</span><span class="p">{</span><span class="s1">'kind'</span><span class="p">:</span> <span class="n">name</span><span class="p">},</span>
+            <span class="n">mover</span><span class="o">=</span><span class="p">{</span><span class="s1">'speed'</span><span class="p">:</span> <span class="n">speed</span><span class="p">,</span> <span class="s1">'end'</span><span class="p">:</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'jump_back'</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>253</td>
+<td>The job that makes a monster.</td>
+</tr>
+<tr>
+<td>254</td>
+<td>Is the game over?</td>
+</tr>
+<tr>
+<td>255</td>
+<td>Then stop here. No new monsters!</td>
+</tr>
+<tr>
+<td>256</td>
+<td>Pick a monster. Nobody knows which one!</td>
+</tr>
+<tr>
+<td>257</td>
+<td>Look in our list: how high up, and how fast?</td>
+</tr>
+<tr>
+<td>258</td>
+<td>Where is the right side of the window? 100 more, so you don't see it coming.</td>
+</tr>
+<tr>
+<td>259</td>
+<td>Make it:</td>
+</tr>
+<tr>
+<td>260</td>
+<td>with its name and its place. For our helper <code>Monster</code>, we write down which one it is.</td>
+</tr>
+<tr>
+<td>261</td>
+<td>And for <code>Mover</code>: how fast, and that it does <em>not</em> come back when it's gone.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="swing-the-sword">Swing the sword!<a class="headerlink" href="#swing-the-sword" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">swing</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">swinging</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">swinging</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">entity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">heroine</span><span class="p">]</span>
+            <span class="n">entity</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">animation</span> <span class="o">=</span> <span class="s1">'attack'</span>
+            <span class="n">Clock</span><span class="o">.</span><span class="n">schedule_once</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stop_swinging</span><span class="p">,</span> <span class="mf">.4</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>270</td>
+<td>The job for the sword.</td>
+</tr>
+<tr>
+<td>271</td>
+<td>Is she <em>not</em> swinging yet, and does she have any lives left?</td>
+</tr>
+<tr>
+<td>272</td>
+<td>Remember that she is swinging now. The helper <code>Monster</code> looks at this!</td>
+</tr>
+<tr>
+<td>273</td>
+<td>Find her box.</td>
+</tr>
+<tr>
+<td>274</td>
+<td>Show the pictures of the sword.</td>
+</tr>
+<tr>
+<td>275</td>
+<td>Alarm clock: "in 0.4 seconds, do <code>stop_swinging</code>".</td>
+</tr>
+</tbody>
+</table>
+<h3 id="put-the-sword-away">Put the sword away<a class="headerlink" href="#put-the-sword-away" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">stop_swinging</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dt</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">swinging</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">heroine</span><span class="p">]</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">animation</span> <span class="o">=</span> <span class="s1">'run'</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>277</td>
+<td>The job that the alarm clock does.</td>
+</tr>
+<tr>
+<td>278</td>
+<td>She isn't swinging any more.</td>
+</tr>
+<tr>
+<td>279</td>
+<td>Show the pictures of running again.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-hit">A hit!<a class="headerlink" href="#a-hit" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">hit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">monster</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="s1">'hit'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">poof</span><span class="p">(</span><span class="n">monster</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>281</td>
+<td>The job for when the sword hits a monster.</td>
+</tr>
+<tr>
+<td>282</td>
+<td>One more point!</td>
+</tr>
+<tr>
+<td>283</td>
+<td>Play the sound.</td>
+</tr>
+<tr>
+<td>284</td>
+<td>And the monster is gone.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ouch">Ouch!<a class="headerlink" href="#ouch" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">ouch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">monster</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lives</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">play</span><span class="p">(</span><span class="s1">'ouch'</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">poof</span><span class="p">(</span><span class="n">monster</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="s1">'The forest got you!</span><span class="se">\n</span><span class="s1">Tap to play again'</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="s1">'game over'</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">music</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>286</td>
+<td>The job for when a monster touches her.</td>
+</tr>
+<tr>
+<td>287</td>
+<td>One life less.</td>
+</tr>
+<tr>
+<td>288</td>
+<td>Play the sound.</td>
+</tr>
+<tr>
+<td>289</td>
+<td>And the monster is gone.</td>
+</tr>
+<tr>
+<td>290</td>
+<td>Was that the last one?</td>
+</tr>
+<tr>
+<td>291</td>
+<td>Show these words. <code>\n</code> means "go on in the next line".</td>
+</tr>
+<tr>
+<td>292</td>
+<td>Now the game is in the state <code>game over</code>. The four helpers take a nap.</td>
+</tr>
+<tr>
+<td>293</td>
+<td>Stop the music.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="play-again">Play again<a class="headerlink" href="#play-again" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.py</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span></pre></div></td><td class="code"><div><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">play_again</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">lives</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">message</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">state</span> <span class="o">=</span> <span class="s1">'main'</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">music</span><span class="o">.</span><span class="n">play</span><span class="p">()</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>295</td>
+<td>The job that starts a new game.</td>
+</tr>
+<tr>
+<td>296</td>
+<td>No points, three lives, and no words. Three things in one line!</td>
+</tr>
+<tr>
+<td>297</td>
+<td>"The game is now in the state <code>main</code>." The helpers are awake.</td>
+</tr>
+<tr>
+<td>298</td>
+<td>Play the music.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-stays-the-same">What stays the same<a class="headerlink" href="#what-stays-the-same" title="Permanent link">&para;</a></h2>
+<p>You know these parts already. Did you forget one? Go back and look.</p>
+<table>
+<thead>
+<tr>
+<th>Lines</th>
+<th>Part</th>
+<th>You saw it in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td>Where are the pictures?</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>18–23</td>
+<td>The list of monsters</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>26–39</td>
+<td>A new helper: move!</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>42–56</td>
+<td>A new helper: jump!</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>78–80</td>
+<td>Tell Kivy about our helper</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>82–84</td>
+<td>Describe the game</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>86</td>
+<td>What is in the game?</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>87–91</td>
+<td>The game world</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>92–94</td>
+<td>Helper: where is it?</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>95–99</td>
+<td>Our own helper: move!</td>
+<td><a href="../move/">step 2</a></td>
+</tr>
+<tr>
+<td>100–104</td>
+<td>Our own helper: jump!</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>105–109</td>
+<td>Our own helper: watch out!</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>110–112</td>
+<td>Helper: play the animation</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>113–120</td>
+<td>Helper: the camera</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>121–132</td>
+<td>Helper: draw it!</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>133–138</td>
+<td>The page</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>207–219</td>
+<td>Make the forest</td>
+<td><a href="../move/">step 2</a></td>
+</tr>
+<tr>
+<td>221–227</td>
+<td>Make somebody</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>229–230</td>
+<td>Make the heroine</td>
+<td><a href="../heroine/">step 3</a></td>
+</tr>
+<tr>
+<td>263–268</td>
+<td>Poof!</td>
+<td><a href="../monsters/">step 4</a></td>
+</tr>
+<tr>
+<td>301–303</td>
+<td>The app</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+<tr>
+<td>306–307</td>
+<td>Go!</td>
+<td><a href="../trees/">step 1</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="now-play-with-it">Now play with it!<a class="headerlink" href="#now-play-with-it" title="Permanent link">&para;</a></h2>
+<p>Change one thing, save the file, run the game again, and look.</p>
+<p><strong>Make your own music.</strong> <a href="../sounds/">This page shows how.</a></p>
+<p><strong>A very fast skull.</strong> In line 22 of <code>main.py</code>, change <code>'skull': (126, 350)</code> to <code>'skull': (126, 700)</code>. Jump!</p>
+<p><strong>Your own ideas.</strong> What about a bird? A boss? Two swords? You know how to do it now.</p>
+<div class="admonition success">
+<p class="admonition-title">You made a whole game!</p>
+<p>You made a forest, a heroine, monsters and a sword. Show it to a friend! <img alt="🎉" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f389.svg" title=":tada:" /></p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../monsters/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 4. The monsters">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                4. The monsters
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sounds/" class="md-footer__link md-footer__link--next" aria-label="Next: Make the sounds">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Make the sounds
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

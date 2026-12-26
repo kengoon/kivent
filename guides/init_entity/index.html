@@ -1,0 +1,3632 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="What the big dictionary of init_entity means, who reads it, and how to fix every error.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/guides/init_entity/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../game_systems/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>init_entity explained - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="init_entity explained">
+    <meta property="og:description" content="What the big dictionary of init_entity means, who reads it, and how to fix every error.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/guides/init_entity/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#init_entity" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              init_entity explained
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#think-of-a-school-bag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Think of a school bag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-real-one-piece-by-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A real one, piece by piece
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A real one, piece by piece">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-some-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Some numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-shape-from-the-inside-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The shape, from the inside out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-message-for-the-physics-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The message for the physics system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-what-do-you-get-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What do you get back?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens inside
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-it-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use it later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-i-get-an-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Help, I get an error!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six traps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shorter-way-to-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shorter way to write it
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#think-of-a-school-bag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Think of a school bag
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-real-one-piece-by-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A real one, piece by piece
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A real one, piece by piece">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-some-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Some numbers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-shape-from-the-inside-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The shape, from the inside out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-the-message-for-the-physics-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The message for the physics system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-the-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The dictionary
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-the-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-what-do-you-get-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. What do you get back?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens inside
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#use-it-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Use it later
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#help-i-get-an-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Help, I get an error!
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-traps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six traps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shorter-way-to-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shorter way to write it
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="init_entity">init_entity<a class="headerlink" href="#init_entity" title="Permanent link">&para;</a></h1>
+<p><code>init_entity</code> puts one new thing in your game. You give it a <strong>dictionary</strong> and a <strong>list</strong>, and
+you get a <strong>number</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">entity_id</span> <span class="o">=</span> <span class="n">gameworld</span><span class="o">.</span><span class="n">init_entity</span><span class="p">(</span><span class="n">components</span><span class="p">,</span> <span class="n">order</span><span class="p">)</span>
+</code></pre></div>
+<p>The dictionary looks scary at first. But there is only one rule:</p>
+<div class="admonition tip">
+<p class="admonition-title">The one rule</p>
+<p>Each <strong>name</strong> in the dictionary is the name of a <strong>system</strong>.<br>
+Each <strong>value</strong> is a message to that system. KivEnt doesn't read it. It just hands it over.</p>
+</div>
+<p>So "what may I write there?" always has the same answer: <em>ask the system with that name.</em></p>
+<h2 id="think-of-a-school-bag">Think of a school bag<a class="headerlink" href="#think-of-a-school-bag" title="Permanent link">&para;</a></h2>
+<p>You pack a bag for a new child. In it are letters: one for the sports teacher, one for the art
+teacher. <code>init_entity</code> walks to each teacher, in the order of your list, and hands over the
+letter. Only the art teacher understands the letter for the art teacher.</p>
+<figure class="drawing" markdown="0">
+<svg viewBox="0 0 760 350" role="img" aria-label="init_entity gives each value of the dictionary to the system with the same name, in the order of the list.">
+<g class="t"><text x="10" y="24" class="b">Your dictionary</text><text x="300" y="24" class="b">Your order</text><text x="500" y="24" class="b">The systems</text></g>
+<g class="cell"><rect x="10" y="40" width="250" height="44"/><rect x="10" y="94" width="250" height="44"/><rect x="10" y="148" width="250" height="44"/><rect x="10" y="202" width="250" height="44"/></g>
+<g class="t c"><text x="22" y="67">'position': (300, 200)</text><text x="22" y="121">'rotate': 0</text><text x="22" y="175">'rotate_renderer': {...}</text><text x="22" y="229">'cymunk_physics': {...}</text></g>
+<g class="dot"><circle cx="340" cy="62" r="15"/><circle cx="340" cy="116" r="15"/><circle cx="340" cy="170" r="15"/><circle cx="340" cy="224" r="15"/></g>
+<g class="t m b w"><text x="340" y="67">1</text><text x="340" y="121">2</text><text x="340" y="175">3</text><text x="340" y="229">4</text></g>
+<g class="line"><path d="M262 62H322M358 62H492"/><path d="M262 116H322M358 116H492"/><path d="M262 170H322M358 170H492"/><path d="M262 224H322M358 224H492"/></g>
+<g class="sys"><rect x="500" y="40" width="250" height="44" rx="8"/><rect x="500" y="94" width="250" height="44" rx="8"/><rect x="500" y="148" width="250" height="44" rx="8"/><rect x="500" y="202" width="250" height="44" rx="8"/></g>
+<g class="t"><text x="512" y="67">PositionSystem2D: slot 1</text><text x="512" y="121">RotateSystem2D: slot 0</text><text x="512" y="175">RotateRenderer: slot 2</text><text x="512" y="229">CymunkPhysics: slot 1</text></g>
+<g class="t"><text x="10" y="284" class="b">What is left at the end: one row of numbers</text></g>
+<g class="cell"><rect x="10" y="296" width="110" height="44"/><rect x="120" y="296" width="110" height="44" class="hot"/><rect x="230" y="296" width="110" height="44" class="hot"/><rect x="340" y="296" width="110" height="44" class="hot"/><rect x="450" y="296" width="110" height="44" class="hot"/></g>
+<g class="t m"><text x="65" y="323">entity 7</text><text x="175" y="323">1</text><text x="285" y="323">0</text><text x="395" y="323">2</text><text x="505" y="323">1</text></g>
+</svg>
+</figure>
+
+<p>After that, the dictionary is not needed any more. KivEnt doesn't keep it.</p>
+<h2 id="a-real-one-piece-by-piece">A real one, piece by piece<a class="headerlink" href="#a-real-one-piece-by-piece" title="Permanent link">&para;</a></h2>
+<p>This function makes an asteroid. You find it in many of the
+<a href="../../examples/">examples</a>. Let's read it slowly.</p>
+<h3 id="1-some-numbers">1. Some numbers<a class="headerlink" href="#1-some-numbers" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_asteroid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">):</span>
+    <span class="n">x_vel</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+    <span class="n">y_vel</span> <span class="o">=</span> <span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">500</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+    <span class="n">angle</span> <span class="o">=</span> <span class="n">radians</span><span class="p">(</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">360</span><span class="p">,</span> <span class="mi">360</span><span class="p">))</span>
+    <span class="n">angular_velocity</span> <span class="o">=</span> <span class="n">radians</span><span class="p">(</span><span class="n">randint</span><span class="p">(</span><span class="o">-</span><span class="mi">150</span><span class="p">,</span> <span class="o">-</span><span class="mi">150</span><span class="p">))</span>
+</code></pre></div>
+<p>This is plain Python. <code>x_vel</code> and <code>y_vel</code> say how fast it flies: to the side, and up. <code>angle</code>
+is which way it points, and <code>angular_velocity</code> is how fast it spins. <code>radians</code> turns degrees
+into the numbers that KivEnt wants.</p>
+<p>(<code>randint(-150, -150)</code> is always -150. So all asteroids spin the same way!)</p>
+<h3 id="2-the-shape-from-the-inside-out">2. The shape, from the inside out<a class="headerlink" href="#2-the-shape-from-the-inside-out" title="Permanent link">&para;</a></h3>
+<p>The message for the physics system is the longest one. It has boxes in boxes, so we start with
+the smallest box:</p>
+<div class="highlight"><pre><span></span><code>    <span class="n">shape_dict</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'inner_radius'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'outer_radius'</span><span class="p">:</span> <span class="mi">22</span><span class="p">,</span>
+        <span class="s1">'mass'</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s1">'offset'</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inner_radius</code></td>
+<td>How big is the hole in the middle? 0 is no hole.</td>
+</tr>
+<tr>
+<td><code>outer_radius</code></td>
+<td>How big is the circle? The picture is 45 wide, so the circle is 22.</td>
+</tr>
+<tr>
+<td><code>mass</code></td>
+<td>How heavy is it?</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td>How far is the circle from the middle of the entity?</td>
+</tr>
+</tbody>
+</table>
+<p>Now this box goes into the next one:</p>
+<div class="highlight"><pre><span></span><code>    <span class="n">col_shape</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'shape_type'</span><span class="p">:</span> <span class="s1">'circle'</span><span class="p">,</span> <span class="s1">'elasticity'</span><span class="p">:</span> <span class="mf">.5</span><span class="p">,</span>
+        <span class="s1">'collision_type'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'shape_info'</span><span class="p">:</span> <span class="n">shape_dict</span><span class="p">,</span> <span class="s1">'friction'</span><span class="p">:</span> <span class="mf">1.0</span>
+    <span class="p">}</span>
+    <span class="n">col_shapes</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_shape</span><span class="p">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape_type</code></td>
+<td>A circle. It could also be <code>'box'</code>, <code>'poly'</code> or <code>'segment'</code>.</td>
+</tr>
+<tr>
+<td><code>elasticity</code></td>
+<td>How bouncy? 0 is a sandbag, and 1 is a rubber ball.</td>
+</tr>
+<tr>
+<td><code>collision_type</code></td>
+<td>A number that <em>you</em> choose. "1 means asteroid." You need it when something should happen on a bump.</td>
+</tr>
+<tr>
+<td><code>shape_info</code></td>
+<td>The box from above. What must be in it depends on <code>shape_type</code>.</td>
+</tr>
+<tr>
+<td><code>friction</code></td>
+<td>How rough? 0 is ice.</td>
+</tr>
+</tbody>
+</table>
+<p>And <code>col_shapes</code> is a <strong>list</strong>, because one thing can have many shapes: a snowman is three
+circles.</p>
+<h3 id="3-the-message-for-the-physics-system">3. The message for the physics system<a class="headerlink" href="#3-the-message-for-the-physics-system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>    <span class="n">physics_component</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'main_shape'</span><span class="p">:</span> <span class="s1">'circle'</span><span class="p">,</span>
+        <span class="s1">'velocity'</span><span class="p">:</span> <span class="p">(</span><span class="n">x_vel</span><span class="p">,</span> <span class="n">y_vel</span><span class="p">),</span>
+        <span class="s1">'position'</span><span class="p">:</span> <span class="n">pos</span><span class="p">,</span>
+        <span class="s1">'angle'</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+        <span class="s1">'angular_velocity'</span><span class="p">:</span> <span class="n">angular_velocity</span><span class="p">,</span>
+        <span class="s1">'vel_limit'</span><span class="p">:</span> <span class="mi">250</span><span class="p">,</span>
+        <span class="s1">'ang_vel_limit'</span><span class="p">:</span> <span class="n">radians</span><span class="p">(</span><span class="mi">200</span><span class="p">),</span>
+        <span class="s1">'mass'</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="s1">'col_shapes'</span><span class="p">:</span> <span class="n">col_shapes</span>
+    <span class="p">}</span>
+</code></pre></div>
+<p><code>vel_limit</code> and <code>ang_vel_limit</code> say how fast it may ever fly and spin. You can leave these two
+out. All the others must be there.</p>
+<h3 id="4-the-dictionary">4. The dictionary<a class="headerlink" href="#4-the-dictionary" title="Permanent link">&para;</a></h3>
+<p>Now look how simple it really is. Four systems, four messages:</p>
+<div class="highlight"><pre><span></span><code>    <span class="n">create_component_dict</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'cymunk_physics'</span><span class="p">:</span> <span class="n">physics_component</span><span class="p">,</span>
+        <span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span>
+            <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span>
+            <span class="s1">'render'</span><span class="p">:</span> <span class="kc">True</span>
+        <span class="p">},</span>
+        <span class="s1">'position'</span><span class="p">:</span> <span class="n">pos</span><span class="p">,</span>
+        <span class="s1">'rotate'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Name: for which system?</th>
+<th>Message: what does this system want?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'position'</code> → <code>PositionSystem2D</code></td>
+<td>Two numbers, <code>(x, y)</code></td>
+</tr>
+<tr>
+<td><code>'rotate'</code> → <code>RotateSystem2D</code></td>
+<td>One number, in radians</td>
+</tr>
+<tr>
+<td><code>'rotate_renderer'</code> → <code>RotateRenderer</code></td>
+<td>A dictionary: which picture, how big, and may you see it?</td>
+</tr>
+<tr>
+<td><code>'cymunk_physics'</code> → <code>CymunkPhysics</code></td>
+<td>The big dictionary from step 3</td>
+</tr>
+</tbody>
+</table>
+<p>See? One wants two numbers, one wants one number, and two want a dictionary. <strong>There is no
+rule for the value</strong>, because each system reads it in its own way.
+<a href="../game_systems/#all-systems">Here is what every system wants.</a></p>
+<h3 id="5-the-order">5. The order<a class="headerlink" href="#5-the-order" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>    <span class="n">component_order</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'position'</span><span class="p">,</span> <span class="s1">'rotate'</span><span class="p">,</span> <span class="s1">'rotate_renderer'</span><span class="p">,</span> <span class="s1">'cymunk_physics'</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">init_entity</span><span class="p">(</span><span class="n">create_component_dict</span><span class="p">,</span> <span class="n">component_order</span><span class="p">)</span>
+</code></pre></div>
+<p>A dictionary says <strong>what</strong>. The list says <strong>in which order</strong>. That matters, because some systems
+look at what is already there:</p>
+<ul>
+<li>The renderer needs to know the position, so <code>position</code> comes first.</li>
+<li>The physics writes into <code>position</code> and <code>rotate</code>, so both must already be there.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">An order that always works</p>
+<p><code>position</code>, <code>rotate</code>, <code>scale</code>, <code>color</code>, then the renderer, then <code>animation</code>, then physics,
+then your own systems.</p>
+</div>
+<h3 id="6-what-do-you-get-back">6. What do you get back?<a class="headerlink" href="#6-what-do-you-get-back" title="Permanent link">&para;</a></h3>
+<p>A number. That's the name of your new entity. Keep it, if you want to do something with it
+later:</p>
+<div class="highlight"><pre><span></span><code><span class="n">asteroid_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_asteroid</span><span class="p">((</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>
+</code></pre></div>
+<h2 id="what-happens-inside">What happens inside<a class="headerlink" href="#what-happens-inside" title="Permanent link">&para;</a></h2>
+<p>In simple Python, <code>init_entity</code> is only this:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">init_entity</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">components_to_use</span><span class="p">,</span> <span class="n">component_order</span><span class="p">,</span> <span class="n">zone</span><span class="o">=</span><span class="s1">'general'</span><span class="p">):</span>
+    <span class="n">entity_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_entity</span><span class="p">(</span><span class="n">zone</span><span class="p">)</span>              <span class="c1"># 1. a free number</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">component_order</span><span class="p">:</span>                   <span class="c1"># 2. in your order:</span>
+        <span class="n">system</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">system_manager</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>         <span class="c1">#    find the system,</span>
+        <span class="n">message</span> <span class="o">=</span> <span class="n">components_to_use</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>          <span class="c1">#    take its message,</span>
+        <span class="n">system</span><span class="o">.</span><span class="n">create_component</span><span class="p">(</span><span class="n">entity_id</span><span class="p">,</span> <span class="n">zone</span><span class="p">,</span> <span class="n">message</span><span class="p">)</span>   <span class="c1"># hand it over</span>
+    <span class="k">return</span> <span class="n">entity_id</span>
+</code></pre></div>
+<p>And <code>create_component</code> of the system does three things: it takes a <strong>free slot</strong>, it writes the
+number of this slot in the row of the entity, and it calls its own <code>init_component</code> with your
+message. That last one is where the message is read.</p>
+<h2 id="use-it-later">Use it later<a class="headerlink" href="#use-it-later" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">asteroid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">entities</span><span class="p">[</span><span class="n">asteroid_id</span><span class="p">]</span>
+
+<span class="n">asteroid</span><span class="o">.</span><span class="n">position</span><span class="o">.</span><span class="n">x</span>                          <span class="c1"># read</span>
+<span class="n">asteroid</span><span class="o">.</span><span class="n">rotate</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="n">radians</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>              <span class="c1"># write</span>
+<span class="n">asteroid</span><span class="o">.</span><span class="n">rotate_renderer</span><span class="o">.</span><span class="n">texture_key</span> <span class="o">=</span> <span class="s1">'asteroid1'</span>
+<span class="n">asteroid</span><span class="o">.</span><span class="n">cymunk_physics</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+<span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">remove_entity</span><span class="p">(</span><span class="n">asteroid_id</span><span class="p">)</span>    <span class="c1"># throw it away</span>
+</code></pre></div>
+<p>The names after the dot are the same names as in the dictionary. <code>remove_entity</code> goes through
+your order backwards, and every system cleans up its own part.</p>
+<details class="question">
+<summary>Can I add or remove one component later?</summary>
+<p>Yes:</p>
+<div class="highlight"><pre><span></span><code><span class="n">health</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">system_manager</span><span class="p">[</span><span class="s1">'health'</span><span class="p">]</span>
+
+<span class="c1"># Add. The second line makes sure that remove_entity cleans it up, too</span>
+<span class="n">health</span><span class="o">.</span><span class="n">create_component</span><span class="p">(</span><span class="n">asteroid_id</span><span class="p">,</span> <span class="s1">'general'</span><span class="p">,</span> <span class="p">{</span><span class="s1">'points'</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
+<span class="n">asteroid</span><span class="o">.</span><span class="n">load_order</span> <span class="o">=</span> <span class="n">asteroid</span><span class="o">.</span><span class="n">load_order</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'health'</span><span class="p">]</span>
+
+<span class="c1"># Remove</span>
+<span class="n">health</span><span class="o">.</span><span class="n">remove_component</span><span class="p">(</span><span class="n">asteroid</span><span class="o">.</span><span class="n">get_component_index</span><span class="p">(</span><span class="s1">'health'</span><span class="p">))</span>
+<span class="n">asteroid</span><span class="o">.</span><span class="n">load_order</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">asteroid</span><span class="o">.</span><span class="n">load_order</span> <span class="k">if</span> <span class="n">n</span> <span class="o">!=</span> <span class="s1">'health'</span><span class="p">]</span>
+</code></pre></div>
+</details>
+<h2 id="help-i-get-an-error">Help, I get an error!<a class="headerlink" href="#help-i-get-an-error" title="Permanent link">&para;</a></h2>
+<p>These are the real messages. They don't always say what is wrong, so look here:</p>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>It means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyError: 'rotate'</code></td>
+<td><code>rotate</code> is in your list, but not in your dictionary.</td>
+</tr>
+<tr>
+<td><code>IndexError: list index out of range</code></td>
+<td>There is no system with this name. Look for a typing mistake, and look if it is in the kv file. <strong>Or:</strong> the physics comes before <code>position</code> and <code>rotate</code>.</td>
+</tr>
+<tr>
+<td><code>KeyError: 'asteroid9'</code></td>
+<td>There is no picture with this name. Did you load it?</td>
+</tr>
+<tr>
+<td><code>KeyError: 'friction'</code></td>
+<td>Something is missing in the dictionary for the physics.</td>
+</tr>
+<tr>
+<td><code>ValueError: ... is not in list</code></td>
+<td>This zone doesn't exist, or one of the systems doesn't have it in its <code>zones</code>.</td>
+</tr>
+<tr>
+<td><code>TypeError: 'int' object is not subscriptable</code></td>
+<td>The position must be two numbers: <code>(x, y)</code>.</td>
+</tr>
+<tr>
+<td><code>TypeError: 'int' object is not iterable</code></td>
+<td>Your own system wants a dictionary, but got a number.</td>
+</tr>
+<tr>
+<td><code>MemoryError</code></td>
+<td>The zone is full. <a href="../memory/">Make it bigger.</a></td>
+</tr>
+<tr>
+<td><code>NoComponentActiveError</code></td>
+<td>The entity doesn't have this component. <strong>Did you forget it in the list?</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The last one is sneaky. If a name is in the dictionary but <strong>not in the list</strong>, you get no error.
+KivEnt just doesn't look at it.</p>
+<h2 id="six-traps">Six traps<a class="headerlink" href="#six-traps" title="Permanent link">&para;</a></h2>
+<details class="warning">
+<summary>All my pictures have the same size!</summary>
+<p>Entities with the same picture share <strong>one</strong> shape (a <em>model</em>). When you give another
+<code>size</code>, it changes for all of them. The last one wins!</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Both asteroids are 200 big now</span>
+<span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">)}</span>
+<span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">)}</span>
+</code></pre></div>
+<p>There are two ways out. <strong>Give the shape a name.</strong> Everything with the same name shares it, so
+this is best for "small rocks and big rocks":</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">),</span> <span class="s1">'copy_name'</span><span class="p">:</span> <span class="s1">'small_rock'</span><span class="p">}</span>
+<span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="s1">'copy_name'</span><span class="p">:</span> <span class="s1">'big_rock'</span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Or make a copy.</strong> Then this entity has a shape that nobody else has. Only do it for a few
+entities, because every copy needs memory:</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'rotate_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'asteroid1'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">:</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="s1">'copy'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</code></pre></div>
+<p>Did you already load a model yourself? Then use its name with <code>'model_key': 'big_rock'</code>. Now the
+size comes from the model, and KivEnt doesn't look at <code>'size'</code>.</p>
+<p><a href="../drawing/#models-are-shared">More about this in Drawing.</a></p>
+</details>
+<details class="warning">
+<summary>I move it, but it jumps back!</summary>
+<p>The physics is the boss. It writes the position and the angle again in every step. For the
+same reason, <code>'position'</code> and <code>'rotate'</code> in your dictionary don't matter if the message
+for the physics says something else. Move the body:</p>
+<div class="highlight"><pre><span></span><code><span class="n">asteroid</span><span class="o">.</span><span class="n">cymunk_physics</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<details class="warning">
+<summary>Never remove an entity twice</summary>
+<p>The numbers of old entities are used again. If you remove number 3 twice, KivEnt gives you no
+error. But then two new entities can both get number 3! So remember that it is gone. The
+<a href="../../tutorial/objects/sprite/">gem forest</a> shows how.</p>
+</details>
+<details class="warning">
+<summary>Don't keep parts of a removed entity</summary>
+<div class="highlight"><pre><span></span><code><span class="n">place</span> <span class="o">=</span> <span class="n">asteroid</span><span class="o">.</span><span class="n">position</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">remove_entity</span><span class="p">(</span><span class="n">asteroid_id</span><span class="p">)</span>
+</code></pre></div>
+<p><code>place</code> doesn't know about it. When a new entity gets the same slot, <code>place</code> is the position
+of the <em>new</em> one. Forget <code>place</code> too: <code>place = None</code>.</p>
+</details>
+<details class="warning">
+<summary>hasattr doesn't work</summary>
+<p><code>hasattr(asteroid, 'health')</code> doesn't say <code>False</code>. It raises <code>NoComponentActiveError</code>. Do it
+like this:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="s1">'health'</span> <span class="ow">in</span> <span class="n">asteroid</span><span class="o">.</span><span class="n">load_order</span><span class="p">:</span>
+    <span class="o">...</span>
+</code></pre></div>
+</details>
+<details class="warning">
+<summary>An error leaves half an entity</summary>
+<p>If the third message is wrong, the first two components are already made. For a mistake
+that you fix right away, that doesn't matter. But don't hide errors of <code>init_entity</code> with
+<code>try</code> and <code>except</code>.</p>
+</details>
+<h2 id="a-shorter-way-to-write-it">A shorter way to write it<a class="headerlink" href="#a-shorter-way-to-write-it" title="Permanent link">&para;</a></h2>
+<p>You rarely want to see this dictionary again. So write a small function for each kind of thing,
+like <code>create_asteroid</code>. Or go one step further, and make a <strong>class</strong> that does it for you. The
+<a href="../../tutorial/objects/">gem forest</a> is a whole game with only one <code>init_entity</code> in it.</p>
+<p><strong>Next:</strong> <a href="../game_systems/">Which systems are there?</a> Or right away:
+<a href="../own_system/">make your own system</a>, and choose what its message looks like!</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: How KivEnt works">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                How KivEnt works
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../game_systems/" class="md-footer__link md-footer__link--next" aria-label="Next: Game systems">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Game systems
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

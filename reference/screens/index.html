@@ -1,0 +1,3834 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Menus, and the base widget.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/screens/">
+      
+      
+        <link rel="prev" href="../sound/">
+      
+      
+        <link rel="next" href="../managers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Screens reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Screens reference">
+    <meta property="og:description" content="Menus, and the base widget.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/screens/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#screens" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Screens reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coreuixgamescreens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.uix.gamescreens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.uix.gamescreens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#GameScreenManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameScreenManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#GameScreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameScreen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coreuixcwidget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.uix.cwidget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.uix.cwidget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#CWidget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CWidget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coreuixgamescreens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.uix.gamescreens
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.uix.gamescreens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#GameScreenManager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameScreenManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#GameScreen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GameScreen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coreuixcwidget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.uix.cwidget
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.uix.cwidget">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#CWidget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CWidget
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="screens">Screens<a class="headerlink" href="#screens" title="Permanent link">&para;</a></h1>
+<p>Menus, and the base widget.</p>
+<p>The guide <a href="../../guides/states/">States and screens</a> shows how to use them.</p>
+<h2 id="kivent_coreuixgamescreens">kivent_core.uix.gamescreens<a class="headerlink" href="#kivent_coreuixgamescreens" title="Permanent link">&para;</a></h2>
+<p>Screens that follow the state of the GameWorld.</p>
+<h3 id="GameScreenManager">GameScreenManager<a class="headerlink" href="#GameScreenManager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.uix.gamescreens</span><span class="w"> </span><span class="kn">import</span> <span class="n">GameScreenManager</span>
+</code></pre></div>
+<p>Built on <code>ScreenManager</code>, so it can do everything that it can do.</p>
+<p>A ScreenManager that shows the screen that belongs to the state of the
+GameWorld. It is connected with <code>gamescreenmanager</code> of the GameWorld.</p>
+<p><strong>Variables of GameScreenManager</strong></p>
+<h4 id="GameScreenManager.state"><code>state</code><a class="headerlink" href="#GameScreenManager.state" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'initial'</code></small></p>
+<p>Name of the current state. It is set by the GameWorld when its own state
+changes.</p>
+<p><strong>Methods of GameScreenManager</strong></p>
+<h4 id="GameScreenManager.on_state"><code>on_state(instance, value)</code><a class="headerlink" href="#GameScreenManager.on_state" title="Permanent link">&para;</a></h4>
+<p>Shows the screen of the new state, unless that is None.</p>
+<h3 id="GameScreen">GameScreen<a class="headerlink" href="#GameScreen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.uix.gamescreens</span><span class="w"> </span><span class="kn">import</span> <span class="n">GameScreen</span>
+</code></pre></div>
+<p>Built on <code>Screen</code>, so it can do everything that it can do.</p>
+<p>A Screen for the GameScreenManager.</p>
+<p><strong>Variables of GameScreen</strong></p>
+<h4 id="GameScreen.name"><code>name</code><a class="headerlink" href="#GameScreen.name" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'default_screen_id'</code></small></p>
+<p>Name of the screen, used as <code>screenmanager_screen</code> in
+GameWorld.add_state.</p>
+<h2 id="kivent_coreuixcwidget">kivent_core.uix.cwidget<a class="headerlink" href="#kivent_coreuixcwidget" title="Permanent link">&para;</a></h2>
+<p>A version of the Kivy Widget written as a Cython extension type.</p>
+<p>GameSystem is based on it, which makes systems widgets that can be used in kv
+files.</p>
+<h3 id="CWidget">CWidget<a class="headerlink" href="#CWidget" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.uix.cwidget</span><span class="w"> </span><span class="kn">import</span> <span class="n">CWidget</span>
+</code></pre></div>
+<p>Built on <code>EventDispatcher</code>, so it can do everything that it can do.</p>
+<p>Widget class. See module documentation for more information.</p>
+<p>:Events:
+<code>on_touch_down</code>: <code>(touch, )</code>
+Fired when a new touch event occurs. <code>touch</code> is the touch object.
+<code>on_touch_move</code>: <code>(touch, )</code>
+Fired when an existing touch moves. <code>touch</code> is the touch object.
+<code>on_touch_up</code>: <code>(touch, )</code>
+Fired when an existing touch disappears. <code>touch</code> is the touch
+object.
+<code>on_kv_post</code>: <code>(base_widget, )</code>
+Fired after all the kv rules associated with the widget
+and all other widgets that are in any of those rules have had
+all their kv rules applied. <code>base_widget</code> is the base-most widget
+whose instantiation triggered the kv rules (i.e. the widget
+instantiated from Python, e.g. <code>MyWidget()</code>).</p>
+<p>.. versionchanged:: 3.0</p>
+<p>.. versionchanged:: 1.0.9
+Everything related to event properties has been moved to the
+<code>EventDispatcher</code>. Event properties can now be used
+when contructing a simple class without subclassing <code>Widget</code>.</p>
+<p>.. versionchanged:: 1.5.0
+The constructor now accepts on_* arguments to automatically bind
+callbacks to properties or events, as in the Kv language.</p>
+<p><strong>Variables of CWidget</strong></p>
+<h4 id="CWidget.x"><code>x</code><a class="headerlink" href="#CWidget.x" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>0</code></small></p>
+<p>X position of the widget.</p>
+<p><code>x</code> is a <code>NumericProperty</code> and defaults to 0.</p>
+<h4 id="CWidget.y"><code>y</code><a class="headerlink" href="#CWidget.y" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>0</code></small></p>
+<p>Y position of the widget.</p>
+<p><code>y</code> is a <code>NumericProperty</code> and defaults to 0.</p>
+<h4 id="CWidget.width"><code>width</code><a class="headerlink" href="#CWidget.width" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>100</code></small></p>
+<p>Width of the widget.</p>
+<p><code>width</code> is a <code>NumericProperty</code> and defaults
+to 100.</p>
+<p>.. warning::
+Keep in mind that the <code>width</code> property is subject to layout logic and
+that this has not yet happened at the time of the widget's <code>__init__</code>
+method.</p>
+<p>.. warning::
+A negative width is not supported.</p>
+<h4 id="CWidget.height"><code>height</code><a class="headerlink" href="#CWidget.height" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>100</code></small></p>
+<p>Height of the widget.</p>
+<p><code>height</code> is a <code>NumericProperty</code> and defaults
+to 100.</p>
+<p>.. warning::
+Keep in mind that the <code>height</code> property is subject to layout logic and
+that this has not yet happened at the time of the widget's <code>__init__</code>
+method.</p>
+<p>.. warning::
+A negative height is not supported.</p>
+<h4 id="CWidget.pos"><code>pos</code><a class="headerlink" href="#CWidget.pos" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>x, y</code></small></p>
+<p>Position of the widget.</p>
+<p><code>pos</code> is a <code>ReferenceListProperty</code> of
+(<code>x</code>, <code>y</code>) properties.</p>
+<h4 id="CWidget.size"><code>size</code><a class="headerlink" href="#CWidget.size" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>width, height</code></small></p>
+<p>Size of the widget.</p>
+<p><code>size</code> is a <code>ReferenceListProperty</code> of
+(<code>width</code>, <code>height</code>) properties.</p>
+<h4 id="CWidget.right"><code>right</code><a class="headerlink" href="#CWidget.right" title="Permanent link">&para;</a></h4>
+<p><small>worked out from other properties, starts as <code>get_right, set_right, bind=('x', 'width'), cache=True, watch_before_use=False</code></small></p>
+<p>Right position of the widget.</p>
+<p><code>right</code> is an <code>AliasProperty</code> of
+(<code>x</code> + <code>width</code>).</p>
+<h4 id="CWidget.top"><code>top</code><a class="headerlink" href="#CWidget.top" title="Permanent link">&para;</a></h4>
+<p><small>worked out from other properties, starts as <code>get_top, set_top, bind=('y', 'height'), cache=True, watch_before_use=False</code></small></p>
+<p>Top position of the widget.</p>
+<p><code>top</code> is an <code>AliasProperty</code> of
+(<code>y</code> + <code>height</code>).</p>
+<h4 id="CWidget.center_x"><code>center_x</code><a class="headerlink" href="#CWidget.center_x" title="Permanent link">&para;</a></h4>
+<p><small>worked out from other properties, starts as <code>get_center_x, set_center_x, bind=('x', 'width'), cache=True, watch_before_use=False</code></small></p>
+<p>X center position of the widget.</p>
+<p><code>center_x</code> is an <code>AliasProperty</code> of
+(<code>x</code> + <code>width</code> / 2.).</p>
+<h4 id="CWidget.center_y"><code>center_y</code><a class="headerlink" href="#CWidget.center_y" title="Permanent link">&para;</a></h4>
+<p><small>worked out from other properties, starts as <code>get_center_y, set_center_y, bind=('y', 'height'), cache=True, watch_before_use=False</code></small></p>
+<p>Y center position of the widget.</p>
+<p><code>center_y</code> is an <code>AliasProperty</code> of
+(<code>y</code> + <code>height</code> / 2.).</p>
+<h4 id="CWidget.center"><code>center</code><a class="headerlink" href="#CWidget.center" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>center_x, center_y</code></small></p>
+<p>Center position of the widget.</p>
+<p><code>center</code> is a <code>ReferenceListProperty</code> of
+(<code>center_x</code>, <code>center_y</code>) properties.</p>
+<h4 id="CWidget.cls"><code>cls</code><a class="headerlink" href="#CWidget.cls" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[]</code></small></p>
+<p>Class of the widget, used for styling.</p>
+<h4 id="CWidget.children"><code>children</code><a class="headerlink" href="#CWidget.children" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[]</code></small></p>
+<p>List of children of this widget.</p>
+<p><code>children</code> is a <code>ListProperty</code> and
+defaults to an empty list.</p>
+<p>Use <code>add_widget</code> and <code>remove_widget</code> for manipulating the
+children list. Don't manipulate the children list directly unless you know
+what you are doing.</p>
+<h4 id="CWidget.parent"><code>parent</code><a class="headerlink" href="#CWidget.parent" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>None, rebind=True</code></small></p>
+<p>Parent of this widget. The parent of a widget is set when the widget
+is added to another widget and unset when the widget is removed from its
+parent.</p>
+<p><code>parent</code> is an <code>ObjectProperty</code> and
+defaults to None.</p>
+<h4 id="CWidget.size_hint_x"><code>size_hint_x</code><a class="headerlink" href="#CWidget.size_hint_x" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>1</code></small></p>
+<p>x size hint. Represents how much space the widget should use in the
+direction of the x axis relative to its parent's width.
+Only the <code>Layout</code> and
+<code>Window</code> classes make use of the hint.</p>
+<p>The size_hint is used by layouts for two purposes:</p>
+<ul>
+<li>When the layout considers widgets on their own rather than in
+relation to its other children, the size_hint_x is a direct proportion
+of the parent width, normally between 0.0 and 1.0. For instance, a
+widget with <code>size_hint_x=0.5</code> in
+a vertical BoxLayout will take up half the BoxLayout's width, or
+a widget in a FloatLayout with <code>size_hint_x=0.2</code> will take up 20%
+of the FloatLayout width. If the size_hint is greater than 1, the
+widget will be wider than the parent.</li>
+<li>When multiple widgets can share a row of a layout, such as in a
+horizontal BoxLayout, their widths will be their size_hint_x as a
+fraction of the sum of widget size_hints. For instance, if the
+size_hint_xs are (0.5, 1.0, 0.5), the first widget will have a
+width of 25% of the parent width.</li>
+</ul>
+<p><code>size_hint_x</code> is a <code>NumericProperty</code> and
+defaults to 1.</p>
+<h4 id="CWidget.size_hint_y"><code>size_hint_y</code><a class="headerlink" href="#CWidget.size_hint_y" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>1</code></small></p>
+<p>y size hint.</p>
+<p><code>size_hint_y</code> is a <code>NumericProperty</code> and
+defaults to 1.</p>
+<p>See <code>size_hint_x</code> for more information, but with widths and heights
+swapped.</p>
+<h4 id="CWidget.size_hint"><code>size_hint</code><a class="headerlink" href="#CWidget.size_hint" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>size_hint_x, size_hint_y</code></small></p>
+<p>Size hint.</p>
+<p><code>size_hint</code> is a <code>ReferenceListProperty</code> of
+(<code>size_hint_x</code>, <code>size_hint_y</code>) properties.</p>
+<p>See <code>size_hint_x</code> for more information.</p>
+<h4 id="CWidget.pos_hint"><code>pos_hint</code><a class="headerlink" href="#CWidget.pos_hint" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>{}</code></small></p>
+<p>Position hint. This property allows you to set the position of
+the widget inside its parent layout (similar to
+size_hint).</p>
+<p>For example, if you want to set the top of the widget to be at 90%
+height of its parent layout, you can write::</p>
+<p>widget = Widget(pos_hint={'top': 0.9})</p>
+<p>The keys 'x', 'right' and 'center_x' will use the parent width.
+The keys 'y', 'top' and 'center_y' will use the parent height.</p>
+<p>See :doc:<code>api-kivy.uix.floatlayout</code> for further reference.</p>
+<p>.. note::
+<code>pos_hint</code> is not used by all layouts. Check the documentation
+of the layout in question to see if it supports pos_hint.</p>
+<p><code>pos_hint</code> is an <code>ObjectProperty</code>
+containing a dict.</p>
+<h4 id="CWidget.size_hint_min_x"><code>size_hint_min_x</code><a class="headerlink" href="#CWidget.size_hint_min_x" title="Permanent link">&para;</a></h4>
+<p><small>number</small></p>
+<p>When not None, the x-direction minimum size (in pixels,
+like <code>width</code>) when <code>size_hint_x</code> is also not None.</p>
+<p>When <code>size_hint_x</code> is not None, it is the minimum width that the
+widget will be set due to the <code>size_hint_x</code>. I.e. when a smaller size
+would be set, <code>size_hint_min_x</code> is the value used instead for the
+widget width. When None, or when <code>size_hint_x</code> is None,
+<code>size_hint_min_x</code> doesn't do anything.</p>
+<p>Only the <code>Layout</code> and
+<code>Window</code> classes make use of the hint.</p>
+<p><code>size_hint_min_x</code> is a <code>NumericProperty</code> and
+defaults to None.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.size_hint_min_y"><code>size_hint_min_y</code><a class="headerlink" href="#CWidget.size_hint_min_y" title="Permanent link">&para;</a></h4>
+<p><small>number</small></p>
+<p>When not None, the y-direction minimum size (in pixels,
+like <code>height</code>) when <code>size_hint_y</code> is also not None.</p>
+<p>When <code>size_hint_y</code> is not None, it is the minimum height that the
+widget will be set due to the <code>size_hint_y</code>. I.e. when a smaller size
+would be set, <code>size_hint_min_y</code> is the value used instead for the
+widget height. When None, or when <code>size_hint_y</code> is None,
+<code>size_hint_min_y</code> doesn't do anything.</p>
+<p>Only the <code>Layout</code> and
+<code>Window</code> classes make use of the hint.</p>
+<p><code>size_hint_min_y</code> is a <code>NumericProperty</code> and
+defaults to None.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.size_hint_min"><code>size_hint_min</code><a class="headerlink" href="#CWidget.size_hint_min" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>size_hint_min_x, size_hint_min_y</code></small></p>
+<p>Minimum size when using <code>size_hint</code>.</p>
+<p><code>size_hint_min</code> is a <code>ReferenceListProperty</code>
+of (<code>size_hint_min_x</code>, <code>size_hint_min_y</code>) properties.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.size_hint_max_x"><code>size_hint_max_x</code><a class="headerlink" href="#CWidget.size_hint_max_x" title="Permanent link">&para;</a></h4>
+<p><small>number</small></p>
+<p>When not None, the x-direction maximum size (in pixels,
+like <code>width</code>) when <code>size_hint_x</code> is also not None.</p>
+<p>Similar to <code>size_hint_min_x</code>, except that it sets the maximum width.</p>
+<p><code>size_hint_max_x</code> is a <code>NumericProperty</code> and
+defaults to None.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.size_hint_max_y"><code>size_hint_max_y</code><a class="headerlink" href="#CWidget.size_hint_max_y" title="Permanent link">&para;</a></h4>
+<p><small>number</small></p>
+<p>When not None, the y-direction maximum size (in pixels,
+like <code>height</code>) when <code>size_hint_y</code> is also not None.</p>
+<p>Similar to <code>size_hint_min_y</code>, except that it sets the maximum height.</p>
+<p><code>size_hint_max_y</code> is a <code>NumericProperty</code> and
+defaults to None.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.size_hint_max"><code>size_hint_max</code><a class="headerlink" href="#CWidget.size_hint_max" title="Permanent link">&para;</a></h4>
+<p><small>list of other properties, starts as <code>size_hint_max_x, size_hint_max_y</code></small></p>
+<p>Maximum size when using <code>size_hint</code>.</p>
+<p><code>size_hint_max</code> is a <code>ReferenceListProperty</code>
+of (<code>size_hint_max_x</code>, <code>size_hint_max_y</code>) properties.</p>
+<p>.. versionadded:: 1.10.0</p>
+<h4 id="CWidget.ids"><code>ids</code><a class="headerlink" href="#CWidget.ids" title="Permanent link">&para;</a></h4>
+<p><small>dictionary, starts as <code>{}</code></small></p>
+<p>This is a dictionary of ids defined in your kv language. This will only
+be populated if you use ids in your kv language code.</p>
+<p>.. versionadded:: 1.7.0</p>
+<p><code>ids</code> is a <code>DictProperty</code> and defaults to an
+empty dict {}.</p>
+<p>The <code>ids</code> are populated for each root level widget definition. For
+example:</p>
+<div class="highlight"><pre><span></span><code># in kv
+&lt;MyWidget@Widget&gt;:
+    id: my_widget
+    Label:
+        id: label_widget
+        Widget:
+            id: inner_widget
+            Label:
+                id: inner_label
+    TextInput:
+        id: text_input
+    OtherWidget:
+        id: other_widget
+
+&lt;OtherWidget@Widget&gt;
+    id: other_widget
+    Label:
+        id: other_label
+        TextInput:
+            id: other_textinput
+</code></pre></div>
+<p>Then, in python:</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">widget</span> <span class="o">=</span> <span class="n">MyWidget</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>
+<span class="p">{</span><span class="s1">'other_widget'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">041</span><span class="n">CFED0</span> <span class="n">to</span> <span class="n">OtherWidget</span> <span class="n">at</span> <span class="mi">041</span><span class="n">BEC38</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="s1">'inner_widget'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">04137</span><span class="n">EA0</span> <span class="n">to</span> <span class="n">Widget</span> <span class="n">at</span> <span class="mi">04138228</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="s1">'inner_label'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">04143540</span> <span class="n">to</span> <span class="n">Label</span> <span class="n">at</span> <span class="mi">04138260</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="s1">'label_widget'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">04137</span><span class="n">B70</span> <span class="n">to</span> <span class="n">Label</span> <span class="n">at</span> <span class="mi">040</span><span class="n">F97A0</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="s1">'text_input'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">041</span><span class="n">BB5D0</span> <span class="n">to</span> <span class="n">TextInput</span> <span class="n">at</span> <span class="mi">041</span><span class="n">BEC00</span><span class="o">&gt;</span><span class="p">}</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">ids</span><span class="p">[</span><span class="s1">'other_widget'</span><span class="p">]</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>
+<span class="p">{</span><span class="s1">'other_textinput'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">041</span><span class="n">DBB40</span> <span class="n">to</span> <span class="n">TextInput</span> <span class="n">at</span> <span class="mi">041</span><span class="n">BEF48</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="s1">'other_label'</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">weakproxy</span> <span class="n">at</span> <span class="mi">041</span><span class="n">DB570</span> <span class="n">to</span> <span class="n">Label</span> <span class="n">at</span> <span class="mi">041</span><span class="n">BEEA0</span><span class="o">&gt;</span><span class="p">}</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="n">widget</span><span class="o">.</span><span class="n">ids</span><span class="p">[</span><span class="s1">'label_widget'</span><span class="p">]</span><span class="o">.</span><span class="n">ids</span><span class="p">)</span>
+<span class="p">{}</span>
+</code></pre></div>
+<h4 id="CWidget.opacity"><code>opacity</code><a class="headerlink" href="#CWidget.opacity" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>1.0</code></small></p>
+<p>Opacity of the widget and all its children.</p>
+<p>.. versionadded:: 1.4.1</p>
+<p>The opacity attribute controls the opacity of the widget and its children.
+Be careful, it's a cumulative attribute: the value is multiplied by the
+current global opacity and the result is applied to the current context
+color.</p>
+<p>For example, if the parent has an opacity of 0.5 and a child has an
+opacity of 0.2, the real opacity of the child will be 0.5 * 0.2 = 0.1.</p>
+<p>Then, the opacity is applied by the shader as:</p>
+<div class="highlight"><pre><span></span><code><span class="n">frag_color</span> <span class="o">=</span> <span class="n">color</span> <span class="o">*</span> <span class="n">vec4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">opacity</span><span class="p">);</span>
+</code></pre></div>
+<p><code>opacity</code> is a <code>NumericProperty</code> and defaults
+to 1.0.</p>
+<h4 id="CWidget.disabled"><code>disabled</code><a class="headerlink" href="#CWidget.disabled" title="Permanent link">&para;</a></h4>
+<p><small>worked out from other properties, starts as <code>get_disabled, set_disabled, watch_before_use=False</code></small></p>
+<p>Indicates whether this widget can interact with input or not.</p>
+<p><code>disabled</code> is an <code>AliasProperty</code> and
+defaults to False.</p>
+<p>.. note::</p>
+<ol>
+<li>Child Widgets, when added to a disabled widget, will be disabled
+automatically.</li>
+<li>Disabling/enabling a parent disables/enables all
+of its children.</li>
+</ol>
+<p>.. versionadded:: 1.8.0</p>
+<p>.. versionchanged:: 1.10.1</p>
+<p><code>disabled</code> was changed from a
+<code>BooleanProperty</code> to an
+<code>AliasProperty</code> to allow access to its
+previous state when a parent's disabled state is changed.</p>
+<h4 id="CWidget.motion_filter"><code>motion_filter</code><a class="headerlink" href="#CWidget.motion_filter" title="Permanent link">&para;</a></h4>
+<p><small>dictionary</small></p>
+<p>Holds a dict of <code>type_id</code> to <code>list</code> of child widgets registered to
+receive motion events of <code>type_id</code>.</p>
+<p>Don't change the property directly but use
+<code>register_for_motion_event</code> and <code>unregister_for_motion_event</code>
+to register and unregister for motion events. If <code>self</code> is registered it
+will always be the first element in the list.</p>
+<p>.. versionadded:: 2.1.0</p>
+<p>.. warning::
+This is an experimental property and it remains so while this warning
+is present.</p>
+<h4 id="CWidget.canvas"><code>canvas</code><a class="headerlink" href="#CWidget.canvas" title="Permanent link">&para;</a></h4>
+<p><small>Canvas, you can read and change it</small></p>
+<p>The canvas the widget is drawn on.</p>
+<h4 id="CWidget.proxy_ref"><code>proxy_ref</code><a class="headerlink" href="#CWidget.proxy_ref" title="Permanent link">&para;</a></h4>
+<p><small>read only</small></p>
+<p>Return a proxy reference to the widget, i.e. without creating a
+reference to the widget. See <a href="https://docs.python.org/3/library/weakref.html?highlight\
+=proxy#weakref.proxy">weakref.proxy</a> for more information.</p>
+<p>.. versionadded:: 1.7.2</p>
+<p><strong>Methods of CWidget</strong></p>
+<h4 id="CWidget.apply_class_lang_rules"><code>apply_class_lang_rules(root=None, ignored_consts=set(), rule_children=None)</code><a class="headerlink" href="#CWidget.apply_class_lang_rules" title="Permanent link">&para;</a></h4>
+<p>Method that is called by kivy to apply the kv rules of this widget's
+class.</p>
+<p>:Parameters:
+<code>root</code>: <code>Widget</code>
+The root widget that instantiated this widget in kv, if the
+widget was instantiated in kv, otherwise <code>None</code>.
+<code>ignored_consts</code>: set
+(internal) See <code>apply</code>.
+<code>rule_children</code>: list
+(internal) See <code>apply</code>.</p>
+<p>This is useful to be able to execute code before/after the class kv
+rules are applied to the widget. E.g. if the kv code requires some
+properties to be initialized before it is used in a binding rule.
+If overwriting remember to call <code>super</code>, otherwise the kv rules will
+not be applied.</p>
+<p>In the following example,</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MyWidget</span><span class="p">(</span><span class="n">Widget</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">OtherWidget</span><span class="p">(</span><span class="n">MyWidget</span><span class="p">):</span>
+    <span class="k">pass</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>
+</code></pre></div>
+<p>&lt;MyWidget&gt;:
+my_prop: some_value</p>
+<p>&lt;OtherWidget&gt;:
+other_prop: some_value</p>
+<p>When <code>OtherWidget</code> is instantiated with <code>OtherWidget()</code>, the
+widget's <code>apply_class_lang_rules</code> is called and it applies the
+kv rules of this class - <code>&lt;MyWidget&gt;</code> and <code>&lt;OtherWidget&gt;</code>.</p>
+<p>Similarly, when the widget is instantiated from kv, e.g.</p>
+<div class="highlight"><pre><span></span><code>&lt;MyBox@BoxLayout&gt;:
+    height: 55
+    OtherWidget:
+        width: 124
+</code></pre></div>
+<p><code>OtherWidget</code>'s <code>apply_class_lang_rules</code> is called and it
+applies the kv rules of this class - <code>&lt;MyWidget&gt;</code> and
+<code>&lt;OtherWidget&gt;</code>.</p>
+<p>.. note::</p>
+<p>It applies only the class rules not the instance rules. I.e. in the
+above kv example in the <code>MyBox</code> rule when <code>OtherWidget</code> is
+instantiated, its <code>apply_class_lang_rules</code> applies the
+<code>&lt;MyWidget&gt;</code> and <code>&lt;OtherWidget&gt;</code> rules to it - it does not
+apply the <code>width: 124</code> rule. The <code>width: 124</code> rule is part of
+the <code>MyBox</code> rule and is applied by the <code>MyBox</code>'s instance's
+<code>apply_class_lang_rules</code>.</p>
+<p>.. versionchanged:: 1.11.0</p>
+<h4 id="CWidget.collide_point"><code>collide_point(x, y)</code><a class="headerlink" href="#CWidget.collide_point" title="Permanent link">&para;</a></h4>
+<p>Check if a point (x, y) is inside the widget's axis aligned bounding
+box.</p>
+<p>:Parameters:
+<code>x</code>: numeric
+x position of the point (in parent coordinates)
+<code>y</code>: numeric
+y position of the point (in parent coordinates)</p>
+<p>:Returns:
+A bool. True if the point is inside the bounding box, False
+otherwise.</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">Widget</span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span><span class="o">.</span><span class="n">collide_point</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="kc">True</span>
+</code></pre></div>
+<h4 id="CWidget.collide_widget"><code>collide_widget(wid)</code><a class="headerlink" href="#CWidget.collide_widget" title="Permanent link">&para;</a></h4>
+<p>Check if another widget collides with this widget. This function
+performs an axis-aligned bounding box intersection test by default.</p>
+<p>:Parameters:
+<code>wid</code>: <code>Widget</code> class
+Widget to test collision with.</p>
+<p>:Returns:
+bool. True if the other widget collides with this widget, False
+otherwise.</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="n">wid</span> <span class="o">=</span> <span class="n">Widget</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">wid2</span> <span class="o">=</span> <span class="n">Widget</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">pos</span><span class="o">=</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">))</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">wid</span><span class="o">.</span><span class="n">collide_widget</span><span class="p">(</span><span class="n">wid2</span><span class="p">)</span>
+<span class="kc">True</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">wid2</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="p">(</span><span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">wid</span><span class="o">.</span><span class="n">collide_widget</span><span class="p">(</span><span class="n">wid2</span><span class="p">)</span>
+<span class="kc">False</span>
+</code></pre></div>
+<h4 id="CWidget.on_motion"><code>on_motion(etype, me)</code><a class="headerlink" href="#CWidget.on_motion" title="Permanent link">&para;</a></h4>
+<p>Called when a motion event is received.</p>
+<p>:Parameters:
+<code>etype</code>: <code>str</code>
+Event type, one of "begin", "update" or "end"
+<code>me</code>: <code>MotionEvent</code>
+Received motion event
+:Returns: <code>bool</code>
+<code>True</code> to stop event dispatching</p>
+<p>.. versionadded:: 2.1.0</p>
+<p>.. warning::
+This is an experimental method and it remains so while this warning
+is present.</p>
+<h4 id="CWidget.on_touch_down"><code>on_touch_down(touch)</code><a class="headerlink" href="#CWidget.on_touch_down" title="Permanent link">&para;</a></h4>
+<p>Receive a touch down event.</p>
+<p>:Parameters:
+<code>touch</code>: <code>MotionEvent</code> class
+Touch received. The touch is in parent coordinates. See
+<code>relativelayout</code> for a discussion on
+coordinate systems.</p>
+<p>:Returns: bool
+If True, the dispatching of the touch event will stop.
+If False, the event will continue to be dispatched to the rest
+of the widget tree.</p>
+<h4 id="CWidget.on_touch_move"><code>on_touch_move(touch)</code><a class="headerlink" href="#CWidget.on_touch_move" title="Permanent link">&para;</a></h4>
+<p>Receive a touch move event. The touch is in parent coordinates.</p>
+<p>See <code>on_touch_down</code> for more information.</p>
+<h4 id="CWidget.on_touch_up"><code>on_touch_up(touch)</code><a class="headerlink" href="#CWidget.on_touch_up" title="Permanent link">&para;</a></h4>
+<p>Receive a touch up event. The touch is in parent coordinates.</p>
+<p>See <code>on_touch_down</code> for more information.</p>
+<h4 id="CWidget.on_kv_post"><code>on_kv_post(base_widget)</code><a class="headerlink" href="#CWidget.on_kv_post" title="Permanent link">&para;</a></h4>
+<p>Default handler of the on_kv_post event, which is dispatched after all
+kv rules have been applied.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>base_widget</code> (Widget): The root of the kv rule tree that the
+  widget was created in.</li>
+</ul>
+<h4 id="CWidget.add_widget"><code>add_widget(widget, index=0, canvas=None)</code><a class="headerlink" href="#CWidget.add_widget" title="Permanent link">&para;</a></h4>
+<p>Add a new widget as a child of this widget.</p>
+<p>:Parameters:
+<code>widget</code>: <code>Widget</code>
+Widget to add to our list of children.
+<code>index</code>: int, defaults to 0
+Index to insert the widget in the list. Notice that the default
+of 0 means the widget is inserted at the beginning of the list
+and will thus be drawn on top of other sibling widgets. For a
+full discussion of the index and widget hierarchy, please see
+the :doc:<code>Widgets Programming Guide &lt;guide/widgets&gt;</code>.</p>
+<p>.. versionadded:: 1.0.5
+<code>canvas</code>: str, defaults to None
+Canvas to add widget's canvas to. Can be 'before', 'after' or
+None for the default canvas.</p>
+<p>.. versionadded:: 1.9.0</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">kivy.uix.button</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">kivy.uix.slider</span><span class="w"> </span><span class="kn">import</span> <span class="n">Slider</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span> <span class="o">=</span> <span class="n">Widget</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span><span class="o">.</span><span class="n">add_widget</span><span class="p">(</span><span class="n">Button</span><span class="p">())</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">slider</span> <span class="o">=</span> <span class="n">Slider</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span><span class="o">.</span><span class="n">add_widget</span><span class="p">(</span><span class="n">slider</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="CWidget.remove_widget"><code>remove_widget(widget)</code><a class="headerlink" href="#CWidget.remove_widget" title="Permanent link">&para;</a></h4>
+<p>Remove a widget from the children of this widget.</p>
+<p>:Parameters:
+<code>widget</code>: <code>Widget</code>
+Widget to remove from our children list.</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">kivy.uix.button</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span> <span class="o">=</span> <span class="n">Widget</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">button</span> <span class="o">=</span> <span class="n">Button</span><span class="p">()</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span><span class="o">.</span><span class="n">add_widget</span><span class="p">(</span><span class="n">button</span><span class="p">)</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">root</span><span class="o">.</span><span class="n">remove_widget</span><span class="p">(</span><span class="n">button</span><span class="p">)</span>
+</code></pre></div>
+<h4 id="CWidget.clear_widgets"><code>clear_widgets(children=None)</code><a class="headerlink" href="#CWidget.clear_widgets" title="Permanent link">&para;</a></h4>
+<p>Remove all (or the specified) <code>children</code> of this widget.
+If the 'children' argument is specified, it should be a list (or
+filtered list) of children of the current widget.</p>
+<p>.. versionchanged:: 1.8.0
+The <code>children</code> argument can be used to specify the children you
+want to remove.
+.. versionchanged:: 2.1.0</p>
+<p>Specifying an empty <code>children</code> list leaves the widgets unchanged.
+Previously it was treated like <code>None</code> and all children were
+removed.</p>
+<h4 id="CWidget.register_for_motion_event"><code>register_for_motion_event(type_id, widget=None)</code><a class="headerlink" href="#CWidget.register_for_motion_event" title="Permanent link">&para;</a></h4>
+<p>Register to receive motion events of <code>type_id</code>.</p>
+<p>Override <code>on_motion</code> or bind to <code>on_motion</code> event to handle
+the incoming motion events.</p>
+<p>:Parameters:
+<code>type_id</code>: <code>str</code>
+Motion event type id (eg. "touch", "hover", etc.)
+<code>widget</code>: <code>Widget</code>
+Child widget or <code>self</code> if omitted</p>
+<p>.. versionadded:: 2.1.0</p>
+<p>.. note::
+Method can be called multiple times with the same arguments.</p>
+<p>.. warning::
+This is an experimental method and it remains so while this warning
+is present.</p>
+<h4 id="CWidget.unregister_for_motion_event"><code>unregister_for_motion_event(type_id, widget=None)</code><a class="headerlink" href="#CWidget.unregister_for_motion_event" title="Permanent link">&para;</a></h4>
+<p>Unregister to receive motion events of <code>type_id</code>.</p>
+<p>:Parameters:
+<code>type_id</code>: <code>str</code>
+Motion event type id (eg. "touch", "hover", etc.)
+<code>widget</code>: <code>Widget</code>
+Child widget or <code>self</code> if omitted</p>
+<p>.. versionadded:: 2.1.0</p>
+<p>.. note::
+Method can be called multiple times with the same arguments.</p>
+<p>.. warning::
+This is an experimental method and it remains so while this warning
+is present.</p>
+<h4 id="CWidget.export_to_png"><code>export_to_png(filename, *args, **kwargs)</code><a class="headerlink" href="#CWidget.export_to_png" title="Permanent link">&para;</a></h4>
+<p>Saves an image of the widget and its children in png format at the
+specified filename. Works by removing the widget canvas from its
+parent, rendering to an <code>Fbo</code>, and calling
+<code>save</code>.</p>
+<p>.. note::</p>
+<p>The image includes only this widget and its children. If you want
+to include widgets elsewhere in the tree, you must call
+<code>export_to_png</code> from their common parent, or use
+<code>screenshot</code> to capture the
+whole window.</p>
+<p>.. note::</p>
+<p>The image will be saved in png format, you should include the
+extension in your filename.</p>
+<p>.. versionadded:: 1.9.0</p>
+<p>:Parameters:
+<code>filename</code>: str
+The filename with which to save the png.
+<code>scale</code>: float
+The amount by which to scale the saved image, defaults to 1.</p>
+<p>.. versionadded:: 1.11.0</p>
+<h4 id="CWidget.export_as_image"><code>export_as_image(*args, **kwargs)</code><a class="headerlink" href="#CWidget.export_as_image" title="Permanent link">&para;</a></h4>
+<p>Return an core <code>Image</code> of the actual
+widget.</p>
+<p>.. versionadded:: 1.11.0</p>
+<h4 id="CWidget.get_root_window"><code>get_root_window()</code><a class="headerlink" href="#CWidget.get_root_window" title="Permanent link">&para;</a></h4>
+<p>Return the root window.</p>
+<p>:Returns:
+Instance of the root window. Can be a
+<code>WindowBase</code> or
+<code>Widget</code>.</p>
+<h4 id="CWidget.get_parent_window"><code>get_parent_window()</code><a class="headerlink" href="#CWidget.get_parent_window" title="Permanent link">&para;</a></h4>
+<p>Return the parent window.</p>
+<p>:Returns:
+Instance of the parent window. Can be a
+<code>WindowBase</code> or
+<code>Widget</code>.</p>
+<h4 id="CWidget.walk"><code>walk(restrict=False, loopback=False)</code><a class="headerlink" href="#CWidget.walk" title="Permanent link">&para;</a></h4>
+<p>Iterator that walks the widget tree starting with this widget and
+goes forward returning widgets in the order in which layouts display
+them.</p>
+<p>:Parameters:
+<code>restrict</code>: bool, defaults to False
+If True, it will only iterate through the widget and its
+children (or children of its children etc.). Defaults to False.
+<code>loopback</code>: bool, defaults to False
+If True, when the last widget in the tree is reached,
+it'll loop back to the uppermost root and start walking until
+we hit this widget again. Naturally, it can only loop back when
+<code>restrict</code> is False. Defaults to False.</p>
+<p>:return:
+A generator that walks the tree, returning widgets in the
+forward layout order.</p>
+<p>For example, given a tree with the following structure:</p>
+<div class="highlight"><pre><span></span><code>GridLayout:
+    Button
+    BoxLayout:
+        id: box
+        Widget
+        Button
+    Widget
+</code></pre></div>
+<p>walking this tree:</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="c1"># Call walk on box with loopback True, and restrict False</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span> <span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">loopback</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="p">[</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">BoxLayout</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Widget</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Button</span><span class="s1">'&gt;,</span>
+    <span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">Widget</span><span class="s1">'&gt;, &lt;class '</span><span class="n">GridLayout</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Button</span><span class="s1">'&gt;]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="c1"># Now with loopback False, and restrict False</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span> <span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk</span><span class="p">()]</span>
+<span class="p">[</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">BoxLayout</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Widget</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Button</span><span class="s1">'&gt;,</span>
+    <span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">Widget</span><span class="s1">'&gt;]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="c1"># Now with restrict True</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span> <span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">restrict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="p">[</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">BoxLayout</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Widget</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Button</span><span class="s1">'&gt;]</span>
+</code></pre></div>
+<p>.. versionadded:: 1.9.0</p>
+<h4 id="CWidget.walk_reverse"><code>walk_reverse(loopback=False)</code><a class="headerlink" href="#CWidget.walk_reverse" title="Permanent link">&para;</a></h4>
+<p>Iterator that walks the widget tree backwards starting with the
+widget before this, and going backwards returning widgets in the
+reverse order in which layouts display them.</p>
+<p>This walks in the opposite direction of <code>walk</code>, so a list of the
+tree generated with <code>walk</code> will be in reverse order compared
+to the list generated with this, provided <code>loopback</code> is True.</p>
+<p>:Parameters:
+<code>loopback</code>: bool, defaults to False
+If True, when the uppermost root in the tree is
+reached, it'll loop back to the last widget and start walking
+back until after we hit widget again. Defaults to False.</p>
+<p>:return:
+A generator that walks the tree, returning widgets in the
+reverse layout order.</p>
+<p>For example, given a tree with the following structure:</p>
+<div class="highlight"><pre><span></span><code>GridLayout:
+    Button
+    BoxLayout:
+        id: box
+        Widget
+        Button
+    Widget
+</code></pre></div>
+<p>walking this tree:</p>
+<div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="c1"># Call walk on box with loopback True</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span> <span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk_reverse</span><span class="p">(</span><span class="n">loopback</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="p">[</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">Button</span><span class="s1">'&gt;, &lt;class '</span><span class="n">GridLayout</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Widget</span><span class="s1">'&gt;,</span>
+    <span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">Button</span><span class="s1">'&gt;, &lt;class '</span><span class="n">Widget</span><span class="s1">'&gt;, &lt;class '</span><span class="n">BoxLayout</span><span class="s1">'&gt;]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="c1"># Now with loopback False</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">widget</span><span class="p">)</span> <span class="k">for</span> <span class="n">widget</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk_reverse</span><span class="p">()]</span>
+<span class="p">[</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">'</span><span class="nc">Button</span><span class="s1">'&gt;, &lt;class '</span><span class="n">GridLayout</span><span class="s1">'&gt;]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">forward</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">loopback</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">backward</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">walk_reverse</span><span class="p">(</span><span class="n">loopback</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="n">forward</span> <span class="o">==</span> <span class="n">backward</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="kc">True</span>
+</code></pre></div>
+<p>.. versionadded:: 1.9.0</p>
+<h4 id="CWidget.to_widget"><code>to_widget(x, y, relative=False)</code><a class="headerlink" href="#CWidget.to_widget" title="Permanent link">&para;</a></h4>
+<p>Convert the coordinate from window to local (current widget)
+coordinates.</p>
+<p>See <code>relativelayout</code> for details on the coordinate
+systems.</p>
+<h4 id="CWidget.to_window"><code>to_window(x, y, initial=True, relative=False)</code><a class="headerlink" href="#CWidget.to_window" title="Permanent link">&para;</a></h4>
+<p>If <code>initial</code> is True, the default, it transforms <code>parent</code>
+coordinates to window coordinates. Otherwise, it transforms <code>local</code>
+(current widget) coordinates to window coordinates.</p>
+<p>See <code>relativelayout</code> for details on the coordinate
+systems.</p>
+<h4 id="CWidget.to_parent"><code>to_parent(x, y, relative=False)</code><a class="headerlink" href="#CWidget.to_parent" title="Permanent link">&para;</a></h4>
+<p>Transform local (current widget) coordinates to parent coordinates.</p>
+<p>See <code>relativelayout</code> for details on the coordinate
+systems.</p>
+<p>:Parameters:
+<code>relative</code>: bool, defaults to False
+Change to True if you want to translate relative positions from
+a widget to its parent coordinates.</p>
+<h4 id="CWidget.to_local"><code>to_local(x, y, relative=False)</code><a class="headerlink" href="#CWidget.to_local" title="Permanent link">&para;</a></h4>
+<p>Transform parent coordinates to local (current widget) coordinates.</p>
+<p>See <code>relativelayout</code> for details on the coordinate
+systems.</p>
+<p>:Parameters:
+<code>relative</code>: bool, defaults to False
+Change to True if you want to translate coordinates to
+relative widget coordinates.</p>
+<h4 id="CWidget.get_window_matrix"><code>get_window_matrix(x=0, y=0)</code><a class="headerlink" href="#CWidget.get_window_matrix" title="Permanent link">&para;</a></h4>
+<p>Calculate the transformation matrix to convert between window and
+widget coordinates.</p>
+<p>:Parameters:
+<code>x</code>: float, defaults to 0
+Translates the matrix on the x axis.
+<code>y</code>: float, defaults to 0
+Translates the matrix on the y axis.</p>
+<h4 id="CWidget.get_right"><code>get_right()</code><a class="headerlink" href="#CWidget.get_right" title="Permanent link">&para;</a></h4>
+<p>Getter of <code>right</code>.</p>
+<h4 id="CWidget.set_right"><code>set_right(value)</code><a class="headerlink" href="#CWidget.set_right" title="Permanent link">&para;</a></h4>
+<p>Setter of <code>right</code>.</p>
+<h4 id="CWidget.get_top"><code>get_top()</code><a class="headerlink" href="#CWidget.get_top" title="Permanent link">&para;</a></h4>
+<p>Getter of <code>top</code>.</p>
+<h4 id="CWidget.set_top"><code>set_top(value)</code><a class="headerlink" href="#CWidget.set_top" title="Permanent link">&para;</a></h4>
+<p>Setter of <code>top</code>.</p>
+<h4 id="CWidget.get_center_x"><code>get_center_x()</code><a class="headerlink" href="#CWidget.get_center_x" title="Permanent link">&para;</a></h4>
+<p>Getter of <code>center_x</code>.</p>
+<h4 id="CWidget.set_center_x"><code>set_center_x(value)</code><a class="headerlink" href="#CWidget.set_center_x" title="Permanent link">&para;</a></h4>
+<p>Setter of <code>center_x</code>.</p>
+<h4 id="CWidget.get_center_y"><code>get_center_y()</code><a class="headerlink" href="#CWidget.get_center_y" title="Permanent link">&para;</a></h4>
+<p>Getter of <code>center_y</code>.</p>
+<h4 id="CWidget.set_center_y"><code>set_center_y(value)</code><a class="headerlink" href="#CWidget.set_center_y" title="Permanent link">&para;</a></h4>
+<p>Setter of <code>center_y</code>.</p>
+<h4 id="CWidget.on_opacity"><code>on_opacity(instance, value)</code><a class="headerlink" href="#CWidget.on_opacity" title="Permanent link">&para;</a></h4>
+<p>Applies the new opacity to the canvas.</p>
+<h4 id="CWidget.get_disabled"><code>get_disabled()</code><a class="headerlink" href="#CWidget.get_disabled" title="Permanent link">&para;</a></h4>
+<p>Getter of <code>disabled</code>.</p>
+<h4 id="CWidget.set_disabled"><code>set_disabled(value)</code><a class="headerlink" href="#CWidget.set_disabled" title="Permanent link">&para;</a></h4>
+<p>Setter of <code>disabled</code>. Disables or enables the children as well.</p>
+<h4 id="CWidget.inc_disabled"><code>inc_disabled(count=1)</code><a class="headerlink" href="#CWidget.inc_disabled" title="Permanent link">&para;</a></h4>
+<p>Adds <code>count</code> reasons to be disabled, for this widget and its
+children.</p>
+<h4 id="CWidget.dec_disabled"><code>dec_disabled(count=1)</code><a class="headerlink" href="#CWidget.dec_disabled" title="Permanent link">&para;</a></h4>
+<p>Takes away <code>count</code> reasons to be disabled, for this widget and its
+children.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../sound/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Sound">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Sound
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../managers/" class="md-footer__link md-footer__link--next" aria-label="Next: Managers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Managers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4128 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The systems that draw.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/renderers/">
+      
+      
+        <link rel="prev" href="../data/">
+      
+      
+        <link rel="next" href="../camera/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Renderers reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Renderers reference">
+    <meta property="og:description" content="The systems that draw.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/renderers/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#renderers" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Renderers reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_22" id="__nav_3_22_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_23" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_23" id="__nav_3_23_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coresystemsrenderers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.systems.renderers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.systems.renderers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#RenderComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RenderComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#Renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateScaleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateScaleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorScaleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorScaleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ColorRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ColorRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#PolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotatePolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotatePolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorScalePolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorScalePolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ColorPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ColorPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ScaledPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ScaledPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LerpScaledPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LerpScaledPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lerp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lerp(v0, v1, t)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blend_integer_colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        blend_integer_colors(color1, color2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_coresystemsrenderers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_core.systems.renderers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_core.systems.renderers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#RenderComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RenderComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#Renderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Renderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateScaleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateScaleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorScaleRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorScaleRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ColorRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ColorRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#PolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotatePolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotatePolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#RotateColorScalePolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RotateColorScalePolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ColorPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ColorPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ScaledPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ScaledPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LerpScaledPolyRenderer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LerpScaledPolyRenderer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lerp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lerp(v0, v1, t)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blend_integer_colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        blend_integer_colors(color1, color2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="renderers">Renderers<a class="headerlink" href="#renderers" title="Permanent link">&para;</a></h1>
+<p>The systems that draw.</p>
+<p>The guide <a href="../../guides/drawing/">Drawing</a> helps you to pick one.</p>
+<h2 id="kivent_coresystemsrenderers">kivent_core.systems.renderers<a class="headerlink" href="#kivent_coresystemsrenderers" title="Permanent link">&para;</a></h2>
+<p>The systems that draw.</p>
+<p>Every renderer draws the entities that have its component. They differ in what
+they read from other systems: Renderer uses only the position, RotateRenderer
+also the rotation, and so on for scale and color. Use the one that has just
+what you need, because it sends the least data to the graphics card.</p>
+<p>The renderers with Poly in their name draw colored shapes without a texture.
+The components of all of them are RenderComponent.</p>
+<h3 id="RenderComponent">RenderComponent<a class="headerlink" href="#RenderComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The component associated with various renderers including: Renderer
+and RotateRenderer. Designed for 2d sprites, but potentially useful for
+other types of models as well. If not using for sprites, ignore <code>width</code>,
+<code>height</code>, and <code>texture_key</code> properties as they are designed for
+convenience when working with textured quads. Prefer instead to modify the
+properties of the <code>model</code> directly.</p>
+<p><strong>Variables of RenderComponent</strong></p>
+<h4 id="RenderComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#RenderComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity_id this component is currently associated
+with. Will be &lt;unsigned int&gt;-1 if the component is unattached.</p>
+<h4 id="RenderComponent.width"><code>width</code><a class="headerlink" href="#RenderComponent.width" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The width of the sprite.</p>
+<h4 id="RenderComponent.height"><code>height</code><a class="headerlink" href="#RenderComponent.height" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>The height of the sprite.</p>
+<h4 id="RenderComponent.batch_id"><code>batch_id</code><a class="headerlink" href="#RenderComponent.batch_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The batch the entity is assigned to. Read Only. If the
+entity is not currently batched will be &lt;unsigned int&gt;-1.</p>
+<h4 id="RenderComponent.texture_key"><code>texture_key</code><a class="headerlink" href="#RenderComponent.texture_key" title="Permanent link">&para;</a></h4>
+<p><small>str, you can read and change it</small></p>
+<p>The name of the texture for this component. If there is no texture
+None will be returned.</p>
+<h4 id="RenderComponent.render"><code>render</code><a class="headerlink" href="#RenderComponent.render" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>Whether or not this entity should actually be rendered.</p>
+<h4 id="RenderComponent.vertex_count"><code>vertex_count</code><a class="headerlink" href="#RenderComponent.vertex_count" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, you can read and change it</small></p>
+<p>The number of vertices in the current model. You should
+not modify the number of vertices while an entity is batched.</p>
+<h4 id="RenderComponent.index_count"><code>index_count</code><a class="headerlink" href="#RenderComponent.index_count" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, you can read and change it</small></p>
+<p>The number of indices in the current model. You should
+not modify the number of indices while an entity is batched.</p>
+<h4 id="RenderComponent.model"><code>model</code><a class="headerlink" href="#RenderComponent.model" title="Permanent link">&para;</a></h4>
+<p><small>VertexModel, you can read and change it</small></p>
+<p>The model that is drawn. It can be shared with other
+entities.</p>
+<h3 id="Renderer">Renderer<a class="headerlink" href="#Renderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Renderer</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture at their position. This is the base of all
+renderers.</p>
+<p>Processing Depends On: PositionSystem2D, Renderer</p>
+<p>The basic KivEnt renderer draws with the VertexFormat4F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat4F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+</code></pre></div>
+<p>Entities will be batched into groups that fit in <code>size_of_batches</code>, if
+they can share the source of texture. This GameSystem is only
+dependent on its own component and the PositionComponent2D.</p>
+<p>If you want a static renderer, set <code>frame_count</code> to 1 and <code>updateable</code>
+to false.</p>
+<p><strong>Variables of Renderer</strong></p>
+<h4 id="Renderer.system_id"><code>system_id</code><a class="headerlink" href="#Renderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="Renderer.updateable"><code>updateable</code><a class="headerlink" href="#Renderer.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld calls update for this system.</p>
+<h4 id="Renderer.renderable"><code>renderable</code><a class="headerlink" href="#Renderer.renderable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>If True, the GameWorld adds the canvas of this system to its <code>gameview</code>.</p>
+<h4 id="Renderer.static_rendering"><code>static_rendering</code><a class="headerlink" href="#Renderer.static_rendering" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>False</code></small></p>
+<p>Set static_rendering to True, if you do not want to redraw every Entity
+every frame. Usually used in combination with force_update = True.</p>
+<h4 id="Renderer.force_update"><code>force_update</code><a class="headerlink" href="#Renderer.force_update" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>False</code></small></p>
+<p>Set force_update if you want to be sure an Entity is drawn immediately upon
+being added instead of waiting for the next update tick. Useful if you want
+to have a static renderer, or if you are adding and removing an Entity
+every frame.</p>
+<h4 id="Renderer.max_batches"><code>max_batches</code><a class="headerlink" href="#Renderer.max_batches" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>20</code></small></p>
+<p>The maximum number of space to reserve for this renderer. Will be
+<code>max_batches</code> * <code>frame_count</code> * <code>size_of_batches</code>.</p>
+<h4 id="Renderer.size_of_batches"><code>size_of_batches</code><a class="headerlink" href="#Renderer.size_of_batches" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>256</code></small></p>
+<p>Size in kibibytes of each batch.</p>
+<h4 id="Renderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#Renderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat4F)</code></small></p>
+<p>The size in bytes of the vertex_format to be used. Will typically be the
+result of calling sizeof on the struct being used.</p>
+<h4 id="Renderer.frame_count"><code>frame_count</code><a class="headerlink" href="#Renderer.frame_count" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>2</code></small></p>
+<p>The number of frames to multibuffer.</p>
+<h4 id="Renderer.smallest_vertex_count"><code>smallest_vertex_count</code><a class="headerlink" href="#Renderer.smallest_vertex_count" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>4</code></small></p>
+<p>Used to estimate the number of entities that can fit in each batch at max,
+batch ComponentPointerAggregator will then be <code>size_of_batches</code> //
+<code>smallest_vertex_count</code> * <code>vertex_format_size</code>.</p>
+<h4 id="Renderer.system_names"><code>system_names</code><a class="headerlink" href="#Renderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['renderer', 'position']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="Renderer.shader_source"><code>shader_source</code><a class="headerlink" href="#Renderer.shader_source" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'positionshader.glsl'</code></small></p>
+<p>Path to the .glsl to be used, do include '.glsl' in the name. You must
+ensure that your shader matches your vertex format or you will have
+problems.</p>
+<h4 id="Renderer.model_format"><code>model_format</code><a class="headerlink" href="#Renderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_4f'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="Renderer.blend_factor_source"><code>blend_factor_source</code><a class="headerlink" href="#Renderer.blend_factor_source" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>GL_SRC_ALPHA</code></small></p>
+<p>Sets the Blend Source. for a visual exploration of this concept visit :
+http://www.andersriggelsen.dk/glblendfunc.php Options Include:
+GL_SRC_ALPHA, GL_ONE, GL_ZERO, GL_SRC_COLOR, GL_ONE_MINUS_SRC_COLOR,
+GL_ONE_MINUS_SRC_ALPHA, GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA, GL_DST_COLOR,
+GL_ONE_MINUS_DST_COLOR</p>
+<h4 id="Renderer.blend_factor_dest"><code>blend_factor_dest</code><a class="headerlink" href="#Renderer.blend_factor_dest" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>GL_ONE_MINUS_SRC_ALPHA</code></small></p>
+<p>Sets the Blend Dest. See blend_factor_source for more details.</p>
+<h4 id="Renderer.reset_blend_factor_source"><code>reset_blend_factor_source</code><a class="headerlink" href="#Renderer.reset_blend_factor_source" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>GL_SRC_ALPHA</code></small></p>
+<p>The blend source will be reset to this after drawing this canvas. See
+blend_factor_source for more details.</p>
+<h4 id="Renderer.reset_blend_factor_dest"><code>reset_blend_factor_dest</code><a class="headerlink" href="#Renderer.reset_blend_factor_dest" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>GL_ONE_MINUS_SRC_ALPHA</code></small></p>
+<p>The blend dest will be reset to this after drawing this canvas. See
+blend_factor_source for more details.</p>
+<h4 id="Renderer.type_size"><code>type_size</code><a class="headerlink" href="#Renderer.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(RenderStruct)</code></small></p>
+<p>Size in bytes of the C struct that holds the data of one component.</p>
+<h4 id="Renderer.component_type"><code>component_type</code><a class="headerlink" href="#Renderer.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>RenderComponent</code></small></p>
+<p>Class of the Python objects that wrap the components.</p>
+<h4 id="Renderer.update_trigger"><code>update_trigger</code><a class="headerlink" href="#Renderer.update_trigger" title="Permanent link">&para;</a></h4>
+<p><small>function, read only</small></p>
+<p>Invoke update_trigger if you want to force the renderer to
+redraw a frame. force_update = True will call update_trigger
+automatically on batching and unbatching of an Entity.</p>
+<p><strong>Methods of Renderer</strong></p>
+<h4 id="Renderer.on_shader_source"><code>on_shader_source(instance, value)</code><a class="headerlink" href="#Renderer.on_shader_source" title="Permanent link">&para;</a></h4>
+<p>Event that sets the canvas.shader.source property when the
+<code>shader_source</code> property is set</p>
+<h4 id="Renderer.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#Renderer.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component at <code>component_index</code> to its default values, so
+that it can be used by the next entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  cleared.</li>
+</ul>
+<h4 id="Renderer.allocate"><code>allocate(master_buffer, reserve_spec)</code><a class="headerlink" href="#Renderer.allocate" title="Permanent link">&para;</a></h4>
+<p>Overrides StaticMemGameSystem's allocate to set up the batches as well.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>master_buffer</code> (Buffer): The buffer the memory is taken from.</p>
+</li>
+<li>
+<p><code>reserve_spec</code> (dict): Number of components for each zone.</p>
+</li>
+</ul>
+<h4 id="Renderer.get_system_size"><code>get_system_size()</code><a class="headerlink" href="#Renderer.get_system_size" title="Permanent link">&para;</a></h4>
+<p>Returns the memory in bytes that is used by the components and the
+batches.</p>
+<h4 id="Renderer.get_size_estimate"><code>get_size_estimate(reserve_spec)</code><a class="headerlink" href="#Renderer.get_size_estimate" title="Permanent link">&para;</a></h4>
+<p>Returns the memory in KiB that the components and the batches will
+need.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>reserve_spec</code> (dict): Number of components for each zone.</li>
+</ul>
+<h4 id="Renderer.init_component"><code>init_component(component_index, entity_id, zone_name, args)</code><a class="headerlink" href="#Renderer.init_component" title="Permanent link">&para;</a></h4>
+<p>A RenderComponent is initialized with an args dict with many
+optional values.</p>
+<p><strong>You can also give it:</strong></p>
+<ul>
+<li>
+<p><code>texture</code> (str): If 'texture' is in args, the appropriate texture
+  will be loaded from managers.resource_managers.texture_manager.
+  #change to model_key</p>
+</li>
+<li>
+<p><code>vert_mesh_key</code> (str): If 'vert_mesh_key' is in args, the associated
+  model from managers.resource_managers.model_manager will be loaded.
+  Otherwise, it will be assumed we are rendering a sprite and the
+  appropriate model for that sprite will either be generated or
+  loaded from the model_manager if it already exists. If this occurs
+  the models name will be str(<code>attribute_count</code>) + texture_key.</p>
+</li>
+<li>
+<p><code>size</code> (tuple): If size is provided and there is no 'vert_mesh_key'
+  and the sprite has not been loaded before the size of the newly
+  generated sprite VertMesh will be set to (width, height).</p>
+</li>
+<li>
+<p><code>render</code> (bool): If 'render' is in args, the components render
+  attribute will be set to the provided, otherwise it defaults to
+  True.</p>
+</li>
+</ul>
+<p>Keep in mind that all RenderComponent will share the same VertMesh if
+they have the same vert_mesh_key or load the same sprite.</p>
+<h4 id="Renderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#Renderer.update" title="Permanent link">&para;</a></h4>
+<p>Update function where all drawing of entities is performed.
+Override this method if you would like to create a renderer with
+customized behavior. The basic logic is that we iterate through
+each batch getting the entities in that batch, then iterate through
+the vertices in the RenderComponent.vert_mesh, copying every
+vertex into the batches data and combining it with data from other
+components.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): The time elapsed since last update, not usually
+  used in rendering but passed in to maintain a consistent API.</li>
+</ul>
+<h4 id="Renderer.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#Renderer.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the component from the aggregator of this system before it is
+cleared and its slot is made available again.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>component_index</code> (unsigned int): Index of the component to be
+  removed.</li>
+</ul>
+<h4 id="Renderer.unbatch_entity"><code>unbatch_entity(entity_id)</code><a class="headerlink" href="#Renderer.unbatch_entity" title="Permanent link">&para;</a></h4>
+<p>Python accessible function for unbatching the entity, the real work
+is done in the cdefed _unbatch_entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>entity_id</code> (unsigned int): The id of the entity to unbatch.</li>
+</ul>
+<h4 id="Renderer.batch_entity"><code>batch_entity(entity_id)</code><a class="headerlink" href="#Renderer.batch_entity" title="Permanent link">&para;</a></h4>
+<p>Python accessible function for batching the entity, the real work
+is done in the cdefed _batch_entity.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>entity_id</code> (unsigned int): The id of the entity to unbatch.</li>
+</ul>
+<details class="info">
+<summary>Renderer: only from Cython</summary>
+<ul>
+<li><code>batch_manager</code>: The BatchManager that is responsible for actually submitting vertex data to the GPU.</li>
+<li><code>do_texture</code>: True if the entities are drawn with a texture.</li>
+<li><code>setup_batch_manager(master_buffer)</code>: Function called internally during <code>allocate</code> to setup the BatchManager. The KEVertexFormat should be initialized in this function as well.</li>
+</ul>
+</details>
+<h3 id="RotateRenderer">RotateRenderer<a class="headerlink" href="#RotateRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotateRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture that can be rotated.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D, RotateRenderer</p>
+<p>The renderer draws with the VertexFormat7F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat7F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+</code></pre></div>
+<p>This renderer draws every entity with rotation data suitable
+for use with entities using the CymunkPhysics GameSystems.</p>
+<p><strong>Variables of RotateRenderer</strong></p>
+<h4 id="RotateRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotateRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_renderer', 'position', 'rotate']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotateRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotateRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="RotateRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#RotateRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat7F)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of RotateRenderer</strong></p>
+<h4 id="RotateRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotateRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>RotateRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="RotateScaleRenderer">RotateScaleRenderer<a class="headerlink" href="#RotateScaleRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotateScaleRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#RotateRenderer">RotateRenderer</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture that can be rotated and scaled.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D, ScaleSystem2D, RotateScaleRenderer</p>
+<p>The renderer draws with the VertexFormat7F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat7F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+</code></pre></div>
+<p>This renderer draws every entity with rotation data suitable
+for use with entities using the CymunkPhysics GameSystems.</p>
+<p><strong>Variables of RotateScaleRenderer</strong></p>
+<h4 id="RotateScaleRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotateScaleRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_scale_renderer', 'position', 'rotate', 'scale']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotateScaleRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotateScaleRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_scale_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<p><strong>Methods of RotateScaleRenderer</strong></p>
+<h4 id="RotateScaleRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotateScaleRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<h3 id="RotateColorRenderer">RotateColorRenderer<a class="headerlink" href="#RotateColorRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotateColorRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture that can be rotated and tinted with a color.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D,
+ColorSystem, RotateColorRenderer</p>
+<p>The renderer draws with the VertexFormat7F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat7F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p>This renderer draws every entity with rotation data suitable
+for use with entities using the CymunkPhysics GameSystems.</p>
+<p><strong>Variables of RotateColorRenderer</strong></p>
+<h4 id="RotateColorRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotateColorRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_color_renderer', 'position', 'rotate', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotateColorRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotateColorRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_color_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="RotateColorRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#RotateColorRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat7F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of RotateColorRenderer</strong></p>
+<h4 id="RotateColorRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotateColorRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>RotateColorRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="RotateColorScaleRenderer">RotateColorScaleRenderer<a class="headerlink" href="#RotateColorScaleRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotateColorScaleRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#RotateColorRenderer">RotateColorRenderer</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture that can be rotated, scaled and tinted with a
+color.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D,
+ColorSystem, ScaleSystem2D, RotateColorRenderer</p>
+<p>The renderer draws with the VertexFormat7F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat7F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p>This renderer draws every entity with rotation data suitable
+for use with entities using the CymunkPhysics GameSystems.</p>
+<p><strong>Variables of RotateColorScaleRenderer</strong></p>
+<h4 id="RotateColorScaleRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotateColorScaleRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_color_scale_renderer', 'position', 'rotate', 'color', 'scale']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotateColorScaleRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotateColorScaleRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_color_scale_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<p><strong>Methods of RotateColorScaleRenderer</strong></p>
+<h4 id="RotateColorScaleRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotateColorScaleRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<h3 id="ColorRenderer">ColorRenderer<a class="headerlink" href="#ColorRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws entities with a texture that can be tinted with a color.</p>
+<p>Processing Depends On: PositionSystem2D, ColorSystem, ColorRenderer</p>
+<p>The renderer draws with the VertexFormat8F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat8F</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">uvs</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of ColorRenderer</strong></p>
+<h4 id="ColorRenderer.system_names"><code>system_names</code><a class="headerlink" href="#ColorRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['color_renderer', 'position', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="ColorRenderer.system_id"><code>system_id</code><a class="headerlink" href="#ColorRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'color_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="ColorRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#ColorRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat4F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of ColorRenderer</strong></p>
+<h4 id="ColorRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#ColorRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>ColorRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="PolyRenderer">PolyRenderer<a class="headerlink" href="#PolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture, in the colors of their vertices.</p>
+<p>Processing Depends On: PositionSystem2D, PolyRenderer</p>
+<p>The renderer draws with the VertexFormat2F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat2F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of PolyRenderer</strong></p>
+<h4 id="PolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#PolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['poly_renderer', 'position']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="PolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#PolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="PolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#PolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="PolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#PolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat2F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of PolyRenderer</strong></p>
+<h4 id="PolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#PolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>PolyRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="RotatePolyRenderer">RotatePolyRenderer<a class="headerlink" href="#RotatePolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotatePolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture that can be rotated.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D, RotatePolyRenderer</p>
+<p>The renderer draws with the VertexFormat5F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat5F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of RotatePolyRenderer</strong></p>
+<h4 id="RotatePolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotatePolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_poly_renderer', 'position', 'rotate']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotatePolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotatePolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="RotatePolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#RotatePolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="RotatePolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#RotatePolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat5F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of RotatePolyRenderer</strong></p>
+<h4 id="RotatePolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotatePolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>RotatePolyRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="RotateColorScalePolyRenderer">RotateColorScalePolyRenderer<a class="headerlink" href="#RotateColorScalePolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RotateColorScalePolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#RotatePolyRenderer">RotatePolyRenderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture that can be rotated, scaled and tinted with
+a color.</p>
+<p>Processing Depends On: PositionSystem2D, RotateSystem2D, ColorSystem,
+ScaleSystem2D, RotateColorScalePolyRenderer</p>
+<p>The renderer draws with the VertexFormat5F:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat5F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLfloat</span> <span class="n">rot</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">center</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of RotateColorScalePolyRenderer</strong></p>
+<h4 id="RotateColorScalePolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#RotateColorScalePolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['rotate_color_scale_poly_renderer', 'position', 'rotate', 'color', 'scale']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="RotateColorScalePolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#RotateColorScalePolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'rotate_color_scale_poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="RotateColorScalePolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#RotateColorScalePolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="RotateColorScalePolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#RotateColorScalePolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat5F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of RotateColorScalePolyRenderer</strong></p>
+<h4 id="RotateColorScalePolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#RotateColorScalePolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<h3 id="ColorPolyRenderer">ColorPolyRenderer<a class="headerlink" href="#ColorPolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorPolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture that can be tinted with a color.</p>
+<p>Processing Depends On: PositionSystem2D, ColorSystem, ColorPolyRenderer</p>
+<p>The renderer draws with the VertexFormat2F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat2F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of ColorPolyRenderer</strong></p>
+<h4 id="ColorPolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#ColorPolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['color_poly_renderer', 'position', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="ColorPolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#ColorPolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'color_poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="ColorPolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#ColorPolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="ColorPolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#ColorPolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat2F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of ColorPolyRenderer</strong></p>
+<h4 id="ColorPolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#ColorPolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>ColorPolyRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="ScaledPolyRenderer">ScaledPolyRenderer<a class="headerlink" href="#ScaledPolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScaledPolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture that can be scaled and tinted with a color.</p>
+<p>Processing Depends On: PositionSystem2D, PolyRenderer</p>
+<p>The renderer draws with the VertexFormat2F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat2F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of ScaledPolyRenderer</strong></p>
+<h4 id="ScaledPolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#ScaledPolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['scaled_poly_renderer', 'position', 'scale', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="ScaledPolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#ScaledPolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'scaled_poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="ScaledPolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#ScaledPolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="ScaledPolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#ScaledPolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat2F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of ScaledPolyRenderer</strong></p>
+<h4 id="ScaledPolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#ScaledPolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>ScaledPolyRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="LerpScaledPolyRenderer">LerpScaledPolyRenderer<a class="headerlink" href="#LerpScaledPolyRenderer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_core.systems.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">LerpScaledPolyRenderer</span>
+</code></pre></div>
+<p>Built on <a href="./#Renderer">Renderer</a>, so it can do everything that it can do.</p>
+<p>Draws shapes without a texture that can be scaled and tinted with a color,
+at a position between the last and the current one. This keeps movement
+smooth when a frame falls between two updates. It needs a second
+PositionSystem2D with the system_id last_position, which the game has to
+keep up to date.</p>
+<p>Processing Depends On: PositionSystem2D, PolyRenderer</p>
+<p>The renderer draws with the VertexFormat2F4UB:</p>
+<div class="highlight"><pre><span></span><code><span class="k">ctypedef</span> <span class="k">struct</span><span class="w"> </span><span class="nc">VertexFormat2F4UB</span><span class="p">:</span>
+    <span class="n">GLfloat</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span> <span class="n">pos</span>
+    <span class="n">GLubyte</span><span class="p">[</span><span class="mf">4</span><span class="p">]</span> <span class="n">v_color</span>
+</code></pre></div>
+<p><strong>Variables of LerpScaledPolyRenderer</strong></p>
+<h4 id="LerpScaledPolyRenderer.system_names"><code>system_names</code><a class="headerlink" href="#LerpScaledPolyRenderer.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['scaled_poly_renderer', 'position', 'last_position', 'scale', 'color']</code></small></p>
+<p>List of the system_id of every system whose components are used in update.
+The order has to be kept: the first is this system itself.</p>
+<h4 id="LerpScaledPolyRenderer.system_id"><code>system_id</code><a class="headerlink" href="#LerpScaledPolyRenderer.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'scaled_poly_renderer'</code></small></p>
+<p>Name of this system. It is used in GameWorld.init_gameworld, as the key in
+GameWorld.init_entity, and as the attribute of the entity that returns the
+component.</p>
+<h4 id="LerpScaledPolyRenderer.model_format"><code>model_format</code><a class="headerlink" href="#LerpScaledPolyRenderer.model_format" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'vertex_format_2f4ub'</code></small></p>
+<p>Name of the vertex format that models for this renderer have to be loaded
+with.</p>
+<h4 id="LerpScaledPolyRenderer.vertex_format_size"><code>vertex_format_size</code><a class="headerlink" href="#LerpScaledPolyRenderer.vertex_format_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(VertexFormat2F4UB)</code></small></p>
+<p>Size in bytes of one vertex in the vertex format of this renderer.</p>
+<p><strong>Methods of LerpScaledPolyRenderer</strong></p>
+<h4 id="LerpScaledPolyRenderer.update"><code>update(force_update, dt)</code><a class="headerlink" href="#LerpScaledPolyRenderer.update" title="Permanent link">&para;</a></h4>
+<p>Writes the vertices and indices of every entity that is rendered into
+the batches.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>force_update</code> (bool): Needed to redraw batches that are static
+  (<code>static_rendering</code>).</p>
+</li>
+<li>
+<p><code>dt</code> (float): Time since the last update in seconds.</p>
+</li>
+</ul>
+<details class="info">
+<summary>LerpScaledPolyRenderer: only from Cython</summary>
+<ul>
+<li><code>setup_batch_manager(master_buffer)</code>: Creates the BatchManager with the vertex format of this renderer. Called while memory is being allocated.</li>
+</ul>
+</details>
+<h3 id="lerp"><code>lerp(v0, v1, t)</code><a class="headerlink" href="#lerp" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>Returns the value between <code>v0</code> and <code>v1</code> at <code>t</code>, where 0 is v0 and 1
+is v1.</p>
+<h3 id="blend_integer_colors"><code>blend_integer_colors(color1, color2)</code><a class="headerlink" href="#blend_integer_colors" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>Multiplies two color values, where 255 stands for 1.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../data/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Position, rotation, scale, color, lifespan">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Position, rotation, scale, color, lifespan
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../camera/" class="md-footer__link md-footer__link--next" aria-label="Next: Camera and map">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Camera and map
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

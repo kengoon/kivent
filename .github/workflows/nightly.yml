@@ -7,6 +7,8 @@ name: Nightly wheels
 on:
   schedule:
     - cron: '47 3 * * *'  # 03:47 UTC
+    # GitHub often has no free Mac. These only build the missing Mac wheels.
+    - cron: '47 1,5,7,9,11,23 * * *'
   workflow_dispatch:
     inputs:
       again:
@@ -21,35 +23,60 @@ concurrency:
 
 jobs:
   look:
-    name: Look if there is something new
+    name: Look what is missing
     if: github.repository == 'kengoon/kivent'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      # The commit to build. Empty if there is nothing to do.
       commit: ${{ steps.look.outputs.commit }}
       cymunk: ${{ steps.look.outputs.cymunk }}
+      # Empty if only the Mac wheels are missing.
+      all: ${{ steps.look.outputs.all }}
     steps:
-      # simple/built.txt says what the published wheels were built from.
       - id: look
         env:
           AGAIN: ${{ inputs.again }}
+          # The later tries of the night are only for the Mac.
+          ONLY_MAC: ${{ github.event_name == 'schedule' && github.event.schedule != '47 3 * * *' }}
         run: |
+          pages="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/simple"
+          # What the wheels in the index were built from
+          built=$(curl -sf "$pages/built.txt" || true)
+          wheels=$(curl -sf "$pages/kivent-projectiles/index.html" | grep -oE '>[^<>]+[.]whl<' || true)
+          version=$(cut -d- -f2 <<< "$wheels" | sort -V | tail -1)
+          missing=
+          for platform in manylinux.*x86_64 manylinux.*aarch64 win_amd64 android macosx; do
+            grep -q -- "-$version-.*$platform" <<< "$wheels" || missing="$missing $platform"
+          done
+          echo "Index: version $version, built from $built, missing:${missing:- nothing}"
+
           newest() { git ls-remote "https://github.com/kivy/$1" refs/heads/master | cut -f1; }
           commit=$(newest kivent)
           cymunk=$(newest cymunk)
           new="${commit:?} ${cymunk:?}"
-          built=$(curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/simple/built.txt" || true)
-          if [ "$new" = "$built" ] && [ "$AGAIN" != true ]; then
-            echo "::notice::The wheels are up to date: $new"
+          if [ -n "$built" ] && [ "$missing" = " macosx" ] \
+              && { [ "$ONLY_MAC" = true ] || [ "$new" = "$built" ]; } \
+              && [ "$AGAIN" != true ]; then
+            # The same code as the other wheels, even if there is something new
+            read -r commit cymunk <<< "$built"
+            echo "::notice::Only the Mac wheels are missing"
+          elif [ "$ONLY_MAC" = true ]; then
+            echo "::notice::Nothing to do until the next normal build"
+            exit
+          elif [ "$new" = "$built" ] && [ -z "$missing" ] && [ "$AGAIN" != true ]; then
+            echo "::notice::The wheels are up to date"
+            exit
           else
-            echo "commit=$commit" >> "$GITHUB_OUTPUT"
-            echo "cymunk=$cymunk" >> "$GITHUB_OUTPUT"
+            echo "all=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "cymunk=$cymunk" >> "$GITHUB_OUTPUT"
 
   linux:
     name: linux-${{ matrix.arch }}
     needs: look
-    if: needs.look.outputs.commit
+    if: needs.look.outputs.all
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     strategy:
@@ -107,7 +134,7 @@ jobs:
   windows:
     name: windows
     needs: look
-    if: needs.look.outputs.commit
+    if: needs.look.outputs.all
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -476,8 +503,8 @@ jobs:
   publish:
     name: Update the package index
     needs: [look, linux, windows, macos-ios, android, examples, android-app, tested-linux, tested-android]
-    # If a platform fails, the others are still published. It is tried again
-    # the next day, and pip uses the older wheels until then.
+    # If a platform fails, the others are still published, and pip uses its
+    # older wheels.
     if: "!cancelled() && needs.look.outputs.commit"
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -514,8 +541,19 @@ jobs:
           ref: gh-pages
           path: pages
 
+      - name: Look if there are new wheels
+        id: new
+        run: |
+          mkdir -p new
+          if [ -n "$(find new -name '*.whl')" ]; then
+            echo "wheels=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No new wheels, so the index stays as it is"
+          fi
+
       # Keep the newest three builds. The docs stay as they are.
       - name: Make the index
+        if: steps.new.outputs.wheels
         env:
           BUILT: ${{ needs.look.outputs.commit }} ${{ needs.look.outputs.cymunk }}
         run: |
@@ -535,21 +573,13 @@ jobs:
                       wheel.unlink()
           EOF
           python .github/scripts/make_index.py pages/simple new old
-          # Try again tomorrow if a platform is missing, such as when GitHub
-          # had no free Mac.
-          complete=true
-          for platform in manylinux*x86_64 manylinux*aarch64 win_amd64 macosx android; do
-            if [ -z "$(find new -name "*$platform*.whl")" ]; then
-              echo "::warning::No new wheels for $platform"
-              complete=false
-            fi
-          done
-          if [ "$complete" = true ]; then echo "$BUILT" > pages/simple/built.txt; fi
+          echo "$BUILT" > pages/simple/built.txt
           du -sh pages/simple
 
       # One commit, so that old wheels don't stay in the history. Its message
       # says which docs are shown, so it must not change.
       - name: Update gh-pages
+        if: steps.new.outputs.wheels
         working-directory: pages
         run: |
           test -f index.html

@@ -1,0 +1,552 @@
+name: Nightly wheels
+
+# Only for this fork: once a day, build the wheels of kivy/kivent and put them
+# in a package index, which is https://kengoon.github.io/kivent/simple/
+# Delete this file when kivy/kivent publishes the wheels itself.
+
+on:
+  schedule:
+    - cron: '47 3 * * *'  # 03:47 UTC
+  workflow_dispatch:
+    inputs:
+      again:
+        description: Build again, even if there is nothing new
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-wheels
+
+jobs:
+  look:
+    name: Look if there is something new
+    if: github.repository == 'kengoon/kivent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      commit: ${{ steps.look.outputs.commit }}
+      cymunk: ${{ steps.look.outputs.cymunk }}
+    steps:
+      # simple/built.txt says what the published wheels were built from.
+      - id: look
+        env:
+          AGAIN: ${{ inputs.again }}
+        run: |
+          newest() { git ls-remote "https://github.com/kivy/$1" refs/heads/master | cut -f1; }
+          commit=$(newest kivent)
+          cymunk=$(newest cymunk)
+          new="${commit:?} ${cymunk:?}"
+          built=$(curl -sf "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/simple/built.txt" || true)
+          if [ "$new" = "$built" ] && [ "$AGAIN" != true ]; then
+            echo "::notice::The wheels are up to date: $new"
+          else
+            echo "commit=$commit" >> "$GITHUB_OUTPUT"
+            echo "cymunk=$cymunk" >> "$GITHUB_OUTPUT"
+          fi
+
+  linux:
+    name: linux-${{ matrix.arch }}
+    needs: look
+    if: needs.look.outputs.commit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, os: ubuntu-latest}
+          - {arch: aarch64, os: ubuntu-24.04-arm}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/cymunk
+          ref: ${{ needs.look.outputs.cymunk }}
+          path: cymunk-src
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: ./.github/actions/build-wheels
+        with:
+          platform: linux
+          python: cp311-* cp312-* cp313-* cp314-*
+          experimental: cp315-*
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: built-linux-${{ matrix.arch }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+      # The Android build uses it. It isn't published.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kivy-py315-linux-${{ matrix.arch }}
+          path: kivy-wheels/*.whl
+          if-no-files-found: ignore
+          retention-days: 1
+
+  windows:
+    name: windows
+    needs: look
+    if: needs.look.outputs.commit
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/cymunk
+          ref: ${{ needs.look.outputs.cymunk }}
+          path: cymunk-src
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      # Kivy 2 can't be built for Python 3.15 on Windows, because kivy_deps has
+      # no wheels for it.
+      - uses: ./.github/actions/build-wheels
+        with:
+          platform: windows
+          python: cp311-* cp312-* cp313-* cp314-*
+
+      # The wheels are built with Kivy 2, but they have to work with both.
+      - name: Load every extension with Kivy 3
+        continue-on-error: true
+        shell: bash
+        env:
+          KIVY_NO_ARGS: '1'
+          KIVY_GL_BACKEND: mock
+          KIVY_WINDOW: sdl3
+          SDL_VIDEODRIVER: dummy
+        run: |
+          python -m pip install --pre --only-binary kivy \
+            --extra-index-url https://kivy.org/downloads/simple/ \
+            "kivy>=3.0.0.dev0,<4" tmx six
+          python .github/scripts/make_index.py simple dist
+          python -m pip install \
+            --index-url "file:///$(cygpath -m "$PWD")/simple" \
+            kivent-maps kivent-particles kivent-projectiles
+          python .github/scripts/import_extensions.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-windows
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+  # macOS runners are scarce, so one job builds for the Mac and iOS.
+  macos-ios:
+    name: macos-ios
+    needs: look
+    if: needs.look.outputs.commit
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/cymunk
+          ref: ${{ needs.look.outputs.cymunk }}
+          path: cymunk-src
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: ./.github/actions/build-wheels
+        with:
+          platform: macos
+          python: cp311-* cp312-* cp313-* cp314-*
+          experimental: cp315-*
+
+      # iOS needs Kivy 3, which isn't released yet, so it may fail.
+      - name: Build for iOS and run the test app in the simulator
+        id: ios
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          # KivyForge looks up Python builds on GitHub, which allows only a few
+          # requests an hour without a token.
+          GITHUB_TOKEN: ${{ github.token }}
+          CYMUNK_SOURCE: ${{ github.workspace }}/cymunk-src
+        run: |
+          python -m pip install kivyforge==0.1.4
+          .github/ios/build_and_test.sh ios-results
+          mv ios-results/wheels/*.whl dist
+
+      - name: Report a failed iOS test
+        if: steps.ios.outcome == 'failure'
+        run: echo "::warning title=iOS::The iOS build or its test app failed."
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-macos-ios
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+  android:
+    name: android-${{ matrix.arch }}
+    needs: [look, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64_v8a, x86_64]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/cymunk
+          ref: ${{ needs.look.outputs.cymunk }}
+          path: cymunk-src
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # The build tools run on Linux, so they need the Linux wheels of the
+      # modules that the others build against.
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '*-linux-x86_64'
+          path: host-wheels
+          merge-multiple: true
+
+      - name: Download Kivy for Android
+        run: |
+          python -m pip download --no-deps --only-binary :all: \
+            --python-version 3.14 --platform android_24_${{ matrix.arch }} \
+            --require-hashes -r .github/android/kivy-requirements.txt \
+            -d android-kivy
+
+      # Python 3.15 isn't tested, because there is no Kivy for it on Android.
+      - uses: ./.github/actions/build-wheels
+        with:
+          platform: android
+          python: cp314-*
+          experimental: cp315-*
+          arch: ${{ matrix.arch }}
+
+      - name: Check that no extension is missing
+        run: python .github/android/check_wheels.py dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: built-android-${{ matrix.arch }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+  # Install the wheels like a user, and run every example.
+  examples:
+    name: Examples / Python ${{ matrix.python }} / Kivy ${{ matrix.kivy }}
+    needs: [look, linux]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: ${{ matrix.experimental || false }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {python: '3.11', kivy: 2}
+          - {python: '3.14', kivy: 2}
+          - {python: '3.14', kivy: 3, experimental: true}
+          # Kivy 2 has no wheel for it, so pip builds it from source.
+          - {python: '3.15', kivy: 2, experimental: true}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      # Xvfb is a virtual screen, and Mesa draws OpenGL without a GPU.
+      - name: Install Linux libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libgl1-mesa-dri libmtdev1 xvfb
+
+      - name: Install what is needed to build Kivy
+        if: matrix.python == '3.15'
+        run: |
+          sudo apt-get install -y libgl1-mesa-dev libgles2-mesa-dev \
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: built-linux-x86_64
+          path: dist
+
+      - name: Install Kivy
+        run: python -m pip install "kivy>=2.3.1,<3" tmx six cython setuptools
+
+      - name: Switch to the development version of Kivy 3
+        if: matrix.kivy == 3
+        run: |
+          python -m pip install --pre --only-binary kivy \
+            --extra-index-url https://kivy.org/downloads/simple/ \
+            "kivy>=3.0.0.dev0,<4"
+
+      - name: Install KivEnt from an index
+        run: |
+          python .github/scripts/make_index.py simple dist
+          python -m pip install --index-url "file://$PWD/simple" \
+            kivent-maps kivent-particles kivent-projectiles
+
+      - name: Run the examples
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          SDL_AUDIODRIVER: dummy
+        run: |
+          xvfb-run -a -s '-screen 0 1280x1024x24' \
+            python .github/scripts/run_examples.py example-results
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: example-results-py${{ matrix.python }}-kivy${{ matrix.kivy }}
+          path: example-results
+          retention-days: 7
+          if-no-files-found: ignore
+
+  android-app:
+    name: Test app in emulator / Kivy ${{ matrix.kivy }}
+    needs: [look, android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: ${{ matrix.kivy == 3 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        kivy: [2, 3]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: built-android-*
+          path: .github/android/wheels
+          merge-multiple: true
+
+      - uses: ./.github/actions/android-app
+        with:
+          kivy: ${{ matrix.kivy }}
+
+  # The Docs workflow publishes everything that is called "wheels-". So these
+  # get that name only after the examples and the test app have worked.
+  tested-linux:
+    name: Keep the linux wheels
+    needs: examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: built-linux-*
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-linux
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+  tested-android:
+    name: Keep the android wheels
+    needs: android-app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: built-android-*
+          path: dist
+          merge-multiple: true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-android
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
+
+  # A separate job, because only this one is allowed to write to the fork.
+  publish:
+    name: Update the package index
+    needs: [look, linux, windows, macos-ios, android, examples, android-app, tested-linux, tested-android]
+    # If a platform fails, the others are still published. It is tried again
+    # the next day, and pip uses the older wheels until then.
+    if: "!cancelled() && needs.look.outputs.commit"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      # Until the pull request with the build scripts is merged
+      - name: Get the build scripts
+        shell: bash
+        run: |
+          if [ ! -f .github/workflows/wheels.yml ]; then
+            git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
+            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+          fi
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: wheels-*
+          path: new
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+
+      # Keep the newest three builds. The docs stay as they are.
+      - name: Make the index
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          BUILT: ${{ needs.look.outputs.commit }} ${{ needs.look.outputs.cymunk }}
+        run: |
+          mkdir -p old new
+          if [ -d pages/simple ]; then mv pages/simple old/simple; fi
+          python - <<'EOF'
+          import collections, pathlib
+          builds = collections.defaultdict(list)
+          for wheel in [*pathlib.Path('new').rglob('*.whl'), *pathlib.Path('old').rglob('*.whl')]:
+              package, version = wheel.name.split('-')[:2]
+              builds[package, version].append(wheel)
+          for package in {package for package, _ in builds}:
+              key = lambda v: [int(n) for n in v.replace('dev', '').split('.')]
+              versions = sorted((v for p, v in builds if p == package), key=key)
+              for version in versions[:-3]:
+                  for wheel in builds[package, version]:
+                      wheel.unlink()
+          EOF
+          python .github/scripts/make_index.py pages/simple new old
+          if [ "$FAILED" != true ]; then echo "$BUILT" > pages/simple/built.txt; fi
+          du -sh pages/simple
+
+      # One commit, so that old wheels don't stay in the history. Its message
+      # says which docs are shown, so it must not change.
+      - name: Update gh-pages
+        working-directory: pages
+        run: |
+          test -f index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q --amend --no-edit --allow-empty
+          git push -q --force origin gh-pages

@@ -73,24 +73,31 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+    concurrency:
+      group: gh-pages
     steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+
       - uses: actions/download-artifact@v8
         with:
           name: site
           path: site
 
+      # Replace the docs, but keep the package index from nightly.yml.
       - name: Replace the preview
-        working-directory: site
         env:
-          GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ needs.build.outputs.commit }}
         run: |
-          test -f index.html
+          test -f site/index.html
+          find pages -mindepth 1 -maxdepth 1 ! -name .git ! -name simple -exec rm -rf {} +
+          cp -r site/. pages
+          cd pages
           touch .nojekyll
-          git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Preview of the docs from kivy/kivent@$COMMIT"
-          git push -q --force \
-            "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" gh-pages
+          git commit -q --amend -m "Preview of the docs from kivy/kivent@$COMMIT"
+          git push -q --force origin gh-pages

@@ -1,0 +1,4193 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Walls that stop the light, shadows with the shape of your hero, and a sun that rises and sets.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/guides/shadows/">
+      
+      
+        <link rel="prev" href="../lighting/">
+      
+      
+        <link rel="next" href="../paths/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Shadows - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Shadows">
+    <meta property="og:description" content="Walls that stop the light, shadows with the shape of your hero, and a sun that rises and sets.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/guides/shadows/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#shadows" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Shadows
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/robot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Hello, robot!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/night/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Good night, forest!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. The room with the fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/garden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. The garden of the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_26" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_26" id="__nav_3_26_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_27" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_27" id="__nav_3_27_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saving a game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characters made of bones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rigs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characters from Rigby2D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Night and lights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadows
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-one-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which one do I need?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-a-light-with-shadows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First: a light with shadows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walls-that-stop-the-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walls that stop the light
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walls that stop the light">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sharp-or-soft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharp or soft?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shadow-with-the-shape-of-a-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shadow with the shape of a thing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A shadow with the shape of a thing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shape-or-beam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shape or beam?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shadow-that-climbs-up-a-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shadow that climbs up a wall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bright-or-dark-as-a-whole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bright or dark as a whole
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-camera-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the camera turns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works inside
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-it-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is it fast?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it can't do
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding the way
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/trails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeletons (kivent_skeleton)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lights (kivent_lighting)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding the way (kivent_paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#which-one-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which one do I need?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-a-light-with-shadows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First: a light with shadows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#walls-that-stop-the-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walls that stop the light
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Walls that stop the light">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sharp-or-soft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sharp or soft?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shadow-with-the-shape-of-a-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shadow with the shape of a thing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="A shadow with the shape of a thing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shape-or-beam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shape or beam?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-shadow-that-climbs-up-a-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A shadow that climbs up a wall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bright-or-dark-as-a-whole" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bright or dark as a whole
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-the-camera-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the camera turns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works-inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works inside
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#is-it-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is it fast?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-cant-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it can't do
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="shadows">Shadows<a class="headerlink" href="#shadows" title="Permanent link">&para;</a></h1>
+<p>A lantern is nice. A lantern that throws shadows is much nicer!</p>
+<p><img alt="A girl walks through a forest with a lantern. The light falls through a gate, and then the sun rises and sets" class="game" src="../../images/tutorial/night.gif" /></p>
+<p>You can play with this forest in <a href="../../tutorial/night/">Good night, forest!</a>, and with pillars and a fire in
+<a href="../../tutorial/room/">The room with the fire</a>. Shadows are a part of <code>kivent_lighting</code>, so read <a href="../lighting/">Night and lights</a> first.</p>
+<h2 id="which-one-do-i-need">Which one do I need?<a class="headerlink" href="#which-one-do-i-need" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+<th>How it looks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A wall, a pillar or a house that stops the light</td>
+<td><a href="#walls-that-stop-the-light"><code>blocker</code></a></td>
+<td>Behind it, it's dark as far as the light reaches</td>
+</tr>
+<tr>
+<td>A shadow of a person, a tree or a stone</td>
+<td><a href="#a-shadow-with-the-shape-of-a-thing"><code>shadow</code></a></td>
+<td>The shape of the picture lies on the ground</td>
+</tr>
+<tr>
+<td>Shadows by day</td>
+<td><a href="#the-sun"><code>sun</code></a></td>
+<td>All shadows fall in the same direction</td>
+</tr>
+<tr>
+<td>Someone who gets dark behind a wall</td>
+<td><a href="#bright-or-dark-as-a-whole"><code>lit</code></a></td>
+<td>The whole person gets dark, and not only a part</td>
+</tr>
+</tbody>
+</table>
+<p>You don't have to use all of them. Take what you need.</p>
+<h2 id="first-a-light-with-shadows">First: a light with shadows<a class="headerlink" href="#first-a-light-with-shadows" title="Permanent link">&para;</a></h2>
+<p>A light only makes shadows if you say so. Add <code>'shadows': True</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'light'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'radius'</span><span class="p">:</span> <span class="mi">260</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">:</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">190</span><span class="p">,</span> <span class="mi">110</span><span class="p">),</span> <span class="s1">'shadows'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</code></pre></div>
+<p>So a small firefly without shadows costs nothing extra.</p>
+<h2 id="walls-that-stop-the-light">Walls that stop the light<a class="headerlink" href="#walls-that-stop-the-light" title="Permanent link">&para;</a></h2>
+<p>Put a <code>BlockerSystem</code> into your <code>GameWorld</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">BlockerSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gameworld</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gameworld</span>
+<span class="w">    </span><span class="nt">zones</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'general'</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<ul>
+<li><code>BlockerSystem</code> knows everything that stops the light.</li>
+<li><code>gameworld</code> is the world it belongs to, and <code>zones</code> is where its <a href="../memory/">memory</a> is.</li>
+</ul>
+<p>Add <code>'blocker'</code> to the names in <code>init_gameworld</code>. It draws nothing by itself, so it doesn't belong into
+<code>systems_added</code>. Then give your wall a <code>blocker</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">init_entity</span><span class="p">({</span>
+    <span class="s1">'position'</span><span class="p">:</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+    <span class="s1">'renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'wall'</span><span class="p">,</span> <span class="s1">'model_key'</span><span class="p">:</span> <span class="s1">'wall'</span><span class="p">},</span>
+    <span class="s1">'blocker'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'width'</span><span class="p">:</span> <span class="mi">192</span><span class="p">,</span> <span class="s1">'height'</span><span class="p">:</span> <span class="mi">90</span><span class="p">},</span>
+<span class="p">},</span> <span class="p">[</span><span class="s1">'position'</span><span class="p">,</span> <span class="s1">'renderer'</span><span class="p">,</span> <span class="s1">'blocker'</span><span class="p">])</span>
+</code></pre></div>
+<ul>
+<li><code>'position'</code> says where the wall is, and <code>'renderer'</code> which picture it has.</li>
+<li><code>'blocker'</code> is an invisible box around the position. No light with shadows gets through it.</li>
+<li>The last line says in which order the systems get their part.</li>
+</ul>
+<p>The wall itself stays bright, so you can see it. Only what is <strong>behind</strong> it gets dark.</p>
+<p><strong>Is your thing not a box?</strong> Choose one of these:</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A box</td>
+<td><code>{'width': 192, 'height': 90}</code></td>
+</tr>
+<tr>
+<td>Round, like a pillar</td>
+<td><code>{'radius': 20}</code></td>
+</tr>
+<tr>
+<td>Any other shape</td>
+<td><code>{'points': [(-30, -20), (30, -20), (0, 40)]}</code>: 3 to 16 corners, seen from the position. No corner may point inwards.</td>
+</tr>
+</tbody>
+</table>
+<p>Two more words work with every shape:</p>
+<ul>
+<li><code>'offset': (0, -40)</code> moves the box away from the position, for example down to the feet of a tree.</li>
+<li><code>'on': False</code> switches it off. A door that opens does this while you play:
+  <code>self.gameworld.entities[door].blocker.on = False</code></li>
+</ul>
+<h3 id="sharp-or-soft">Sharp or soft?<a class="headerlink" href="#sharp-or-soft" title="Permanent link">&para;</a></h3>
+<p><img alt="A girl walks around a fire in a stone room. The shadows of the pillars change from soft to sharp and back" class="game" src="../../images/tutorial/room.gif" /></p>
+<div class="highlight"><pre><span></span><code><span class="nt">LightSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">softness</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<p><code>softness</code> goes from 0 to 1. With 0, the border of the shadow is sharp. That's the normal value. With 1, it's sharp near
+the wall, and gets softer the farther away it is, like by a fire. Both are equally fast.</p>
+<h2 id="a-shadow-with-the-shape-of-a-thing">A shadow with the shape of a thing<a class="headerlink" href="#a-shadow-with-the-shape-of-a-thing" title="Permanent link">&para;</a></h2>
+<p><img alt="The girl walks away from a fire and comes back. Her shadow always points away from the fire, and it gets longer when she is farther away" class="game" src="../../images/guides/shadow_fire.gif" /></p>
+<p>Put a <code>ShadowSystem</code> into your <code>GameWorld</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ShadowSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gameworld</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gameworld</span>
+<span class="w">    </span><span class="nt">gameview</span><span class="p">:</span><span class="w"> </span><span class="s">'camera'</span>
+<span class="w">    </span><span class="nt">zones</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'general'</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<ul>
+<li><code>ShadowSystem</code> lays the picture of a thing on the ground, as a shadow.</li>
+<li><code>gameview</code> is the <a href="../camera/">camera</a> it looks through. Leave this line out if you have no camera.</li>
+</ul>
+<p>Then do two things:</p>
+<ol>
+<li>Add <code>'shadow'</code> to the names in <code>init_gameworld</code>.</li>
+<li>
+<p>Say that shadows lie <strong>on the ground</strong> and <strong>under the things</strong>. With a camera, write this into the <code>GameView</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">render_system_order</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'light'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'renderer'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'shadow'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'ground'</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>Without a camera, the order goes the other way around: <code>systems_added=['ground', 'shadow', 'renderer', 'light']</code>.</p>
+</li>
+</ol>
+<p>Now give your hero a <code>shadow</code>. It has to come after the <code>renderer</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">hero</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">init_entity</span><span class="p">({</span>
+    <span class="s1">'position'</span><span class="p">:</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+    <span class="s1">'renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'girl'</span><span class="p">,</span> <span class="s1">'model_key'</span><span class="p">:</span> <span class="s1">'girl'</span><span class="p">},</span>
+    <span class="s1">'shadow'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'foot'</span><span class="p">:</span> <span class="o">-</span><span class="mi">44</span><span class="p">,</span> <span class="s1">'base'</span><span class="p">:</span> <span class="mf">.5</span><span class="p">},</span>
+<span class="p">},</span> <span class="p">[</span><span class="s1">'position'</span><span class="p">,</span> <span class="s1">'renderer'</span><span class="p">,</span> <span class="s1">'shadow'</span><span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it says</th>
+<th>If you leave it out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>foot</code></td>
+<td>Where the feet are, seen from the position. -44 is 44 below it.</td>
+<td>The lower border of the picture</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>How wide the thing is on the ground. 1 is as wide as the picture. A tree with a thin trunk needs about .15.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>'shape'</code> or <code>'beam'</code>, see below.</td>
+<td><code>'shape'</code></td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><code>False</code> takes the shadow away.</td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">The shadow doesn't touch the feet?</p>
+<p>Many pictures have some empty space below the feet. Count it, and write it into <code>foot</code>.</p>
+</div>
+<p>The shadow gets short when a light comes near, and long when it goes away. A light that is high up makes short shadows.
+You choose this with <code>height</code> in the light:</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'light'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'radius'</span><span class="p">:</span> <span class="mi">260</span><span class="p">,</span> <span class="s1">'shadows'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'height'</span><span class="p">:</span> <span class="mi">70</span><span class="p">}</span>
+</code></pre></div>
+<p>Without <code>height</code>, it's half of the <code>radius</code>.</p>
+<h3 id="shape-or-beam">Shape or beam?<a class="headerlink" href="#shape-or-beam" title="Permanent link">&para;</a></h3>
+<p><code>'kind': 'beam'</code> makes a shadow like behind a pillar: a dark beam that begins at the feet, and is as long as the light
+reaches.</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'shadow'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'foot'</span><span class="p">:</span> <span class="o">-</span><span class="mi">44</span><span class="p">,</span> <span class="s1">'base'</span><span class="p">:</span> <span class="mf">.5</span><span class="p">,</span> <span class="s1">'kind'</span><span class="p">:</span> <span class="s1">'beam'</span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>'shape'</code></th>
+<th><code>'beam'</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Looks like</td>
+<td>The picture</td>
+<td>A dark beam</td>
+</tr>
+<tr>
+<td>How long</td>
+<td>Short near the light, and long far away</td>
+<td>As far as the light reaches</td>
+</tr>
+<tr>
+<td>How soft</td>
+<td><code>blur</code> of the <code>ShadowSystem</code>. The normal value is good.</td>
+<td><code>softness</code> of the <code>LightSystem</code></td>
+</tr>
+</tbody>
+</table>
+<p>You can also change it while you play: <code>self.gameworld.entities[hero].shadow.kind = 'beam'</code></p>
+<h2 id="a-shadow-that-climbs-up-a-wall">A shadow that climbs up a wall<a class="headerlink" href="#a-shadow-that-climbs-up-a-wall" title="Permanent link">&para;</a></h2>
+<p><img alt="The girl walks along an old wall when the sun rises. Her shadow lies on the grass, bends at the foot of the wall, and goes up the bricks" class="game" src="../../images/guides/shadow_wall.gif" /></p>
+<p>In real life, a shadow doesn't stop at a wall. It bends, and goes up. For that, tell KivEnt how high the side is that you
+see:</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'blocker'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'width'</span><span class="p">:</span> <span class="mi">192</span><span class="p">,</span> <span class="s1">'height'</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s1">'front'</span><span class="p">:</span> <span class="mi">66</span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>'width'</code> and <code>'height'</code> are the box that stops the light, as before.</li>
+<li><code>'front'</code> starts at the lower border of this box. The wall in the forest is 90 high in the picture. The lower 66 are the
+  side with the bricks, and the rest is its upper side. So <code>front</code> is 66.</li>
+</ul>
+<p>That's all. It works for the sun and for lamps. On the wall, the shadow of a lamp gets bigger the farther away the wall
+is, like in real life.</p>
+<p><strong>Can someone walk behind the wall?</strong> Then the wall has to be in the same renderer as the people, with
+<a href="../drawing/#3-with-y_sort"><code>y_sort: True</code></a>. KivEnt draws the shadow on the wall, and under everybody who stands in front of it.
+Is the wall only a part of the ground? Then you don't have to do anything.</p>
+<p>You can change it while you play: <code>self.gameworld.entities[wall].blocker.front = 0</code>. Now shadows lie flat on the ground again,
+and the wall covers them.</p>
+<p><strong>Five things to know:</strong></p>
+<ul>
+<li><strong>The light has to come from the front</strong>, so the shadow must fall up on the screen. For the sun, the second number of
+  <code>sun</code> has to be more than 0.</li>
+<li><strong>It's for straight walls</strong> that you see from the front. It doesn't work for round pillars, for trees or for people.</li>
+<li><strong>Only shadows with a shape</strong> climb up. The dark beam behind a pillar goes on in a straight line.</li>
+<li><strong>When the camera is turned</strong> and your things <a href="#when-the-camera-turns">keep standing</a>, the shadow of a lamp still climbs up, but it
+  doesn't get bigger.</li>
+<li><strong>The front is a box.</strong> If the upper border of your wall is broken, make <code>front</code> a bit smaller.</li>
+</ul>
+<h2 id="the-sun">The sun<a class="headerlink" href="#the-sun" title="Permanent link">&para;</a></h2>
+<p><img alt="From the morning to the evening: the shadows of the girl and of a wall are long, get short at noon, and then grow to the other side" class="game" src="../../images/guides/shadow_sun.gif" /></p>
+<p>By day, there is one light for everything: the sun. You say which way its shadows fall, and how long they are:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ShadowSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">sun</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1, -.3</span>
+<span class="w">    </span><span class="nt">sun_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</code></pre></div>
+<ul>
+<li><code>sun</code> is the direction of the shadows. The first number is to the right, the second one is up. So this is left, and a
+  bit down. When the second number is more than 0, shadows can <a href="#a-shadow-that-climbs-up-a-wall">climb up a wall</a>.</li>
+<li><code>sun_length</code> says how long they are. 1 is as long as the thing is high.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th><code>sun</code></th>
+<th><code>sun_length</code></th>
+<th><code>darkness</code> of the <code>LightSystem</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sunrise</td>
+<td><code>(-1, 1)</code></td>
+<td>2</td>
+<td><code>(1, .74, .66)</code>, pink</td>
+</tr>
+<tr>
+<td>Noon</td>
+<td><code>(0, -1)</code></td>
+<td>.5</td>
+<td><code>(1, 1, 1)</code>, bright</td>
+</tr>
+<tr>
+<td>Sunset</td>
+<td><code>(1, 1)</code></td>
+<td>2</td>
+<td><code>(1, .66, .4)</code>, orange</td>
+</tr>
+<tr>
+<td>Night</td>
+<td>It doesn't matter</td>
+<td>It doesn't matter</td>
+<td><code>(.15, .17, .32)</code>, dark blue</td>
+</tr>
+</tbody>
+</table>
+<p><strong>KivEnt never moves the sun by itself.</strong> You change these values, and the shadows follow. When it gets dark, the shadows
+of the sun fade by themselves.</p>
+<p>Do you want a whole day? The forest in <a href="../../tutorial/night/">lesson 19</a> has one. All of it comes from one number, the
+hour. You may copy it.</p>
+<h2 id="bright-or-dark-as-a-whole">Bright or dark as a whole<a class="headerlink" href="#bright-or-dark-as-a-whole" title="Permanent link">&para;</a></h2>
+<p>When someone walks into the shadow of a wall, the border of the shadow runs across the body. Sometimes it looks better
+when the whole person gets dark. That's what <code>LitSystem</code> does: it looks how much light is at the feet, and colors the
+whole picture with it.</p>
+<p>It needs a renderer that knows colors. Put these into your <code>GameWorld</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ColorSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gameworld</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gameworld</span>
+<span class="w">    </span><span class="nt">zones</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'general'</span><span class="p p-Indicator">]</span>
+<span class="nt">LitSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gameworld</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gameworld</span>
+<span class="w">    </span><span class="nt">zones</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'general'</span><span class="p p-Indicator">]</span>
+<span class="nt">ColorRenderer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">gameworld</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gameworld</span>
+<span class="w">    </span><span class="nt">gameview</span><span class="p">:</span><span class="w"> </span><span class="s">'camera'</span>
+<span class="w">    </span><span class="nt">zones</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'general'</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">shader_source</span><span class="p">:</span><span class="w"> </span><span class="s">'assets/glsl/positioncolor.glsl'</span>
+</code></pre></div>
+<ul>
+<li><code>ColorSystem</code> keeps a color for each thing.</li>
+<li><code>LitSystem</code> changes this color, so that it fits to the light.</li>
+<li><code>ColorRenderer</code> draws pictures in this color. The file is in <code>examples/assets/glsl</code>. Copy it into
+  the folder <code>assets/glsl</code> of your game.</li>
+</ul>
+<p>These things get dark by <code>lit</code>. So they have to be <strong>in front of</strong> the light, or they get dark twice:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">render_system_order</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'color_renderer'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'light'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'shadow'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'ground'</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+<p>Add <code>'color'</code>, <code>'lit'</code> and <code>'color_renderer'</code> to the names in <code>init_gameworld</code>. Write <code>'light'</code> before <code>'color_renderer'</code>,
+so that the colors are ready when it draws. Then add <code>'color_renderer'</code> to <code>systems_added</code>, and make your hero:</p>
+<div class="highlight"><pre><span></span><code><span class="n">hero</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gameworld</span><span class="o">.</span><span class="n">init_entity</span><span class="p">({</span>
+    <span class="s1">'position'</span><span class="p">:</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span>
+    <span class="s1">'color'</span><span class="p">:</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">),</span>
+    <span class="s1">'color_renderer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'texture'</span><span class="p">:</span> <span class="s1">'girl'</span><span class="p">,</span> <span class="s1">'model_key'</span><span class="p">:</span> <span class="s1">'girl'</span><span class="p">},</span>
+    <span class="s1">'lit'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'foot'</span><span class="p">:</span> <span class="o">-</span><span class="mi">44</span><span class="p">},</span>
+<span class="p">},</span> <span class="p">[</span><span class="s1">'position'</span><span class="p">,</span> <span class="s1">'color'</span><span class="p">,</span> <span class="s1">'color_renderer'</span><span class="p">,</span> <span class="s1">'lit'</span><span class="p">])</span>
+</code></pre></div>
+<ul>
+<li><code>'color'</code> is white at first. <code>LitSystem</code> changes it all the time.</li>
+<li><code>'color_renderer'</code> says which picture she has.</li>
+<li><code>'lit'</code> says that she gets bright or dark as a whole. <code>foot</code> is where her feet are.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it says</th>
+<th>If you leave it out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>foot</code></td>
+<td>Where the feet are, seen from the position.</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>back</code></td>
+<td>How much you still see when the light is <strong>behind</strong> the thing. 1 is everything, and 0 is nothing.</td>
+<td>.35</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../../tutorial/room/">room with the fire</a> does exactly this. You may copy it.</p>
+<p><strong>Three things to know:</strong></p>
+<ul>
+<li>
+<p><strong>Shadows and animations</strong> look for <code>renderer</code>. Tell them the new name:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ShadowSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">system_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'shadow'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'position'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'color_renderer'</span><span class="p p-Indicator">]</span>
+<span class="nt">AnimationSystem</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">system_names</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'animation'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'color_renderer'</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong>Do you see the error <code>TooManySystemsError</code>?</strong> A <code>GameWorld</code> has room for 8 systems with components. Write
+  <code>system_count: 12</code> into it.</p>
+</li>
+<li><strong>A thing without <code>lit</code></strong> stays bright in the <code>ColorRenderer</code>, such as a fire.</li>
+</ul>
+<h2 id="when-the-camera-turns">When the camera turns<a class="headerlink" href="#when-the-camera-turns" title="Permanent link">&para;</a></h2>
+<p>Do your things <a href="../camera/#keep-everybody-standing">keep standing</a> with <code>upright: True</code>? Then you don't
+have to do anything more. A shadow with the shape of a thing starts at the feet, a beam too, and a lamp
+in somebody's hand stays in the hand. The sun stays at its place in the world.</p>
+<p>Only a <strong>blocker</strong> lies on the ground and turns with it, because it's a part of the world. So put it
+right at the feet, and make it flat. Else the shadow doesn't begin at the thing when you see it from
+behind. Here is one for a pillar that is 40 wide, and whose feet are 60 below its position:</p>
+<div class="highlight"><pre><span></span><code><span class="s1">'blocker'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'width'</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="s1">'height'</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s1">'offset'</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)}</span>
+</code></pre></div>
+<h2 id="how-it-works-inside">How it works inside<a class="headerlink" href="#how-it-works-inside" title="Permanent link">&para;</a></h2>
+<p><strong>Walls.</strong> For every side of a wall, the graphics card asks: how much of the lamp can this place still see? All of it is
+bright, nothing is dark, and a part of it is the soft border. The idea comes from
+<a href="https://slembcke.github.io/SuperFastSoftShadows">Super Fast Soft Shadows</a> by Scott Lembcke.</p>
+<p><strong>Shapes.</strong> The graphics card lays the picture on the ground, away from the light. The feet stay where they are, and the
+body turns with the light.</p>
+<p><strong>More than one light.</strong> A shadow only takes away the light of its own lamp. Where two lamps shine, a shadow is brighter.</p>
+<h2 id="is-it-fast">Is it fast?<a class="headerlink" href="#is-it-fast" title="Permanent link">&para;</a></h2>
+<p>Yes. These are times on a Mac with an M chip. A game with 60 pictures per second has 16 milliseconds for each one.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Time for one picture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 lights and 50 walls</td>
+<td>About 1 millisecond</td>
+</tr>
+<tr>
+<td>50 lights and 300 walls</td>
+<td>About 3 milliseconds</td>
+</tr>
+<tr>
+<td>300 things with a shadow of the sun</td>
+<td>About 1 millisecond</td>
+</tr>
+<tr>
+<td>1000 things with a shadow of the sun</td>
+<td>About 4 milliseconds</td>
+</tr>
+</tbody>
+</table>
+<p>A phone is slower. If your game is too slow, try these, one after the other:</p>
+<ol>
+<li>Take <code>'shadows': True</code> away from small lights.</li>
+<li>Give small things, such as grass, no <code>shadow</code>.</li>
+<li>Write <code>detail: .25</code> into the <code>LightSystem</code>. This helps with walls.</li>
+</ol>
+<h2 id="what-it-cant-do">What it can't do<a class="headerlink" href="#what-it-cant-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li>A shadow lies on the ground, or on a <a href="#a-shadow-that-climbs-up-a-wall">wall with a <code>front</code></a>. It doesn't fall onto other
+  people or things.</li>
+<li>Where two shadows of the sun meet, it gets a bit too dark.</li>
+<li>A <code>blocker</code> only stops light. If your hero should stop too, use <a href="../cymunk/">physics</a>.</li>
+<li>A <code>blocker</code> doesn't turn with its thing.</li>
+</ul>
+<p>Everything about these classes: <a href="../../reference/lighting/">Lights</a>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../lighting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Night and lights">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Night and lights
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../paths/" class="md-footer__link md-footer__link--next" aria-label="Next: Finding the way">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Finding the way
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

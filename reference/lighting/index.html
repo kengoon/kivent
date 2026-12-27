@@ -1,0 +1,4530 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Night, torches and other lights.">
+      
+      
+      
+        <link rel="canonical" href="https://kengoon.github.io/kivent/reference/lighting/">
+      
+      
+        <link rel="prev" href="../skeleton/">
+      
+      
+        <link rel="next" href="../paths/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/icon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lights (kivent_lighting) reference - KivEnt</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/theme.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KivEnt">
+    <meta property="og:title" content="Lights (kivent_lighting) reference">
+    <meta property="og:description" content="Night, torches and other lights.">
+    <meta property="og:url" content="https://kengoon.github.io/kivent/reference/lighting/">
+    <meta property="og:image" content="https://kengoon.github.io/kivent/images/preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="KivEnt: Make fast 2D games with Python. A heroine jumps over a burning skull in a dark forest.">
+    <meta name="twitter:card" content="summary_large_image">
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lights-kivent_lighting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="KivEnt" class="md-header__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            KivEnt
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lights (kivent_lighting) reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="kivy" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../phones/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Phones
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../help/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Help
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="KivEnt" class="md-nav__button md-logo" aria-label="KivEnt" data-md-component="logo">
+      
+  <img src="../../images/icon.png" alt="logo">
+
+    </a>
+    KivEnt
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/kivy/kivent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    kivy/kivent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/reading_code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to read code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/first_game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Your first game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/empty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start from nothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/stars/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. A sky full of stars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/moving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Make the stars move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Bump!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/grabbing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Grab it!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/looking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Look around
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/fading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Stars that fade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/blinking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Two pictures, one star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/twinkling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Twinkle, twinkle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/sparkles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Sparkles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Hello, tiger!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/shapes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Draw shapes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. A floor of tiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Draw your own map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/spinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Turn the world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/bumpy_drawings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Drawings that bump
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/holding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Hold on tight!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/robot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Hello, robot!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/night/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Good night, forest!
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/room/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. The room with the fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/garden/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. The garden of the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/cython/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A faster helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_26" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/forest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The haunted forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_26" id="__nav_3_26_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The haunted forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/move/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Make it move
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/heroine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The heroine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/monsters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The monsters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sword/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. The sword
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/forest/sounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make the sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_27" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/objects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The gem forest
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_27" id="__nav_3_27_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The gem forest
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/sprite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. The sprite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/people/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. The hero and the ghosts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/forest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. The forest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/game/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. The game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/objects/fast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Is it fast?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/init_entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    init_entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/game_systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/own_system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make your own system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    States and screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures, animations and sounds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bumping with Cymunk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoke and fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/trails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saving a game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and bullets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characters made of bones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/rigs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characters from Rigby2D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/lighting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Night and lights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/shadows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shadows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding the way
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/fast_python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fast Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../phones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameworld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameWorld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gamesystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GameSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Position, rotation, scale, color, lifespan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../renderers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera and map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pictures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pictures and models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sound
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../screens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Screens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../managers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cymunk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics (kivent_cymunk)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../particles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particles (kivent_particles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maps (kivent_maps)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectiles (kivent_projectiles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeleton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skeletons (kivent_skeleton)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lights (kivent_lighting)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lights (kivent_lighting)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_lightinglighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_lighting.lighting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_lighting.lighting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#LightMesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightMesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LightComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ShadowComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShadowComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ShadowSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShadowSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#View" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LitComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LitComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LitSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LitSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#BlockerComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockerComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#BlockerSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockerSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LightSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make_canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make_canvas()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unsteady" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unsteady(time, entity_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#front_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        front_of(walls, number, entity_id, y, box, front)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_shadow(out, corner, borders, foot, high, wide, x, y, dx, dy, stretch, is_wall, depth, base, shine, color, total, part, view)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lowest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lowest(model)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read_corners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_corners(model, corner, borders, low, top)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cut_off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cut_off(corner, foot, top)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brightness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brightness(shine, x, y)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_points(data, points)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_corner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_corner(corner, shine, x, y, a, b, c, d, lamp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_light(mesh, shine, strength)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_sides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_sides(mesh, walls, shine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go_out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        go_out(place, x, y, dx, dy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lamp_part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lamp_part(ex, ey, x, y, far, lamp, beside)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        covered(walls, shine, to_x, to_y, entity_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_inside(data, x, y)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finding the way (kivent_paths)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the drawing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inside the memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kivent_lightinglighting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kivent_lighting.lighting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="kivent_lighting.lighting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#LightMesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightMesh
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LightComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ShadowComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShadowComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ShadowSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ShadowSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#View" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LitComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LitComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LitSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LitSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#BlockerComponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockerComponent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#BlockerSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BlockerSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#LightSystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LightSystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make_canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make_canvas()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unsteady" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unsteady(time, entity_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#front_of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        front_of(walls, number, entity_id, y, box, front)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_shadow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_shadow(out, corner, borders, foot, high, wide, x, y, dx, dy, stretch, is_wall, depth, base, shine, color, total, part, view)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lowest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lowest(model)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#read_corners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        read_corners(model, corner, borders, low, top)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cut_off" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cut_off(corner, foot, top)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#brightness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        brightness(shine, x, y)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_points(data, points)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#write_corner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        write_corner(corner, shine, x, y, a, b, c, d, lamp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_light(mesh, shine, strength)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add_sides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        add_sides(mesh, walls, shine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#go_out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        go_out(place, x, y, dx, dy)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lamp_part" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lamp_part(ex, ey, x, y, far, lamp, beside)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        covered(walls, shine, to_x, to_y, entity_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_inside" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_inside(data, x, y)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lights-kivent_lighting">Lights (kivent_lighting)<a class="headerlink" href="#lights-kivent_lighting" title="Permanent link">&para;</a></h1>
+<p>Night, torches and other lights.</p>
+<p>The guides <a href="../../guides/lighting/">Night and lights</a> and <a href="../../guides/shadows/">Shadows</a> show how to use them.</p>
+<h2 id="kivent_lightinglighting">kivent_lighting.lighting<a class="headerlink" href="#kivent_lightinglighting" title="Permanent link">&para;</a></h2>
+<p>Night and lights.</p>
+<ul>
+<li><code>LightSystem</code>: Makes the game dark, and every light brightens the place
+around it.</li>
+<li><code>LightComponent</code>: The light of one entity, for example a torch.</li>
+<li><code>LitSystem</code>: Makes a thing bright or dark as a whole.</li>
+<li><code>LitComponent</code>: How one entity takes the light.</li>
+<li><code>ShadowSystem</code>: Lays shadows on the ground. Each has the shape of its thing.</li>
+<li><code>ShadowComponent</code>: The shadow of one entity.</li>
+<li><code>BlockerSystem</code>: Knows what stops light, for example a wall.</li>
+<li><code>BlockerComponent</code>: The shape of one entity that stops light.</li>
+</ul>
+<p>How it works: all lights are drawn into a small hidden picture that is filled
+with the color of the night. This picture is laid over the game, and the colors
+of both are multiplied. So a white place in it leaves the game as it is, and a
+dark place makes it dark.</p>
+<p>Shadows of walls are drawn into the same picture. Before a light is added, each
+side of a wall near it is drawn into the fourth color of the picture, which
+nobody sees. It says how much of the lamp is covered. This idea is from Scott
+Lembcke's "Super Fast Soft Shadows".</p>
+<h3 id="LightMesh">LightMesh<a class="headerlink" href="#LightMesh" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">LightMesh</span>
+</code></pre></div>
+<p>Built on <code>Instruction</code>, so it can do everything that it can do.</p>
+<p>Draws lights, and the sides of walls that stop them.</p>
+<p>First come the sides around a light and then this light. It only shines
+where the fourth color of the picture is free, and it wipes it for the next
+one. Lights without a wall need no extra step.</p>
+<details class="info">
+<summary>LightMesh: only from Cython</summary>
+<ul>
+<li><code>start()</code>: Forgets the last frame</li>
+<li><code>add(corners, is_side)</code>: Makes room for more corners. NULL if there are too many.</li>
+<li><code>show()</code>: Gives everything to the graphics card</li>
+<li><code>apply()</code>: Draws everything. Called by Kivy for every frame.</li>
+</ul>
+</details>
+<h3 id="LightComponent">LightComponent<a class="headerlink" href="#LightComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">LightComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The light of one entity. You can change everything while it is on.</p>
+<p><strong>Variables of LightComponent</strong></p>
+<h4 id="LightComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#LightComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity, or &lt;unsigned int&gt;-1 if not in use.</p>
+<h4 id="LightComponent.radius"><code>radius</code><a class="headerlink" href="#LightComponent.radius" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How far the light reaches.</p>
+<h4 id="LightComponent.color"><code>color</code><a class="headerlink" href="#LightComponent.color" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>Red, green and blue, from 0 to 255.</p>
+<h4 id="LightComponent.strength"><code>strength</code><a class="headerlink" href="#LightComponent.strength" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How bright it is. 1 is normal, 0 is no light.</p>
+<h4 id="LightComponent.glow"><code>glow</code><a class="headerlink" href="#LightComponent.glow" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How much the air around it shines, from 0 to 1. Without it, a
+light only shows the pictures as they are. It fades by day.</p>
+<h4 id="LightComponent.flicker"><code>flicker</code><a class="headerlink" href="#LightComponent.flicker" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How unsteady it is. 0 is a lamp, 0.2 is a torch.</p>
+<h4 id="LightComponent.offset"><code>offset</code><a class="headerlink" href="#LightComponent.offset" title="Permanent link">&para;</a></h4>
+<p><small>tuple, you can read and change it</small></p>
+<p>Moves the light away from the position of the entity.</p>
+<h4 id="LightComponent.on"><code>on</code><a class="headerlink" href="#LightComponent.on" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>False turns the light off.</p>
+<h4 id="LightComponent.shadows"><code>shadows</code><a class="headerlink" href="#LightComponent.shadows" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>True if things with a blocker stop this light.</p>
+<h4 id="LightComponent.height"><code>height</code><a class="headerlink" href="#LightComponent.height" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How high above the ground it is. A low light makes long
+shadows.</p>
+<h3 id="ShadowComponent">ShadowComponent<a class="headerlink" href="#ShadowComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShadowComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>The shadow of one entity.</p>
+<p><strong>Variables of ShadowComponent</strong></p>
+<h4 id="ShadowComponent.kind"><code>kind</code><a class="headerlink" href="#ShadowComponent.kind" title="Permanent link">&para;</a></h4>
+<p><small>str, you can read and change it</small></p>
+<p>'shape' is a shadow that looks like the picture. 'beam' is a
+shadow like behind a pillar: a dark beam that is as long as the light
+reaches. The sun always makes a 'shape'.</p>
+<h4 id="ShadowComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#ShadowComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity, or &lt;unsigned int&gt;-1 if not in use.</p>
+<h4 id="ShadowComponent.foot"><code>foot</code><a class="headerlink" href="#ShadowComponent.foot" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How far the ground is above the position of the entity. It
+is negative if the position is in the middle of the picture. None is
+the lower border of the picture.</p>
+<h4 id="ShadowComponent.base"><code>base</code><a class="headerlink" href="#ShadowComponent.base" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How wide the thing is on the ground, where 1 is as wide as
+its picture. A tree has a thin trunk, so it needs a small number.</p>
+<h4 id="ShadowComponent.on"><code>on</code><a class="headerlink" href="#ShadowComponent.on" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>False takes the shadow away.</p>
+<h3 id="ShadowSystem">ShadowSystem<a class="headerlink" href="#ShadowSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">ShadowSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: ShadowSystem, PositionSystem2D, Renderer</p>
+<p>Lays the picture of a thing on the ground, black and away from the light. It
+starts at both feet. It is short if the light is near, and long if it is far away.</p>
+<p>Draw it after the ground and before the things. It is only drawn for lights
+that have shadows.</p>
+<p><strong>Variables of ShadowSystem</strong></p>
+<h4 id="ShadowSystem.system_id"><code>system_id</code><a class="headerlink" href="#ShadowSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'shadow'</code></small></p>
+<p>The name of this system.</p>
+<h4 id="ShadowSystem.updateable"><code>updateable</code><a class="headerlink" href="#ShadowSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>False</code></small></p>
+<p>LightSystem calls it, after it knows which lights can be seen.</p>
+<h4 id="ShadowSystem.processor"><code>processor</code><a class="headerlink" href="#ShadowSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>It keeps its own list of components, together with the positions and
+the pictures.</p>
+<h4 id="ShadowSystem.system_names"><code>system_names</code><a class="headerlink" href="#ShadowSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['shadow', 'position', 'renderer']</code></small></p>
+<p>The components it works with. If your renderer has another name, change
+the last one. Keep this order.</p>
+<h4 id="ShadowSystem.type_size"><code>type_size</code><a class="headerlink" href="#ShadowSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(ShadowStruct)</code></small></p>
+<p>Bytes for each component.</p>
+<h4 id="ShadowSystem.component_type"><code>component_type</code><a class="headerlink" href="#ShadowSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>ShadowComponent</code></small></p>
+<p>The class of the components.</p>
+<h4 id="ShadowSystem.depth"><code>depth</code><a class="headerlink" href="#ShadowSystem.depth" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>.8</code></small></p>
+<p>How dark shadows are. 1 takes all light of the lamp away.</p>
+<h4 id="ShadowSystem.blur"><code>blur</code><a class="headerlink" href="#ShadowSystem.blur" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>.16</code></small></p>
+<p>How soft the far end of a shadow is. 0 is as sharp as the picture.</p>
+<h4 id="ShadowSystem.longest"><code>longest</code><a class="headerlink" href="#ShadowSystem.longest" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>2.5</code></small></p>
+<p>A shadow is at most this many times as long as the thing is high.</p>
+<h4 id="ShadowSystem.sun"><code>sun</code><a class="headerlink" href="#ShadowSystem.sun" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[]</code></small></p>
+<p>Which way the shadows of the sun fall, for example (-1, -.5) for left
+and a bit down. Without it, there is no sun.</p>
+<h4 id="ShadowSystem.sun_length"><code>sun_length</code><a class="headerlink" href="#ShadowSystem.sun_length" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>1.</code></small></p>
+<p>How long the shadows of the sun are. 1 is as long as the thing is high.
+In the evening they are long, and at noon they are short.</p>
+<h4 id="ShadowSystem.sun_depth"><code>sun_depth</code><a class="headerlink" href="#ShadowSystem.sun_depth" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>.45</code></small></p>
+<p>How much of the daylight comes from the sun, from 0 to 1. This is what
+its shadows take away. When it gets dark, they fade.</p>
+<h4 id="ShadowSystem.visible_shadows"><code>visible_shadows</code><a class="headerlink" href="#ShadowSystem.visible_shadows" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>0</code></small></p>
+<p>How many shadows were drawn in the last frame.</p>
+<p><strong>Methods of ShadowSystem</strong></p>
+<h4 id="ShadowSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#ShadowSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): 'kind', 'foot', 'base' and 'on' are optional, see
+  ShadowComponent.</li>
+</ul>
+<h4 id="ShadowSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#ShadowSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the shadow of an entity.</p>
+<h4 id="ShadowSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#ShadowSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component, so that the next entity can use it.</p>
+<h4 id="ShadowSystem.sort_pieces"><code>sort_pieces(sheet, first, count, middle, places, on_walls)</code><a class="headerlink" href="#ShadowSystem.sort_pieces" title="Permanent link">&para;</a></h4>
+<p>Notes where the pieces of a shadow are drawn: on the ground, which is
+also right for a wall that is a part of the ground, or on a wall in the
+middle.</p>
+<h4 id="ShadowSystem.show"><code>show(places, on_walls, night)</code><a class="headerlink" href="#ShadowSystem.show" title="Permanent link">&para;</a></h4>
+<p>Gives the shadows to the graphics card.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li>
+<p><code>places</code> (dict): The numbers of the shadows on the ground, for each
+  texture.</p>
+</li>
+<li>
+<p><code>on_walls</code> (dict): The same for each wall in the middle.</p>
+</li>
+<li>
+<p><code>night</code> (list): The color of the night.</p>
+</li>
+</ul>
+<details class="info">
+<summary>ShadowSystem: only from Cython</summary>
+<ul>
+<li><code>make_space(count)</code>: Makes sure that this many shadows can be drawn</li>
+<li><code>find_beams(walls, view)</code>: Makes a small blocker at the feet of each thing with a beam. A wall has its own one already. Returns how many there are.</li>
+<li><code>sheet_of(texkey)</code>: The number of the texture that this picture is a part of</li>
+<li><code>draw(shines, count, night, walls, seen, view)</code>: Draws the shadows of all things that are near a light</li>
+<li><code>climb(number, walls, entity_id, x, y, dx, dy, stretch, high, wide, shine, view)</code>: Folds a shadow up where it reaches the front of a wall. Returns how many pieces it has now. They are next to each other, from number on. The shadow is cut at the foot of the wall. What would lie behind it is on the front instead: going up there by 1 is the same as going on by stretch on the ground. The shadow of a lamp also gets bigger with the distance, like in real life. It does so little by little when it reaches the wall, so nothing jumps.</li>
+<li><code>give(canvas, meshes, places, start, copied)</code>: Fills one mesh for each texture. Returns where the next shadow has its place.</li>
+</ul>
+</details>
+<h3 id="View">View<a class="headerlink" href="#View" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">View</span>
+</code></pre></div>
+<p>Knows which things keep standing while the camera turns, see
+Renderer.upright. Their feet, lamps and beams turn with them.</p>
+<details class="info">
+<summary>View: only from Cython</summary>
+<ul>
+<li><code>look(gameworld)</code>: Finds the renderers that keep things standing</li>
+<li><code>turn(entity_id, x, y)</code>: Moves a place on a thing to where it is while the thing stands. The place is seen from the position of the entity. Returns False, and changes nothing, if this thing turns with the world.</li>
+</ul>
+</details>
+<h3 id="LitComponent">LitComponent<a class="headerlink" href="#LitComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">LitComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>How one entity takes the light.</p>
+<p><strong>Variables of LitComponent</strong></p>
+<h4 id="LitComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#LitComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity, or &lt;unsigned int&gt;-1 if not in use.</p>
+<h4 id="LitComponent.foot"><code>foot</code><a class="headerlink" href="#LitComponent.foot" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>Where it stands, seen from the position of the entity. The
+light at this place is the light of the whole thing.</p>
+<h4 id="LitComponent.back"><code>back</code><a class="headerlink" href="#LitComponent.back" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How much of a light behind it still reaches the side that
+you see, from 0 to 1.</p>
+<h3 id="LitSystem">LitSystem<a class="headerlink" href="#LitSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">LitSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: LitSystem, PositionSystem2D, ColorSystem</p>
+<p>Makes a thing bright or dark as a whole, like a person who walks into the
+shadow of a wall. It finds out how much light is at the feet, and writes it
+into the color of the entity.</p>
+<p>Draw these things with a renderer that knows colors, such as ColorRenderer,
+and after LightSystem. So they don't get dark twice.</p>
+<p><strong>Variables of LitSystem</strong></p>
+<h4 id="LitSystem.system_id"><code>system_id</code><a class="headerlink" href="#LitSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'lit'</code></small></p>
+<p>The name of this system.</p>
+<h4 id="LitSystem.updateable"><code>updateable</code><a class="headerlink" href="#LitSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>False</code></small></p>
+<p>LightSystem calls it, after it knows which lights can be seen.</p>
+<h4 id="LitSystem.processor"><code>processor</code><a class="headerlink" href="#LitSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>It keeps its own list of components, together with the positions and
+the colors.</p>
+<h4 id="LitSystem.system_names"><code>system_names</code><a class="headerlink" href="#LitSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['lit', 'position', 'color']</code></small></p>
+<p>The components it works with. Keep this order.</p>
+<h4 id="LitSystem.type_size"><code>type_size</code><a class="headerlink" href="#LitSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(LitStruct)</code></small></p>
+<p>Bytes for each component.</p>
+<h4 id="LitSystem.component_type"><code>component_type</code><a class="headerlink" href="#LitSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>LitComponent</code></small></p>
+<p>The class of the components.</p>
+<p><strong>Methods of LitSystem</strong></p>
+<h4 id="LitSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#LitSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): 'foot' and 'back' are optional, see LitComponent.</li>
+</ul>
+<h4 id="LitSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#LitSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Stops lighting an entity as a whole. It keeps its last color.</p>
+<h4 id="LitSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#LitSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component, so that the next entity can use it.</p>
+<details class="info">
+<summary>LitSystem: only from Cython</summary>
+<ul>
+<li><code>light_up(shines, count, night, walls, view)</code>: Writes the light at the feet into the colors</li>
+</ul>
+</details>
+<h3 id="BlockerComponent">BlockerComponent<a class="headerlink" href="#BlockerComponent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockerComponent</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#MemComponent">MemComponent</a>, so it can do everything that it can do.</p>
+<p>What stops light at one entity.</p>
+<p><strong>Variables of BlockerComponent</strong></p>
+<h4 id="BlockerComponent.entity_id"><code>entity_id</code><a class="headerlink" href="#BlockerComponent.entity_id" title="Permanent link">&para;</a></h4>
+<p><small>unsigned int, read only</small></p>
+<p>The entity, or &lt;unsigned int&gt;-1 if not in use.</p>
+<h4 id="BlockerComponent.points"><code>points</code><a class="headerlink" href="#BlockerComponent.points" title="Permanent link">&para;</a></h4>
+<p><small>list, you can read and change it</small></p>
+<p>The corners, seen from the position of the entity. You can
+set new ones, for example when a door opens.</p>
+<h4 id="BlockerComponent.on"><code>on</code><a class="headerlink" href="#BlockerComponent.on" title="Permanent link">&para;</a></h4>
+<p><small>bool, you can read and change it</small></p>
+<p>False lets the light through.</p>
+<h4 id="BlockerComponent.front"><code>front</code><a class="headerlink" href="#BlockerComponent.front" title="Permanent link">&para;</a></h4>
+<p><small>float, you can read and change it</small></p>
+<p>How high the side is that you see, from the lower border on.
+A shadow that reaches it climbs up there. With 0, no shadow does. For
+a straight wall that is painted as you see it from the front.</p>
+<h3 id="BlockerSystem">BlockerSystem<a class="headerlink" href="#BlockerSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockerSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: BlockerSystem, PositionSystem2D</p>
+<p>Knows what stops light. It draws nothing. LightSystem asks it for every
+light that has shadows.</p>
+<p><strong>Variables of BlockerSystem</strong></p>
+<h4 id="BlockerSystem.system_id"><code>system_id</code><a class="headerlink" href="#BlockerSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'blocker'</code></small></p>
+<p>The name of this system.</p>
+<h4 id="BlockerSystem.processor"><code>processor</code><a class="headerlink" href="#BlockerSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>It keeps its own list of components, together with the positions.</p>
+<h4 id="BlockerSystem.system_names"><code>system_names</code><a class="headerlink" href="#BlockerSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['blocker', 'position']</code></small></p>
+<p>The components it works with. Keep this order.</p>
+<h4 id="BlockerSystem.type_size"><code>type_size</code><a class="headerlink" href="#BlockerSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(BlockerStruct)</code></small></p>
+<p>Bytes for each component.</p>
+<h4 id="BlockerSystem.component_type"><code>component_type</code><a class="headerlink" href="#BlockerSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>BlockerComponent</code></small></p>
+<p>The class of the components.</p>
+<p><strong>Methods of BlockerSystem</strong></p>
+<h4 id="BlockerSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#BlockerSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): The shape: 'width' and 'height' for a box, 'radius'
+  for a circle, or 'points' for your own corners. 'offset', 'on'
+  and 'front' are optional.</li>
+</ul>
+<h4 id="BlockerSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#BlockerSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the blocker of an entity.</p>
+<h4 id="BlockerSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#BlockerSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component, so that the next entity can use it.</p>
+<h3 id="LightSystem">LightSystem<a class="headerlink" href="#LightSystem" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kivent_lighting.lighting</span><span class="w"> </span><span class="kn">import</span> <span class="n">LightSystem</span>
+</code></pre></div>
+<p>Built on <a href="../gamesystem/#StaticMemGameSystem">StaticMemGameSystem</a>, so it can do everything that it can do.</p>
+<p>Processing Depends On: LightSystem, PositionSystem2D</p>
+<p>Makes the game dark, and shows it where a light is. Everything that is
+drawn before this system gets dark, so add it after all renderers. What
+comes later, such as a health bar, stays bright.</p>
+<p><strong>Variables of LightSystem</strong></p>
+<h4 id="LightSystem.system_id"><code>system_id</code><a class="headerlink" href="#LightSystem.system_id" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'light'</code></small></p>
+<p>The name of this system.</p>
+<h4 id="LightSystem.updateable"><code>updateable</code><a class="headerlink" href="#LightSystem.updateable" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>It draws the lights again in every frame.</p>
+<h4 id="LightSystem.processor"><code>processor</code><a class="headerlink" href="#LightSystem.processor" title="Permanent link">&para;</a></h4>
+<p><small>True or False, starts as <code>True</code></small></p>
+<p>It keeps its own list of components, together with the positions.</p>
+<h4 id="LightSystem.system_names"><code>system_names</code><a class="headerlink" href="#LightSystem.system_names" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>['light', 'position']</code></small></p>
+<p>The components it works with. Keep this order.</p>
+<h4 id="LightSystem.type_size"><code>type_size</code><a class="headerlink" href="#LightSystem.type_size" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>sizeof(LightStruct)</code></small></p>
+<p>Bytes for each component.</p>
+<h4 id="LightSystem.component_type"><code>component_type</code><a class="headerlink" href="#LightSystem.component_type" title="Permanent link">&para;</a></h4>
+<p><small>object, starts as <code>LightComponent</code></small></p>
+<p>The class of the components.</p>
+<h4 id="LightSystem.darkness"><code>darkness</code><a class="headerlink" href="#LightSystem.darkness" title="Permanent link">&para;</a></h4>
+<p><small>list, starts as <code>[.1, .1, .25]</code></small></p>
+<p>The color where no light is: red, green and blue from 0 to 1.
+(1, 1, 1) is a bright day.</p>
+<h4 id="LightSystem.detail"><code>detail</code><a class="headerlink" href="#LightSystem.detail" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>.5</code></small></p>
+<p>Size of the hidden picture, where 1 is as big as the window. Lights are
+soft, so a small one looks the same and is faster.</p>
+<h4 id="LightSystem.softness"><code>softness</code><a class="headerlink" href="#LightSystem.softness" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>0.</code></small></p>
+<p>How soft the shadows of walls are, from 0 to 1. The farther from the
+wall, the softer they get. 0 is sharp. Both are equally fast.</p>
+<h4 id="LightSystem.blocker_system"><code>blocker_system</code><a class="headerlink" href="#LightSystem.blocker_system" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'blocker'</code></small></p>
+<p>The name of the BlockerSystem. Only walls need it.</p>
+<h4 id="LightSystem.shadow_system"><code>shadow_system</code><a class="headerlink" href="#LightSystem.shadow_system" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'shadow'</code></small></p>
+<p>The name of the ShadowSystem. Only lights with shadows need it.</p>
+<h4 id="LightSystem.lit_system"><code>lit_system</code><a class="headerlink" href="#LightSystem.lit_system" title="Permanent link">&para;</a></h4>
+<p><small>text, starts as <code>'lit'</code></small></p>
+<p>The name of the LitSystem. Only things that get bright or dark as a
+whole need it.</p>
+<h4 id="LightSystem.visible_lights"><code>visible_lights</code><a class="headerlink" href="#LightSystem.visible_lights" title="Permanent link">&para;</a></h4>
+<p><small>number, starts as <code>0</code></small></p>
+<p>How many lights were on the screen in the last frame.</p>
+<p><strong>Methods of LightSystem</strong></p>
+<h4 id="LightSystem.on_darkness"><code>on_darkness(instance, value)</code><a class="headerlink" href="#LightSystem.on_darkness" title="Permanent link">&para;</a></h4>
+<p>Changes the color of the night.</p>
+<h4 id="LightSystem.init_component"><code>init_component(component_index, entity_id, zone, args)</code><a class="headerlink" href="#LightSystem.init_component" title="Permanent link">&para;</a></h4>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>args</code> (dict): 'radius' is needed. 'color', 'strength', 'glow',
+  'flicker', 'offset', 'on', 'shadows' and 'height' are optional, see
+  LightComponent.</li>
+</ul>
+<h4 id="LightSystem.remove_component"><code>remove_component(component_index)</code><a class="headerlink" href="#LightSystem.remove_component" title="Permanent link">&para;</a></h4>
+<p>Removes the light of an entity.</p>
+<h4 id="LightSystem.clear_component"><code>clear_component(component_index)</code><a class="headerlink" href="#LightSystem.clear_component" title="Permanent link">&para;</a></h4>
+<p>Resets the component, so that the next entity can use it.</p>
+<h4 id="LightSystem.update"><code>update(dt)</code><a class="headerlink" href="#LightSystem.update" title="Permanent link">&para;</a></h4>
+<p>Draws all lights that can be seen.</p>
+<p><strong>You give it:</strong></p>
+<ul>
+<li><code>dt</code> (float): Time since the last update in seconds.</li>
+</ul>
+<details class="info">
+<summary>LightSystem: only from Cython</summary>
+<ul>
+<li><code>find_walls(walls, shadows)</code>: Finds everything that stops light: blockers, and beams</li>
+<li><code>make_space(count)</code>: Makes sure that this many lights can be seen</li>
+</ul>
+</details>
+<h3 id="make_canvas"><code>make_canvas()</code><a class="headerlink" href="#make_canvas" title="Permanent link">&para;</a></h3>
+<p>Something to draw shadows on</p>
+<h3 id="unsteady"><code>unsteady(time, entity_id)</code><a class="headerlink" href="#unsteady" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>Between 0 and 1, like the flame of a candle. Every entity is different</p>
+<h3 id="front_of"><code>front_of(walls, number, entity_id, y, box, front)</code><a class="headerlink" href="#front_of" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>If this is a wall whose front a shadow in this box can reach. Finds the
+borders of the front.</p>
+<h3 id="write_shadow"><code>write_shadow(out, corner, borders, foot, high, wide, x, y, dx, dy, stretch, is_wall, depth, base, shine, color, total, part, view)</code><a class="headerlink" href="#write_shadow" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>A box around the shadow. The graphics card finds the shadow in it.
+Without a shine, the light is the sun, which is the same everywhere.
+With a view, the thing keeps standing while the camera is turned.</p>
+<h3 id="lowest"><code>lowest(model)</code><a class="headerlink" href="#lowest" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>The lower border of a picture</p>
+<h3 id="read_corners"><code>read_corners(model, corner, borders, low, top)</code><a class="headerlink" href="#read_corners" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>The corners of a picture: x, y, and the place in the texture. All
+vertex formats with a texture begin with these.</p>
+<h3 id="cut_off"><code>cut_off(corner, foot, top)</code><a class="headerlink" href="#cut_off" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>Leaves out what is below the foot. It would lie on the wrong side.</p>
+<h3 id="brightness"><code>brightness(shine, x, y)</code><a class="headerlink" href="#brightness" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>How bright a light is at this place, like in LIGHT_FRAGMENT</p>
+<h3 id="write_points"><code>write_points(data, points)</code><a class="headerlink" href="#write_points" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>Saves the corners, always against the clock</p>
+<h3 id="write_corner"><code>write_corner(corner, shine, x, y, a, b, c, d, lamp)</code><a class="headerlink" href="#write_corner" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>The place is seen from the light, and 1 is as far as it reaches</p>
+<h3 id="add_light"><code>add_light(mesh, shine, strength)</code><a class="headerlink" href="#add_light" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>A square that is as big as the light. False if there are too many.</p>
+<h3 id="add_sides"><code>add_sides(mesh, walls, shine)</code><a class="headerlink" href="#add_sides" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>The sides that stop this light. Only the sides at the back count, so a
+thing itself is bright, and its shadow starts behind it. A light that is
+inside a blocker, such as a lamp in its post, is not stopped by it.</p>
+<h3 id="go_out"><code>go_out(place, x, y, dx, dy)</code><a class="headerlink" href="#go_out" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>From x, y in the direction x + dx, y + dy, to a place that is outside of
+every light</p>
+<h3 id="lamp_part"><code>lamp_part(ex, ey, x, y, far, lamp, beside)</code><a class="headerlink" href="#lamp_part" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>The same as part in LIGHT_FRAGMENT</p>
+<h3 id="covered"><code>covered(walls, shine, to_x, to_y, entity_id)</code><a class="headerlink" href="#covered" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>How much of a lamp is covered at this place, from 0 to 1. The same as
+in LIGHT_FRAGMENT, but nothing is in its own shadow.</p>
+<h3 id="is_inside"><code>is_inside(data, x, y)</code><a class="headerlink" href="#is_inside" title="Permanent link">&para;</a></h3>
+<p><small>only from Cython</small></p>
+<p>If the light is in the middle of the blocker</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../skeleton/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Skeletons (kivent_skeleton)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Skeletons (kivent_skeleton)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../paths/" class="md-footer__link md-footer__link--next" aria-label="Next: Finding the way (kivent_paths)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Finding the way (kivent_paths)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

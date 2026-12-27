@@ -70,7 +70,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/checkout@v7
@@ -122,7 +122,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/checkout@v7
@@ -187,7 +187,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/checkout@v7
@@ -253,7 +253,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/checkout@v7
@@ -332,7 +332,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/setup-python@v7
@@ -410,7 +410,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/setup-python@v7
@@ -497,7 +497,7 @@ jobs:
         run: |
           if [ ! -f .github/workflows/wheels.yml ]; then
             git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" nightly-wheels
-            git checkout FETCH_HEAD -- .github modules/projectiles/pyproject.toml
+            git checkout FETCH_HEAD -- .github modules/*/setup.py modules/*/pyproject.toml
           fi
 
       - uses: actions/setup-python@v7
@@ -517,7 +517,7 @@ jobs:
       # Keep the newest three builds. The docs stay as they are.
       - name: Make the index
         env:
-          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
           BUILT: ${{ needs.look.outputs.commit }} ${{ needs.look.outputs.cymunk }}
         run: |
           mkdir -p old new

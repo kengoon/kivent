@@ -517,7 +517,6 @@ jobs:
       # Keep the newest three builds. The docs stay as they are.
       - name: Make the index
         env:
-          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
           BUILT: ${{ needs.look.outputs.commit }} ${{ needs.look.outputs.cymunk }}
         run: |
           mkdir -p old new
@@ -536,7 +535,16 @@ jobs:
                       wheel.unlink()
           EOF
           python .github/scripts/make_index.py pages/simple new old
-          if [ "$FAILED" != true ]; then echo "$BUILT" > pages/simple/built.txt; fi
+          # Try again tomorrow if a platform is missing, such as when GitHub
+          # had no free Mac.
+          complete=true
+          for platform in manylinux*x86_64 manylinux*aarch64 win_amd64 macosx android; do
+            if [ -z "$(find new -name "*$platform*.whl")" ]; then
+              echo "::warning::No new wheels for $platform"
+              complete=false
+            fi
+          done
+          if [ "$complete" = true ]; then echo "$BUILT" > pages/simple/built.txt; fi
           du -sh pages/simple
 
       # One commit, so that old wheels don't stay in the history. Its message

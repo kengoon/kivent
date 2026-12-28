@@ -73,6 +73,48 @@ jobs:
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "cymunk=$cymunk" >> "$GITHUB_OUTPUT"
 
+  # The package kivent has no code and installs all modules, so one wheel fits
+  # every platform. It does nothing until https://github.com/kivy/kivent/pull/333
+  # is merged.
+  kivent:
+    name: kivent
+    needs: look
+    if: needs.look.outputs.all
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/kivent
+          ref: ${{ needs.look.outputs.commit }}
+
+      - uses: actions/checkout@v7
+        with:
+          repository: kivy/cymunk
+          ref: ${{ needs.look.outputs.cymunk }}
+          path: cymunk-src
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Build the wheel
+        run: |
+          mkdir dist
+          if [ ! -d modules/kivent ]; then
+            echo "::notice::The package kivent isn't in kivy/kivent yet"
+            exit
+          fi
+          python .github/wheels/prepare.py cymunk-src
+          python -m pip wheel --no-deps -w dist ./modules/kivent
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheels-kivent
+          path: dist/*.whl
+          if-no-files-found: ignore
+          retention-days: 90
+
   linux:
     name: linux-${{ matrix.arch }}
     needs: look
@@ -502,7 +544,7 @@ jobs:
   # A separate job, because only this one is allowed to write to the fork.
   publish:
     name: Update the package index
-    needs: [look, linux, windows, macos-ios, android, examples, android-app, tested-linux, tested-android]
+    needs: [look, kivent, linux, windows, macos-ios, android, examples, android-app, tested-linux, tested-android]
     # If a platform fails, the others are still published, and pip uses its
     # older wheels.
     if: "!cancelled() && needs.look.outputs.commit"

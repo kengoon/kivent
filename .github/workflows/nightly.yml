@@ -227,7 +227,7 @@ jobs:
           python .github/scripts/make_index.py simple dist
           python -m pip install \
             --index-url "file:///$(cygpath -m "$PWD")/simple" \
-            kivent-maps kivent-particles kivent-projectiles
+            kivent-maps kivent-particles kivent-projectiles kivent-skeleton
           python .github/scripts/import_extensions.py
 
       - uses: actions/upload-artifact@v7
@@ -439,7 +439,7 @@ jobs:
         run: |
           python .github/scripts/make_index.py simple dist
           python -m pip install --index-url "file://$PWD/simple" \
-            kivent-maps kivent-particles kivent-projectiles
+            kivent-maps kivent-particles kivent-projectiles kivent-skeleton
 
       - name: Run the examples
         env:

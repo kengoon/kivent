@@ -14,6 +14,9 @@ on:
       again:
         description: Build again, even if there is nothing new
         type: boolean
+      bring_back:
+        description: Also publish the wheels of this older run (its number)
+        type: string
 
 permissions:
   contents: read
@@ -551,6 +554,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read
       contents: write
     concurrency:
       group: gh-pages
@@ -578,6 +582,15 @@ jobs:
           pattern: wheels-*
           path: new
 
+      - name: Bring back the wheels of an older run
+        if: inputs.bring_back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.bring_back }}
+        run: |
+          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'wheels-*' --dir new/older-run
+
       - uses: actions/checkout@v7
         with:
           ref: gh-pages
@@ -593,7 +606,9 @@ jobs:
             echo "::warning::No new wheels, so the index stays as it is"
           fi
 
-      # Keep the newest three builds. The docs stay as they are.
+      # Keep the newest three wheels for each platform and Python. If there was
+      # no free Mac for some nights, its last wheels stay. The docs stay as they
+      # are.
       - name: Make the index
         if: steps.new.outputs.wheels
         env:
@@ -602,17 +617,30 @@ jobs:
           mkdir -p old new
           if [ -d pages/simple ]; then mv pages/simple old/simple; fi
           python - <<'EOF'
-          import collections, pathlib
-          builds = collections.defaultdict(list)
+          import collections, pathlib, re
+          groups = collections.defaultdict(dict)
           for wheel in [*pathlib.Path('new').rglob('*.whl'), *pathlib.Path('old').rglob('*.whl')]:
-              package, version = wheel.name.split('-')[:2]
-              builds[package, version].append(wheel)
-          for package in {package for package, _ in builds}:
-              key = lambda v: [int(n) for n in v.replace('dev', '').split('.')]
-              versions = sorted((v for p, v in builds if p == package), key=key)
-              for version in versions[:-3]:
-                  for wheel in builds[package, version]:
-                      wheel.unlink()
+              package, version, python, _, platform = wheel.stem.split('-')
+              # Without the version of the system: macosx_10_9_universal2
+              platform = re.sub(r'_[0-9]+(?=_)', '', platform.split('.')[0])
+              groups[package, python, platform].setdefault(version, []).append(wheel)
+          key = lambda v: [int(n) for n in v.replace('dev', '').split('.')]
+          kept = set()
+          for (package, python, platform), builds in groups.items():
+              for number, version in enumerate(sorted(builds, key=key, reverse=True)):
+                  if platform == 'any':
+                      continue
+                  if number < 3:
+                      kept.add(version)
+                  else:
+                      for wheel in builds[version]:
+                          wheel.unlink()
+          # kivent fits every platform, and needs modules of its own version
+          for (package, python, platform), builds in groups.items():
+              if platform == 'any':
+                  for version in set(builds) - kept:
+                      for wheel in builds[version]:
+                          wheel.unlink()
           EOF
           python .github/scripts/make_index.py pages/simple new old
           echo "$BUILT" > pages/simple/built.txt
